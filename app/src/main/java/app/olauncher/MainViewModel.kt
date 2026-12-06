@@ -20,6 +20,7 @@ import androidx.work.WorkManager
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
+import app.olauncher.helper.DeepFocus
 import app.olauncher.helper.SingleLiveEvent
 import app.olauncher.helper.WallpaperWorker
 import app.olauncher.helper.formattedTimeSpent
@@ -102,6 +103,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Constants.FLAG_SET_CLOCK_APP -> saveClockApp(appModel)
             Constants.FLAG_SET_CALENDAR_APP -> saveCalendarApp(appModel)
             Constants.FLAG_SET_SCREEN_TIME_APP -> saveScreenTimeApp(appModel)
+            Constants.FLAG_SET_FOCUS_APP -> {
+                if (appModel !is AppModel.App) return
+                val apps = prefs.focusApps
+                if (apps.size >= DeepFocus.MAX_EXTRA_APPS && appModel.appPackage !in apps)
+                    appContext.showToast(appContext.getString(R.string.focus_max_apps))
+                else prefs.focusApps = apps + appModel.appPackage
+            }
         }
     }
 

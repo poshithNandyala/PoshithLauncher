@@ -224,6 +224,25 @@ class Prefs(context: Context) {
         get() = prefs.getInt(SHOWN_ON_DAY_OF_YEAR, 0)
         set(value) = prefs.edit { putInt(SHOWN_ON_DAY_OF_YEAR, value).apply() }
 
+    // Deep focus: active while focusEndTime is in the future, so it survives reboots and expires by itself
+    var focusEndTime: Long
+        get() = prefs.getLong("FOCUS_END_TIME", 0L)
+        set(value) = prefs.edit { putLong("FOCUS_END_TIME", value) }
+
+    var focusMinutes: Int
+        get() = prefs.getInt("FOCUS_MINUTES", 25)
+        set(value) = prefs.edit { putInt("FOCUS_MINUTES", value) }
+
+    // Seconds the emergency exit must be held; never below 60
+    var focusExitHoldSeconds: Int
+        get() = prefs.getInt("FOCUS_EXIT_HOLD", 60).coerceAtLeast(60)
+        set(value) = prefs.edit { putInt("FOCUS_EXIT_HOLD", value.coerceAtLeast(60)) }
+
+    // Extra allowed packages on top of Phone and Messages (max 5). Copy before editing.
+    var focusApps: Set<String>
+        get() = prefs.getStringSet("FOCUS_APPS", emptySet())?.toSet() ?: emptySet()
+        set(value) = prefs.edit { putStringSet("FOCUS_APPS", value) }
+
     // Home button for recents feature disabled
     // var homeButtonShowRecents: Boolean
     //     get() = prefs.getBoolean(HOME_BUTTON_SHOW_RECENTS, false)

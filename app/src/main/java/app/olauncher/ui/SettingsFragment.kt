@@ -15,6 +15,7 @@ import android.view.LayoutInflater
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.bundleOf
@@ -25,11 +26,12 @@ import app.olauncher.MainViewModel
 import app.olauncher.R
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
-import app.olauncher.databinding.DialogNotWorkingBinding
 import app.olauncher.databinding.DialogTextSizeBinding
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.appUsagePermissionGranted
+import app.olauncher.helper.DeepFocus
 import app.olauncher.helper.createDialog
+import app.olauncher.helper.dpToPx
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.hideStatusBar
 import app.olauncher.helper.isAccessServiceEnabled
@@ -39,9 +41,7 @@ import app.olauncher.helper.isOlauncherDefault
 import app.olauncher.helper.isTablet
 import app.olauncher.helper.openAppInfo
 import app.olauncher.helper.openUrl
-import app.olauncher.helper.rateApp
 import app.olauncher.helper.setPlainWallpaper
-import app.olauncher.helper.shareApp
 import app.olauncher.helper.OlDialog
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showStatusBar
@@ -57,7 +57,6 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
-    private val showPentastic = System.currentTimeMillis() % 2 == 0L
     private var dialog: OlDialog? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -78,7 +77,6 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         checkAdminPermission()
 
         binding.homeAppsNum.text = prefs.homeAppsNum.toString()
-        populateProMessage()
         populateKeyboardText()
         populateScreenTimeOnOff()
         populateLockSettings()
@@ -92,18 +90,14 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateStatusBar()
         populateDateTime()
         populateSwipeApps()
-        populateActionHints()
+        populateDeepFocus()
         initClickListeners()
         initObservers()
-
-        if (showPentastic)
-            binding.footer.text = getText(R.string.new_app_minimal_todo_lists)
     }
 
     override fun onClick(view: View) {
         when (view.id) {
             R.id.olauncherHiddenApps -> showHiddenApps()
-            R.id.moreFeatures -> viewModel.showDialog.postValue(Constants.Dialog.PRO_MESSAGE)
             R.id.screenTimeOnOff -> viewModel.showDialog.postValue(Constants.Dialog.DIGITAL_WELLBEING)
             R.id.appInfo -> openAppInfo(requireContext(), Process.myUserHandle(), BuildConfig.APPLICATION_ID)
             R.id.setLauncher -> viewModel.resetLauncherLiveData.call()
@@ -112,7 +106,6 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             // R.id.homeButtonRecents -> toggleHomeButtonRecents()
             R.id.autoShowKeyboard -> toggleKeyboardText()
             R.id.homeAppsNum -> showHomeAppsNumMenu(view)
-            R.id.dailyWallpaperUrl -> requireContext().openUrl(prefs.dailyWallpaperUrl)
             R.id.dailyWallpaper -> toggleDailyWallpaperUpdate()
             R.id.alignment -> showAlignmentMenu(view)
             R.id.statusBar -> toggleStatusBar()
@@ -124,25 +117,11 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.swipeLeftApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_LEFT_APP)
             R.id.swipeRightApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_RIGHT_APP)
 
-            R.id.aboutOlauncher -> {
-                prefs.aboutClicked = true
-                requireContext().openUrl(Constants.URL_ABOUT_OLAUNCHER)
-            }
 
-            R.id.share -> requireActivity().shareApp()
-            R.id.rate -> {
-                prefs.rateClicked = true
-                requireActivity().rateApp()
-            }
-
-            R.id.twitter -> requireContext().openUrl(Constants.URL_TWITTER_TANUJ)
             R.id.github -> requireContext().openUrl(Constants.URL_OLAUNCHER_GITHUB)
-            R.id.privacy -> requireContext().openUrl(Constants.URL_OLAUNCHER_PRIVACY)
-            R.id.footer -> {
-                requireContext().openUrl(
-                    if (showPentastic) Constants.URL_PENTASTIC else Constants.URL_NTS
-                )
-            }
+            R.id.focusDuration -> showFocusDurationMenu(view)
+            R.id.focusExitHold -> showFocusExitHoldMenu(view)
+            R.id.focusStart -> startDeepFocus()
         }
     }
 
@@ -173,15 +152,12 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.olauncherHiddenApps.setOnClickListener(this)
         binding.appInfo.setOnClickListener(this)
         binding.setLauncher.setOnClickListener(this)
-        binding.aboutOlauncher.setOnClickListener(this)
-        binding.moreFeatures.setOnClickListener(this)
         binding.autoShowKeyboard.setOnClickListener(this)
         binding.toggleLock.setOnClickListener(this)
         // Home button for recents feature disabled
         // binding.homeButtonRecents.setOnClickListener(this)
         binding.homeAppsNum.setOnClickListener(this)
         binding.screenTimeOnOff.setOnClickListener(this)
-        binding.dailyWallpaperUrl.setOnClickListener(this)
         binding.dailyWallpaper.setOnClickListener(this)
         binding.alignment.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
@@ -192,12 +168,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.textSizeValue.setOnClickListener(this)
         binding.boldFont.setOnClickListener(this)
 
-        binding.share.setOnClickListener(this)
-        binding.rate.setOnClickListener(this)
-        binding.twitter.setOnClickListener(this)
         binding.github.setOnClickListener(this)
-        binding.privacy.setOnClickListener(this)
-        binding.footer.setOnClickListener(this)
+        binding.focusDuration.setOnClickListener(this)
+        binding.focusExitHold.setOnClickListener(this)
+        binding.focusStart.setOnClickListener(this)
 
         binding.dailyWallpaper.setOnLongClickListener(this)
         binding.alignment.setOnLongClickListener(this)
@@ -310,11 +284,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 message = R.string.accessibility_disclosure,
                 neutral = R.string.not_now,
                 onAction = { openAccessibilityService() },
-            ) { container ->
-                DialogNotWorkingBinding.inflate(layoutInflater, container, false).root.apply {
-                    setOnClickListener { requireContext().openUrl(Constants.URL_DOUBLE_TAP) }
-                }
-            }
+            )
         )
     }
 
@@ -688,19 +658,88 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         )
     }
 
-    private fun populateActionHints() {
-        if (prefs.aboutClicked.not())
-            binding.aboutOlauncher.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_info, 0)
-        if (viewModel.isOlauncherDefault.value != true) return
-        if (prefs.rateClicked.not() && prefs.toShowHintCounter > Constants.HINT_RATE_US && prefs.toShowHintCounter < Constants.HINT_RATE_US + 100)
-            binding.rate.setCompoundDrawablesWithIntrinsicBounds(0, android.R.drawable.arrow_down_float, 0, 0)
+    // Deep focus
+
+    private fun populateDeepFocus() {
+        binding.focusDuration.text = getString(R.string.focus_minutes, prefs.focusMinutes)
+        binding.focusExitHold.text = getString(R.string.focus_seconds, prefs.focusExitHoldSeconds)
+        val layout = binding.focusAppsLayout
+        layout.removeAllViews()
+        val pm = requireContext().packageManager
+        fun label(pkg: String) = try {
+            pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+        } catch (_: Exception) {
+            null
+        }
+        fun row(text: String, dim: Boolean, onClick: (() -> Unit)?) = layout.addView(
+            TextView(requireContext(), null, 0, R.style.TextSmall).apply {
+                this.text = text
+                setPadding(0, 8.dpToPx(), 0, 8.dpToPx())
+                alpha = if (dim) 0.6f else 1f
+                onClick?.let { click -> setOnClickListener { click() } }
+            }
+        )
+        row(getString(R.string.phone), true, null)
+        row(getString(R.string.messages), true, null)
+        val extras = prefs.focusApps
+        // Uninstalled apps drop out of the list
+        val installed = extras.filter { label(it) != null }.toSet()
+        if (installed.size != extras.size) prefs.focusApps = installed
+        installed.sortedBy { label(it)?.lowercase() }.forEach { pkg ->
+            row("${label(pkg)}  ✕", false) {
+                prefs.focusApps = prefs.focusApps - pkg
+                populateDeepFocus()
+            }
+        }
+        if (installed.size < DeepFocus.MAX_EXTRA_APPS)
+            row(getString(R.string.focus_add_app), false) {
+                viewModel.getAppList()
+                findNavController().navigate(
+                    R.id.action_settingsFragment_to_appListFragment,
+                    bundleOf(Constants.Key.FLAG to Constants.FLAG_SET_FOCUS_APP)
+                )
+            }
     }
 
-    private fun populateProMessage() {
-        if (prefs.proMessageShown.not() && prefs.userState == Constants.UserState.SHARE) {
-            prefs.proMessageShown = true
-            viewModel.showDialog.postValue(Constants.Dialog.PRO_MESSAGE)
+    private fun showFocusDurationMenu(anchor: View) {
+        anchor.showPopupMenu(
+            configure = { menu ->
+                DeepFocus.DURATIONS.forEachIndexed { i, min ->
+                    menu.add(Menu.NONE, min, i, getString(R.string.focus_minutes, min))
+                }
+            }
+        ) { item ->
+            prefs.focusMinutes = item.itemId
+            populateDeepFocus()
         }
+    }
+
+    private fun showFocusExitHoldMenu(anchor: View) {
+        anchor.showPopupMenu(
+            configure = { menu ->
+                DeepFocus.EXIT_HOLD_SECONDS.forEachIndexed { i, sec ->
+                    menu.add(Menu.NONE, sec, i, getString(R.string.focus_seconds, sec))
+                }
+            }
+        ) { item ->
+            prefs.focusExitHoldSeconds = item.itemId
+            populateDeepFocus()
+        }
+    }
+
+    private fun startDeepFocus() {
+        val context = requireContext()
+        if (!DeepFocus.accessibilityReady(context)) {
+            context.showToast(getString(R.string.focus_need_accessibility), Toast.LENGTH_LONG)
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            return
+        }
+        if (!DeepFocus.notificationAccessReady(context)) {
+            context.showToast(getString(R.string.focus_need_notifications), Toast.LENGTH_LONG)
+            startActivity(DeepFocus.notificationAccessIntent())
+            return
+        }
+        DeepFocus.start(context, prefs.focusMinutes)
     }
 
     override fun onDestroyView() {

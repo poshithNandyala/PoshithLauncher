@@ -82,7 +82,7 @@ class AppDrawerFragment : BaseFragment() {
     private fun initViews() {
         if (flag == Constants.FLAG_HIDDEN_APPS)
             binding.search.queryHint = getString(R.string.hidden_apps)
-        else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP)
+        else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_FOCUS_APP)
             binding.search.queryHint = "Please select an app"
         try {
             searchTextView = binding.search.findViewById(R.id.search_src_text)
@@ -190,14 +190,14 @@ class AppDrawerFragment : BaseFragment() {
                 }
                 viewModel.getAppList()
             },
-            appHideListener = { appModel, position ->
+            appHideListener = { appModel, _ ->
                 if (appModel is AppModel.PinnedShortcut) {
                     requireContext().showToast("Hiding pinned shortcuts is not supported")
                     return@AppDrawerAdapter
                 }
-                adapter.appFilteredList.removeAt(position)
-                adapter.notifyItemRemoved(position)
+                // #794: never mutate the list ListAdapter is diffing against; drop it from the source and re-filter
                 adapter.appsList.remove(appModel)
+                adapter.filter.filter(binding.search.query)
 
                 val newSet = mutableSetOf<String>()
                 newSet.addAll(prefs.hiddenApps)
@@ -375,6 +375,8 @@ class AppDrawerFragment : BaseFragment() {
 
     override fun onStop() {
         binding.search.hideKeyboard()
+        // #654: don't come back to a stale query (glide typing could re-trigger auto launch)
+        if (flag == Constants.FLAG_LAUNCH_APP) binding.search.setQuery("", false)
         super.onStop()
     }
 
