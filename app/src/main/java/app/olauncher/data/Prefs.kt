@@ -233,6 +233,19 @@ class Prefs(context: Context) {
         get() = prefs.getInt("FOCUS_MINUTES", 25)
         set(value) = prefs.edit { putInt("FOCUS_MINUTES", value) }
 
+    // DND state saved by deep focus so it can be restored exactly
+    var focusDndOn: Boolean
+        get() = prefs.getBoolean("FOCUS_DND_ON", false)
+        set(value) = prefs.edit { putBoolean("FOCUS_DND_ON", value) }
+
+    var focusPrevFilter: Int
+        get() = prefs.getInt("FOCUS_PREV_FILTER", 0)
+        set(value) = prefs.edit { putInt("FOCUS_PREV_FILTER", value) }
+
+    var focusPrevPolicy: String
+        get() = prefs.getString("FOCUS_PREV_POLICY", "") ?: ""
+        set(value) = prefs.edit { putString("FOCUS_PREV_POLICY", value) }
+
     // Seconds the emergency exit must be held; never below 60
     var focusExitHoldSeconds: Int
         get() = prefs.getInt("FOCUS_EXIT_HOLD", 60).coerceAtLeast(60)

@@ -1,11 +1,16 @@
 package app.olauncher.helper
 
+import android.app.AlarmManager
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import android.provider.Telephony
+import android.service.notification.NotificationListenerService
 import android.telecom.TelecomManager
 import android.view.inputmethod.InputMethodManager
 import app.olauncher.data.Prefs
@@ -23,13 +28,92 @@ object DeepFocus {
         (Prefs(context).focusEndTime - System.currentTimeMillis()).coerceAtLeast(0)
 
     fun start(context: Context, minutes: Int) {
-        Prefs(context).focusEndTime = System.currentTimeMillis() + minutes * 60_000L
+        val end = System.currentTimeMillis() + minutes * 60_000L
+        Prefs(context).focusEndTime = end
+        enableDnd(context)
+        scheduleEnd(context, end)
         FocusNotificationService.instance?.snoozeBlocked()
+            ?: NotificationListenerService.requestRebind(ComponentName(context, FocusNotificationService::class.java))
         open(context)
     }
 
+    // Idempotent: called on early exit, on completion, and by the end alarm / boot receiver
     fun stop(context: Context) {
         Prefs(context).focusEndTime = 0L
+        disableDnd(context)
+        try {
+            context.getSystemService(AlarmManager::class.java)?.cancel(endIntent(context))
+        } catch (_: Exception) {
+        }
+    }
+
+    // Do Not Disturb does the real silencing: blocked apps never ring, vibrate or pop up, even if the
+    // listener is killed. Calls and alarms still ring; allowed apps are re-alerted by the listener.
+    private fun enableDnd(context: Context) {
+        val nm = context.getSystemService(NotificationManager::class.java) ?: return
+        if (!nm.isNotificationPolicyAccessGranted) return
+        val prefs = Prefs(context)
+        try {
+            if (!prefs.focusDndOn) {
+                prefs.focusPrevFilter = nm.currentInterruptionFilter
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM)
+                    prefs.focusPrevPolicy = nm.notificationPolicy.let {
+                        "${it.priorityCategories},${it.priorityCallSenders},${it.priorityMessageSenders},${it.suppressedVisualEffects}"
+                    }
+            }
+            var categories = NotificationManager.Policy.PRIORITY_CATEGORY_CALLS or
+                    NotificationManager.Policy.PRIORITY_CATEGORY_REPEAT_CALLERS
+            var effects = 0
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                categories = categories or NotificationManager.Policy.PRIORITY_CATEGORY_ALARMS
+                effects = NotificationManager.Policy.SUPPRESSED_EFFECT_PEEK or
+                        NotificationManager.Policy.SUPPRESSED_EFFECT_FULL_SCREEN_INTENT or
+                        NotificationManager.Policy.SUPPRESSED_EFFECT_LIGHTS or
+                        NotificationManager.Policy.SUPPRESSED_EFFECT_AMBIENT
+            }
+            nm.notificationPolicy = NotificationManager.Policy(
+                categories,
+                NotificationManager.Policy.PRIORITY_SENDERS_ANY,
+                NotificationManager.Policy.PRIORITY_SENDERS_ANY,
+                effects
+            )
+            nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY)
+            prefs.focusDndOn = true
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun disableDnd(context: Context) {
+        val prefs = Prefs(context)
+        if (!prefs.focusDndOn) return
+        prefs.focusDndOn = false
+        val nm = context.getSystemService(NotificationManager::class.java) ?: return
+        try {
+            prefs.focusPrevPolicy.split(",").mapNotNull { it.toIntOrNull() }.takeIf { it.size == 4 }?.let {
+                nm.notificationPolicy = NotificationManager.Policy(it[0], it[1], it[2], it[3])
+            }
+            val prev = prefs.focusPrevFilter
+            nm.setInterruptionFilter(
+                if (prev == NotificationManager.INTERRUPTION_FILTER_UNKNOWN) NotificationManager.INTERRUPTION_FILTER_ALL else prev
+            )
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun endIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+        context, 0, Intent(context, FocusEndReceiver::class.java),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    // Turns DND off on time even if nothing of ours is on screen when the timer runs out
+    fun scheduleEnd(context: Context, end: Long) {
+        val am = context.getSystemService(AlarmManager::class.java) ?: return
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms())
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, end, endIntent(context))
+            else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, end, endIntent(context))
+        } catch (_: Exception) {
+        }
     }
 
     fun open(context: Context) {
@@ -99,5 +183,13 @@ object DeepFocus {
         val m = (total % 3600) / 60
         val s = total % 60
         return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)
+    }
+}
+
+// Fires when the timer ends (alarm) and after reboot, so DND never outlives a session
+class FocusEndReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (DeepFocus.isActive(context)) DeepFocus.scheduleEnd(context, Prefs(context).focusEndTime)
+        else DeepFocus.stop(context)
     }
 }
