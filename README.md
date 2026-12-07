@@ -1,5 +1,7 @@
 # Poshith Launcher
 
+> I built this launcher for my own personal use: to stay focused and spend less time on my phone. If you find it interesting, feel free to download it and use it.
+
 A minimal, ad-free Android launcher built for focus: a clean text-only home screen, a daily quote that makes you think, and a **Deep Focus** mode that actually locks distractions out.
 
 **[⬇ Download the latest APK](https://github.com/poshithNandyala/PoshithLauncher/releases/latest)**
