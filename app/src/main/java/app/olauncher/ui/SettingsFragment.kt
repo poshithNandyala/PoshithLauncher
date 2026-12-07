@@ -30,6 +30,7 @@ import app.olauncher.databinding.DialogTextSizeBinding
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.DeepFocus
+import app.olauncher.helper.Quotes
 import app.olauncher.helper.createDialog
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.getColorFromAttr
@@ -80,6 +81,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateKeyboardText()
         populateSearchOnly()
         binding.showQuote.text = getString(if (prefs.showQuote) R.string.on else R.string.off)
+        binding.quoteInterval.text = getString(R.string.hours_short, prefs.quoteIntervalHours)
         populateScreenTimeOnOff()
         populateLockSettings()
         // Home button for recents feature disabled
@@ -107,6 +109,14 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             // Home button for recents feature disabled
             // R.id.homeButtonRecents -> toggleHomeButtonRecents()
             R.id.autoShowKeyboard -> toggleKeyboardText()
+            R.id.quoteInterval -> view.showPopupMenu(
+                configure = { menu ->
+                    Quotes.INTERVAL_HOURS.forEachIndexed { i, h -> menu.add(Menu.NONE, h, i, getString(R.string.hours_short, h)) }
+                }
+            ) { item ->
+                prefs.quoteIntervalHours = item.itemId
+                binding.quoteInterval.text = getString(R.string.hours_short, item.itemId)
+            }
             R.id.showQuote -> {
                 prefs.showQuote = !prefs.showQuote
                 binding.showQuote.text = getString(if (prefs.showQuote) R.string.on else R.string.off)
@@ -165,6 +175,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.autoShowKeyboard.setOnClickListener(this)
         binding.searchOnlyDrawer.setOnClickListener(this)
         binding.showQuote.setOnClickListener(this)
+        binding.quoteInterval.setOnClickListener(this)
         binding.toggleLock.setOnClickListener(this)
         // Home button for recents feature disabled
         // binding.homeButtonRecents.setOnClickListener(this)

@@ -97,7 +97,6 @@ M|Beware the barrenness of a busy life.|Socrates (attributed)
 M|Be the change that you wish to see in the world.|Arleen Lorrance (often credited to Gandhi)
 S|Whatever the mind of man can conceive and believe, it can achieve.|Napoleon Hill
 S|Your subconscious mind does not argue with you. It accepts what your conscious mind decrees.|Joseph Murphy
-S|Change your thoughts, and you change your destiny.|Joseph Murphy
 S|Whatever you impress upon your subconscious mind will be expressed on the screen of space.|Joseph Murphy
 S|The law of life is the law of belief.|Joseph Murphy
 S|Busy your mind with the concepts of harmony, health, peace, and goodwill, and wonders will happen in your life.|Joseph Murphy
@@ -156,12 +155,10 @@ S|The human brain cannot tell the difference between an experience that is vivid
 S|Your brain is a goal-seeking mechanism. Give it a clear target.|Maxwell Maltz (paraphrase)
 S|Watch your thoughts, they become words; watch your words, they become actions; watch your actions, they become habits; watch your habits, they become character.|Frank Outlaw
 S|If you realized how powerful your thoughts are, you would never think a negative thought.|Peace Pilgrim
-S|What you think, you become. What you feel, you attract. What you imagine, you create.|Buddha (attributed, modern)
 S|The universe is change; our life is what our thoughts make it.|Marcus Aurelius
 S|The soul becomes dyed with the colour of its thoughts.|Marcus Aurelius
 S|To accomplish great things, we must not only act, but also dream; not only plan, but also believe.|Anatole France
 S|All our dreams can come true, if we have the courage to pursue them.|Walt Disney
-S|If you can dream it, you can do it.|Tom Fitzgerald (Disney Epcot)
 S|The future belongs to those who believe in the beauty of their dreams.|Eleanor Roosevelt (attributed)
 S|First comes thought; then organization of that thought into ideas and plans; then transformation of those plans into reality.|Napoleon Hill
 S|You can't depend on your eyes when your imagination is out of focus.|Mark Twain
@@ -283,7 +280,6 @@ B|In a crowded marketplace, fitting in is failing.|Seth Godin
 B|Don't find customers for your products, find products for your customers.|Seth Godin
 B|The most effective marketing is word of mouth from a happy customer.|Seth Godin (paraphrase)
 B|If it scares you, it might be a good thing to try.|Seth Godin
-B|Good artists copy, great artists steal.|Pablo Picasso (attributed, via Steve Jobs)
 B|The secret of getting ahead is getting started.|Mark Twain (attributed)
 B|Under-promise and over-deliver.|Tom Peters
 B|Excellence is a moving target.|Tom Peters (paraphrase)
@@ -302,12 +298,9 @@ B|Plans are worthless, but planning is everything.|Dwight D. Eisenhower
 B|What is important is seldom urgent and what is urgent is seldom important.|Dwight D. Eisenhower (paraphrase)
 B|No plan survives first contact with the enemy.|Helmuth von Moltke (paraphrase)
 B|Everybody has a plan until they get punched in the mouth.|Mike Tyson
-B|Your network is your net worth.|Porter Gale
 B|The best entrepreneurs are not risk-takers. They are risk-eliminators.|Paul Graham (paraphrase)
-B|Sell the problem you solve, not the product you make.|Unknown (marketing maxim)
 B|It always seems impossible until it's done.|Nelson Mandela
 B|There's no shortage of remarkable ideas, what's missing is the will to execute them.|Seth Godin
-B|Work like hell. Put in 80 to 100 hour weeks every week.|Elon Musk
 B|The way to get started is to quit talking and begin doing.|Walt Disney
 B|Risk comes from not knowing what you're doing.|Warren Buffett
 B|Don't let the noise of others' opinions drown out your own inner voice.|Steve Jobs
@@ -318,14 +311,11 @@ B|The entrepreneur always searches for change, responds to it, and exploits it a
 B|A ship in harbor is safe, but that is not what ships are built for.|John A. Shedd
 B|Make every detail perfect and limit the number of details to perfect.|Jack Dorsey
 B|In the end, a vision without the ability to execute it is probably a hallucination.|Steve Case
-B|Give people more than they expect and do it cheerfully.|Unknown (business maxim)
 B|You miss 100% of the shots you don't take.|Wayne Gretzky
 B|I skate to where the puck is going to be, not where it has been.|Wayne Gretzky
-B|Great companies are built in the office, with hard work put in by a team.|Emily Weiss
 B|Your time is limited, so don't waste it living someone else's life.|Steve Jobs
 B|Products are made in the factory, but brands are created in the mind.|Walter Landor
 B|The best marketing doesn't feel like marketing.|Tom Fishburne
-B|Content is king.|Bill Gates
 B|If you can't explain it simply, you don't understand it well enough.|Unknown (often credited to Einstein)
 W|Wealth is the ability to fully experience life.|Henry David Thoreau (paraphrase)
 W|Seek wealth, not money or status. Wealth is having assets that earn while you sleep.|Naval Ravikant
@@ -411,7 +401,6 @@ W|Risk means more things can happen than will happen.|Elroy Dimson
 W|Financial peace isn't the acquisition of stuff. It's learning to live on less than you make.|Dave Ramsey
 W|Rich is having money. Wealthy is having time.|Unknown (modern maxim)
 W|The real measure of your wealth is how much you'd be worth if you lost all your money.|Unknown
-W|Do what you love and the money will follow — but only if you also learn to sell it.|Unknown (modern maxim)
 W|Never spend your money before you have it.|Thomas Jefferson
 W|Wealth flows from energy and ideas.|William Feather
 W|Money won't create success, the freedom to make it will.|Nelson Mandela
@@ -472,7 +461,6 @@ R|Don't walk behind me; I may not lead. Don't walk in front of me; I may not fol
 R|No man is an island.|John Donne
 R|If you want to go fast, go alone. If you want to go far, go together.|African proverb
 R|Alone we can do so little; together we can do so much.|Helen Keller
-R|The most important thing in communication is to hear what isn't being said.|Peter Drucker
 R|Wise men speak because they have something to say; fools because they have to say something.|Plato (attributed)
 R|Speak when you are angry and you will make the best speech you will ever regret.|Ambrose Bierce
 R|Never miss a good chance to shut up.|Will Rogers
@@ -504,9 +492,6 @@ R|The love of family and the admiration of friends is much more important than w
 R|At the end of your life, you will never regret not having passed one more test, not winning one more verdict, or not closing one more deal. You will regret time not spent with a husband, a friend, a child, or a parent.|Barbara Bush
 R|The measure of love is to love without measure.|Saint Augustine (attributed)
 R|Choose your wife or husband carefully. It's the most important decision you'll make.|Warren Buffett (paraphrase)
-R|Marry the person who will help you become your best self.|Unknown
-R|Your vibe attracts your tribe.|Unknown (modern maxim)
-R|Surround yourself with people who make you hungry for life, touch your heart, and nourish your soul.|Unknown
 R|An honest enemy is better than a false friend.|German proverb
 R|The single biggest problem in communication is the illusion that it has taken place.|William H. Whyte
 R|If you judge people, you have no time to love them.|Mother Teresa
@@ -517,8 +502,6 @@ R|A true friend is one who overlooks your failures and tolerates your success.|D
 R|To be trusted is a greater compliment than being loved.|George MacDonald
 R|Never be so busy as not to think of others.|Mother Teresa (attributed)
 R|Hurt people hurt people.|Yehuda Berg (popular phrasing)
-R|Before you diagnose yourself with depression or low self-esteem, first make sure that you are not, in fact, just surrounded by assholes.|William Gibson
-R|Love yourself first and everything else falls into line.|Lucille Ball
 R|You yourself, as much as anybody in the entire universe, deserve your love and affection.|Sharon Salzberg (after Buddhist teaching)
 H|Take care of your body. It's the only place you have to live.|Jim Rohn
 H|The greatest wealth is health.|Virgil
@@ -538,7 +521,6 @@ H|Physical fitness is not only one of the most important keys to a healthy body,
 H|No man has the right to be an amateur in the matter of physical training. What a disgrace it is for a man to grow old without ever seeing the beauty and strength of which his body is capable.|Socrates
 H|A healthy outside starts from the inside.|Robert Urich
 H|To keep the body in good health is a duty, otherwise we shall not be able to keep our mind strong and clear.|Buddha (attributed)
-H|The body achieves what the mind believes.|Unknown (fitness maxim)
 H|Strength does not come from physical capacity. It comes from an indomitable will.|Mahatma Gandhi
 H|The first wealth is health.|Ralph Waldo Emerson
 H|Our bodies are our gardens, our wills are our gardeners.|William Shakespeare
@@ -558,9 +540,7 @@ H|Early to bed and early to rise makes a man healthy, wealthy, and wise.|Benjami
 H|To eat is a necessity, but to eat intelligently is an art.|François de La Rochefoucauld
 H|One cannot think well, love well, sleep well, if one has not dined well.|Virginia Woolf
 H|We are what we eat.|Ludwig Feuerbach (paraphrase)
-H|If you don't take care of your body, where are you going to live?|Unknown
 H|The groundwork of all happiness is health.|Leigh Hunt
-H|Every time you eat is an opportunity to nourish your body.|Unknown (nutrition maxim)
 H|Exercise should be regarded as tribute to the heart.|Gene Tunney
 H|I hated every minute of training, but I said, 'Don't quit. Suffer now and live the rest of your life as a champion.'|Muhammad Ali
 H|Sitting is the new smoking.|James Levine (Mayo Clinic)
@@ -583,8 +563,6 @@ H|An early-morning walk is a blessing for the whole day.|Henry David Thoreau
 H|Methinks that the moment my legs begin to move, my thoughts begin to flow.|Henry David Thoreau
 H|All truly great thoughts are conceived while walking.|Friedrich Nietzsche
 H|If you are in a bad mood go for a walk. If you are still in a bad mood go for another walk.|Hippocrates (attributed)
-H|You can't control what goes on outside, but you can control what goes on inside.|Unknown
-H|Your phone is not your friend before bed.|Unknown (sleep hygiene maxim)
 H|Water is the driving force of all nature.|Leonardo da Vinci
 H|Pain is inevitable. Suffering is optional.|Haruki Murakami (after Buddhist teaching)
 H|To ensure good health: eat lightly, breathe deeply, live moderately, cultivate cheerfulness, and maintain an interest in life.|William Londen
@@ -655,7 +633,6 @@ D|The price of excellence is discipline. The cost of mediocrity is disappointmen
 D|Champions keep playing until they get it right.|Billie Jean King
 D|I've missed more than 9000 shots in my career. I've failed over and over and over again in my life. And that is why I succeed.|Michael Jordan
 D|Some people want it to happen, some wish it would happen, others make it happen.|Michael Jordan
-D|Talent wins games, but teamwork and intelligence win championships.|Michael Jordan
 D|Everything negative — pressure, challenges — is all an opportunity for me to rise.|Kobe Bryant
 D|Rest at the end, not in the middle.|Kobe Bryant
 D|The moment you give up is the moment you let someone else win.|Kobe Bryant
@@ -669,7 +646,6 @@ D|Ambition is the path to success. Persistence is the vehicle you arrive in.|Bil
 D|Persistence guarantees that results are inevitable.|Paramahansa Yogananda
 D|Nothing in this world can take the place of persistence. Talent will not; genius will not; education will not. Persistence and determination alone are omnipotent.|Calvin Coolidge
 D|Fall seven times, stand up eight.|Japanese proverb
-D|The secret of getting ahead is getting started. The secret of getting started is breaking your complex overwhelming tasks into small manageable tasks, and starting on the first one.|Mark Twain (attributed)
 D|Great things are done by a series of small things brought together.|Vincent van Gogh
 D|A journey of a thousand miles begins with a single step.|Lao Tzu
 D|Nature does not hurry, yet everything is accomplished.|Lao Tzu
@@ -685,7 +661,6 @@ D|You cannot escape the responsibility of tomorrow by evading it today.|Abraham 
 D|Give me six hours to chop down a tree and I will spend the first four sharpening the axe.|Abraham Lincoln (attributed)
 D|By failing to prepare, you are preparing to fail.|Benjamin Franklin (attributed)
 D|Plan your work for today and every day, then work your plan.|Margaret Thatcher
-D|It's not about having time. It's about making time.|Unknown
 D|Win the morning, win the day.|Tim Ferriss
 D|You'll never change your life until you change something you do daily.|John C. Maxwell
 D|Small disciplines repeated with consistency every day lead to great achievements gained slowly over time.|John C. Maxwell
@@ -696,13 +671,340 @@ D|The first and best victory is to conquer self.|Plato
 D|He who conquers himself is the mightiest warrior.|Confucius (attributed)
 D|Mastering others is strength. Mastering yourself is true power.|Lao Tzu
 D|Hard choices, easy life. Easy choices, hard life.|Jerzy Gregorek
-D|Show up, do the work, don't quit.|Unknown (training maxim)
-D|Work hard in silence, let your success be your noise.|Frank Ocean (attributed)
-D|Stay patient and trust your journey.|Unknown
 D|Doing the best at this moment puts you in the best place for the next moment.|Oprah Winfrey
-D|You have to be odd to be number one.|Dr. Seuss
-D|The man on top of the mountain didn't fall there.|Vince Lombardi
 D|Courage is grace under pressure.|Ernest Hemingway
-D|The harder you work for something, the greater you'll feel when you achieve it.|Unknown
 D|Excellence is the gradual result of always striving to do better.|Pat Riley
 D|There are no shortcuts to any place worth going.|Beverly Sills
+M|Nothing is at last sacred but the integrity of your own mind.|Ralph Waldo Emerson
+M|A foolish consistency is the hobgoblin of little minds.|Ralph Waldo Emerson
+M|Envy is ignorance; imitation is suicide.|Ralph Waldo Emerson
+M|Trust thyself: every heart vibrates to that iron string.|Ralph Waldo Emerson
+M|It is not enough to have a good mind; the main thing is to use it well.|René Descartes
+M|The greatest thing in the world is to know how to belong to oneself.|Michel de Montaigne
+M|Convictions are more dangerous enemies of truth than lies.|Friedrich Nietzsche
+M|The truth is rarely pure and never simple.|Oscar Wilde
+M|Most people are other people. Their thoughts are someone else's opinions, their lives a mimicry, their passions a quotation.|Oscar Wilde
+M|Whenever you find yourself on the side of the majority, it is time to pause and reflect.|Mark Twain
+M|It is easier to stay out than get out.|Mark Twain
+M|The difficulty lies, not in the new ideas, but in escaping from the old ones.|John Maynard Keynes
+M|The greatest enemy of knowledge is not ignorance, it is the illusion of knowledge.|Daniel J. Boorstin
+M|If you would be a real seeker after truth, it is necessary that at least once in your life you doubt, as far as possible, all things.|René Descartes
+M|The greatest deception men suffer is from their own opinions.|Leonardo da Vinci
+M|Our doubts are traitors, and make us lose the good we oft might win, by fearing to attempt.|William Shakespeare
+M|Man is not the creature of circumstances. Circumstances are the creatures of men.|Benjamin Disraeli
+M|The curious paradox is that when I accept myself just as I am, then I can change.|Carl Rogers
+M|The art of being wise is the art of knowing what to overlook.|William James
+M|The greatest mistake a man can make is to be afraid of making one.|Elbert Hubbard
+P|The best revenge is to be unlike him who performed the injury.|Marcus Aurelius
+P|Look within. Within is the fountain of good.|Marcus Aurelius
+P|How much more grievous are the consequences of anger than the causes of it.|Marcus Aurelius
+P|That which is not good for the bee-hive cannot be good for the bees.|Marcus Aurelius
+P|Accept the things to which fate binds you, and love the people with whom fate brings you together.|Marcus Aurelius
+P|If you wish to improve, be content to appear foolish and stupid.|Epictetus
+P|It is impossible for a man to learn what he thinks he already knows.|Epictetus
+P|Don't demand that things happen as you wish, but wish that they happen as they do happen.|Epictetus
+P|He who is everywhere is nowhere.|Seneca
+P|No man was ever wise by chance.|Seneca
+P|While we are postponing, life speeds by.|Seneca
+P|Wherever there is a human being, there is an opportunity for kindness.|Seneca
+P|Associate with those who will make a better man of you.|Seneca
+P|If one does not know to which port one is sailing, no wind is favorable.|Seneca
+P|Knowing others is intelligence; knowing yourself is true wisdom.|Lao Tzu
+P|He who knows that enough is enough will always have enough.|Lao Tzu
+P|A good traveler has no fixed plans and is not intent upon arriving.|Lao Tzu
+P|The superior man is modest in his speech, but exceeds in his actions.|Confucius
+P|To see what is right and not to do it is want of courage.|Confucius
+P|When you see a worthy person, endeavor to emulate him.|Confucius
+P|The superior man seeks what is right; the inferior one, what is profitable.|Confucius
+P|Man is born free, and everywhere he is in chains.|Jean-Jacques Rousseau
+P|Liberty means responsibility. That is why most men dread it.|George Bernard Shaw
+P|The limits of my language mean the limits of my world.|Ludwig Wittgenstein
+P|Anxiety is the dizziness of freedom.|Søren Kierkegaard
+P|He who fights with monsters should look to it that he himself does not become a monster.|Friedrich Nietzsche
+S|My experience is what I agree to attend to.|William James
+S|The greatest use of life is to spend it for something that will outlast it.|William James
+S|Action seems to follow feeling, but really action and feeling go together.|William James
+S|The ego is not master in its own house.|Sigmund Freud
+S|There is no coming to consciousness without pain.|Carl Jung
+S|Thinking is difficult, that's why most people judge.|Carl Jung (attributed)
+S|Knowing your own darkness is the best method for dealing with the darknesses of other people.|Carl Jung
+S|Every man takes the limits of his own field of vision for the limits of the world.|Arthur Schopenhauer
+S|A man can do what he wills, but he cannot will what he wills.|Arthur Schopenhauer
+S|They can because they think they can.|Virgil
+S|A man is literally what he thinks, his character being the complete sum of all his thoughts.|James Allen
+S|To desire is to obtain; to aspire is to achieve.|James Allen
+S|He who would accomplish little must sacrifice little; he who would achieve much must sacrifice much.|James Allen
+S|The soul attracts that which it secretly harbors.|James Allen
+S|Man is nothing else but what he makes of himself.|Jean-Paul Sartre
+S|Existence precedes essence.|Jean-Paul Sartre
+S|No man ever steps in the same river twice.|Heraclitus (attributed)
+S|Character is destiny.|Heraclitus
+B|It's really hard to design products by focus groups.|Steve Jobs
+B|Deciding what not to do is as important as deciding what to do.|Steve Jobs
+B|You have to start with the customer experience and work backwards to the technology.|Steve Jobs
+B|What's dangerous is not to evolve.|Jeff Bezos
+B|It is not necessary to change. Survival is not mandatory.|W. Edwards Deming
+B|Plans are only good intentions unless they immediately degenerate into hard work.|Peter Drucker
+B|Unless commitment is made, there are only promises and hopes; but no plans.|Peter Drucker
+B|Results are gained by exploiting opportunities, not by solving problems.|Peter Drucker
+B|The secret of business is to know something that nobody else knows.|Aristotle Onassis (attributed)
+B|The competitor to be feared is one who never bothers about you at all.|Henry Ford
+B|All failed companies are the same: they failed to escape competition.|Peter Thiel
+B|Execution is the missing link between aspirations and results.|Larry Bossidy
+B|The aim of marketing is to make selling superfluous.|Peter Drucker
+W|Rather go to bed supperless than rise in debt.|Benjamin Franklin
+W|If you would be wealthy, think of saving as well as getting.|Benjamin Franklin
+W|He that is of the opinion money will do everything may well be suspected of doing everything for money.|Benjamin Franklin
+W|He that goes a borrowing goes a sorrowing.|Benjamin Franklin
+W|Creditors have better memories than debtors.|Benjamin Franklin
+W|A man is rich in proportion to the number of things which he can afford to let alone.|Henry David Thoreau
+W|The price of anything is the amount of life you exchange for it.|Henry David Thoreau (paraphrase)
+W|We have no more right to consume happiness without producing it than to consume wealth without producing it.|George Bernard Shaw
+W|The art is not in making money, but in keeping it.|Proverb
+W|Investment is most intelligent when it is most businesslike.|Benjamin Graham
+W|The real key to making money in stocks is not to get scared out of them.|Peter Lynch
+W|Invert, always invert.|Carl Jacobi (popularized by Charlie Munger)
+W|Economy is the art of making the most of life.|George Bernard Shaw
+W|The rich ruleth over the poor, and the borrower is servant to the lender.|Proverbs 22:7
+W|It is difficult to get a man to understand something when his salary depends upon his not understanding it.|Upton Sinclair
+W|The market can stay irrational longer than you can stay solvent.|John Maynard Keynes (attributed)
+R|Love all, trust a few, do wrong to none.|William Shakespeare
+R|Give every man thy ear, but few thy voice.|William Shakespeare
+R|This above all: to thine own self be true.|William Shakespeare
+R|The only way to have a friend is to be one.|Ralph Waldo Emerson
+R|A friend is a person with whom I may be sincere.|Ralph Waldo Emerson
+R|A man's growth is seen in the successive choirs of his friends.|Ralph Waldo Emerson
+R|There is no remedy for love but to love more.|Henry David Thoreau
+R|A man convinced against his will is of the same opinion still.|Samuel Butler (attributed)
+R|We hate some persons because we do not know them; and will not know them because we hate them.|Charles Caleb Colton
+R|The worst sin towards our fellow creatures is not to hate them, but to be indifferent to them.|George Bernard Shaw
+R|The deepest principle in human nature is the craving to be appreciated.|William James
+R|Love is an action, never simply a feeling.|bell hooks
+R|Attention is the rarest and purest form of generosity.|Simone Weil
+R|Love is the extremely difficult realization that something other than oneself is real.|Iris Murdoch
+H|Everything in excess is opposed to nature.|Hippocrates
+H|The greatest of follies is to sacrifice health for any other kind of happiness.|Arthur Schopenhauer
+H|A healthy beggar is happier than a sick king.|Arthur Schopenhauer
+H|An ounce of prevention is worth a pound of cure.|Benjamin Franklin
+H|Eat to live, and not live to eat.|Benjamin Franklin
+H|He that takes medicine and neglects diet wastes the skill of the physician.|Chinese proverb
+H|To lengthen thy life, lessen thy meals.|Benjamin Franklin
+H|The sovereign invigorator of the body is exercise, and of all the exercises walking is the best.|Thomas Jefferson
+H|Take rest; a field that has rested gives a bountiful crop.|Ovid
+H|A sad soul can kill you quicker, far quicker, than a germ.|John Steinbeck
+H|A ruffled mind makes a restless pillow.|Charlotte Brontë
+H|The more one does and sees and feels, the more one is able to do.|Amelia Earhart
+H|There is more wisdom in your body than in your deepest philosophy.|Friedrich Nietzsche
+D|Habit is either the best of servants or the worst of masters.|Nathaniel Emmons (attributed)
+D|The chains of habit are too weak to be felt until they are too strong to be broken.|Samuel Johnson (attributed)
+D|Habit is habit, and not to be flung out of the window by any man, but coaxed downstairs a step at a time.|Mark Twain
+D|Sloth makes all things difficult, but industry all easy.|Benjamin Franklin
+D|Diligence is the mother of good luck.|Benjamin Franklin
+D|He that can have patience can have what he will.|Benjamin Franklin
+D|Drive thy business, let not that drive thee.|Benjamin Franklin
+D|Little strokes fell great oaks.|Benjamin Franklin
+D|He that is good for making excuses is seldom good for anything else.|Benjamin Franklin (attributed)
+D|No man is fit to command another that cannot command himself.|William Penn
+D|Nothing will work unless you do.|Maya Angelou
+D|I never dreamed about success. I worked for it.|Estée Lauder
+D|If there is no struggle, there is no progress.|Frederick Douglass
+D|The shorter way to do many things is to do only one thing at a time.|Samuel Smiles
+D|A man without a purpose is like a ship without a rudder.|Thomas Carlyle
+D|Our main business is not to see what lies dimly at a distance, but to do what lies clearly at hand.|Thomas Carlyle
+D|The beginning is the most important part of the work.|Plato
+D|Do not wait to strike till the iron is hot; but make it hot by striking.|William Butler Yeats
+D|Inspiration exists, but it has to find you working.|Pablo Picasso
+D|You cannot plough a field by turning it over in your mind.|Irish proverb
+L|The important thing is not to stop questioning.|Albert Einstein
+L|Education is what remains after one has forgotten what one has learned in school.|Albert Einstein (attributed)
+L|Everything should be made as simple as possible, but not simpler.|Albert Einstein (attributed)
+L|Science is a way of thinking much more than it is a body of knowledge.|Carl Sagan
+L|Extraordinary claims require extraordinary evidence.|Carl Sagan
+L|The saddest aspect of life right now is that science gathers knowledge faster than society gathers wisdom.|Isaac Asimov
+L|What I cannot create, I do not understand.|Richard Feynman
+L|For a successful technology, reality must take precedence over public relations, for nature cannot be fooled.|Richard Feynman
+L|If I have seen further it is by standing on the shoulders of giants.|Isaac Newton
+L|Not ignorance, but ignorance of ignorance, is the death of knowledge.|Alfred North Whitehead
+L|Seek simplicity and distrust it.|Alfred North Whitehead
+L|Learning without thought is labor lost; thought without learning is perilous.|Confucius
+L|Real knowledge is to know the extent of one's ignorance.|Confucius (attributed)
+L|By three methods we may learn wisdom: first, by reflection, which is noblest; second, by imitation, which is easiest; and third, by experience, which is the bitterest.|Confucius (attributed)
+L|Reading maketh a full man; conference a ready man; and writing an exact man.|Francis Bacon
+L|Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.|Francis Bacon
+L|A wise man will make more opportunities than he finds.|Francis Bacon
+L|I have no special talents. I am only passionately curious.|Albert Einstein
+L|Live as if you were to die tomorrow. Learn as if you were to live forever.|Mahatma Gandhi (attributed)
+L|The roots of education are bitter, but the fruit is sweet.|Aristotle (attributed)
+L|The only good is knowledge and the only evil is ignorance.|Socrates (via Diogenes Laërtius)
+C|The brave man is not he who does not feel afraid, but he who conquers that fear.|Nelson Mandela
+C|The only thing we have to fear is fear itself.|Franklin D. Roosevelt
+C|It is hard to fail, but it is worse never to have tried to succeed.|Theodore Roosevelt
+C|Far better is it to dare mighty things, to win glorious triumphs, even though checkered by failure, than to take rank with those poor spirits who neither enjoy much nor suffer much.|Theodore Roosevelt
+C|It is not the critic who counts. The credit belongs to the man who is actually in the arena.|Theodore Roosevelt
+C|A person who never made a mistake never tried anything new.|Albert Einstein (attributed)
+C|Failure is simply the opportunity to begin again, this time more intelligently.|Henry Ford
+C|Many of life's failures are people who did not realize how close they were to success when they gave up.|Thomas Edison (attributed)
+C|Genius is one percent inspiration and ninety-nine percent perspiration.|Thomas Edison
+C|Mistakes are the portals of discovery.|James Joyce
+C|Freedom is nothing else but a chance to be better.|Albert Camus
+C|Never confuse a single defeat with a final defeat.|F. Scott Fitzgerald
+C|Not everything that is faced can be changed, but nothing can be changed until it is faced.|James Baldwin
+C|The most common way people give up their power is by thinking they don't have any.|Alice Walker
+C|Life shrinks or expands in proportion to one's courage.|Anaïs Nin
+C|Nothing in life is to be feared, it is only to be understood.|Marie Curie
+C|Cowards die many times before their deaths; the valiant never taste of death but once.|William Shakespeare
+C|There is a tide in the affairs of men, which, taken at the flood, leads on to fortune.|William Shakespeare
+C|Fortune favors the brave.|Terence
+C|He who fears he shall suffer, already suffers what he fears.|Michel de Montaigne
+C|Never was anything great achieved without danger.|Niccolò Machiavelli
+C|The greater the obstacle, the more glory in overcoming it.|Molière
+C|Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.|Samuel Beckett
+T|It is not that we have a short time to live, but that we waste a lot of it.|Seneca
+T|Life is long if you know how to use it.|Seneca
+T|Begin at once to live, and count each separate day as a separate life.|Seneca
+T|Whatever can happen at any time can happen today.|Seneca
+T|You act like mortals in all that you fear, and like immortals in all that you desire.|Seneca
+T|The whole future lies in uncertainty: live immediately.|Seneca
+T|It is not death that a man should fear, but he should fear never beginning to live.|Marcus Aurelius
+T|Do not act as if you were going to live ten thousand years.|Marcus Aurelius
+T|Confine yourself to the present.|Marcus Aurelius
+T|No one saves us but ourselves. No one can and no one may.|Buddha (attributed)
+T|Teach us to number our days, that we may apply our hearts unto wisdom.|Psalm 90:12
+T|The days are long, but the years are short.|Gretchen Rubin
+T|Dost thou love life? Then do not squander time, for that's the stuff life is made of.|Benjamin Franklin
+T|You may delay, but time will not.|Benjamin Franklin
+T|Time is the most valuable thing a man can spend.|Theophrastus
+T|How we spend our days is, of course, how we spend our lives.|Annie Dillard
+T|Tell me, what is it you plan to do with your one wild and precious life?|Mary Oliver
+T|Life is what happens to you while you're busy making other plans.|Allen Saunders (popularized by John Lennon)
+T|The proper function of man is to live, not to exist.|Jack London
+T|He who is not busy being born is busy dying.|Bob Dylan
+T|There is no wealth but life.|John Ruskin
+T|For everything you have missed, you have gained something else.|Ralph Waldo Emerson
+A|Write your most important outcome for the day before opening social media.|Daily lesson
+A|Schedule uninterrupted work on your calendar instead of relying on motivation.|Daily lesson
+A|Put your phone in another room during demanding work.|Daily lesson
+A|Start an avoided task for ten minutes without requiring yourself to finish it.|Daily lesson
+A|Define what "finished" means before starting a project.|Daily lesson
+A|Measure completed outputs, not hours spent looking busy.|Daily lesson
+A|Prepare tomorrow's workspace before ending today's work.|Daily lesson
+A|Protect your highest-energy hours for your hardest work.|Daily lesson
+A|Review your calendar weekly and remove commitments that no longer serve a purpose.|Daily lesson
+A|Replace an unwanted habit with a specific alternative behavior instead of just resisting it.|Daily lesson
+A|Make good habits easier by cutting the number of steps needed to begin.|Daily lesson
+A|Write down evidence that could prove your current belief wrong.|Daily lesson
+A|Ask what you would advise a friend facing your exact situation.|Daily lesson
+A|Delay important decisions when you are very angry or sleep-deprived.|Daily lesson
+A|Whenever you catch yourself worrying, name one action you control.|Daily lesson
+A|Keep a decision journal: write your assumptions and expected outcome before big decisions.|Daily lesson
+A|Don't confuse a bad outcome with a bad decision. Judge the process, not just the result.|Daily lesson
+A|Ask: what would have to be true for this business idea to succeed?|Daily lesson
+A|Find your biggest untested business assumption before building more.|Daily lesson
+A|Ask customers about what they did in the past, not what they say they would do.|Daily lesson
+A|Compliments are not validation. Test whether someone will actually pay.|Daily lesson
+A|Deliver a service manually before automating it.|Daily lesson
+A|Write one sentence explaining the problem your business solves. If you can't, you don't know yet.|Daily lesson
+A|Find out who controls the budget before you pitch.|Daily lesson
+A|Calculate exactly how much money or time your product saves the customer. That's your pitch.|Daily lesson
+A|Know your profit per sale after all direct costs.|Daily lesson
+A|Repeat customers matter more than first-time sales. Track them.|Daily lesson
+A|Interview customers who stopped using your product. They tell you what fans won't.|Daily lesson
+A|Ask existing customers what nearly stopped them from buying.|Daily lesson
+A|Test interest with a simple landing page before building a full product.|Daily lesson
+A|Set a budget and a deadline for every business experiment.|Daily lesson
+A|Decide in advance when you will abandon an idea that isn't working.|Daily lesson
+A|Your real competitor is often the customer's current workaround, not another startup.|Daily lesson
+A|Offer a small paid pilot before proposing a large project.|Daily lesson
+A|Document recurring work before delegating or automating it.|Daily lesson
+A|Revenue invoiced is not cash collected. Track cash.|Daily lesson
+A|Know your runway: cash in the bank divided by monthly burn.|Daily lesson
+A|Keep business and personal money in separate accounts.|Daily lesson
+A|Set aside tax money before treating income as spendable.|Daily lesson
+A|Review subscriptions monthly and cancel anything that doesn't earn its place.|Daily lesson
+A|Before subscribing, multiply the monthly price by twelve.|Daily lesson
+A|Keep an emergency fund for your essential expenses. It buys you the freedom to say no.|Daily lesson
+A|List every debt, its interest rate and payment in one place.|Daily lesson
+A|Compare investments on fees, risk, liquidity and tax, not just advertised returns.|Daily lesson
+A|Don't put money you need in the next year into volatile assets.|Daily lesson
+A|Leverage multiplies losses as fast as gains.|Daily lesson
+A|Ask how much you could lose before asking how much you could gain.|Daily lesson
+A|Never invest in something whose payoff you can't explain in two sentences.|Daily lesson
+A|Pay off high-interest debt before taking speculative risks.|Daily lesson
+A|Calculate your net worth: assets minus liabilities. Track it every quarter.|Daily lesson
+A|Wait 48 hours before any expensive non-essential purchase.|Daily lesson
+A|Check the total cost of owning something, not just the price of buying it.|Daily lesson
+A|Buy for usefulness, not to impress people.|Daily lesson
+A|Negotiate recurring costs, not just one-time purchases. Small monthly savings compound.|Daily lesson
+A|Research market prices before any negotiation.|Daily lesson
+A|Decide your walk-away point before discussing price.|Daily lesson
+A|Your power in a negotiation is your best alternative. Build one first.|Daily lesson
+A|In a negotiation, ask open questions and listen for what the other side really values.|Daily lesson
+A|Summarize the other person's position before arguing yours.|Daily lesson
+A|After asking an important question, stay silent and let them answer.|Daily lesson
+A|Negotiate scope, timelines and payment terms, not only price.|Daily lesson
+A|Never give a concession without getting something back.|Daily lesson
+A|Confirm important agreements in writing.|Daily lesson
+A|Estimate the work before promising a delivery date.|Daily lesson
+A|When feedback is vague, ask for one specific example.|Daily lesson
+A|After meetings, send a short summary: decisions, owners, deadlines.|Daily lesson
+A|Ask whether a meeting could be a written update instead.|Daily lesson
+A|Read the primary source before repeating a surprising claim.|Daily lesson
+A|After reading, test your memory instead of rereading. Recall builds memory.|Daily lesson
+A|Space out revision across days. Cramming fades fast.|Daily lesson
+A|Explain a hard concept without notes. The gaps show you what to learn.|Daily lesson
+A|Keep an error log of why your solutions failed.|Daily lesson
+A|Seek feedback from someone skilled enough to spot your specific weaknesses.|Daily lesson
+A|Build a small working example to test whether you really understand something.|Daily lesson
+A|Estimate the answer before calculating it. It trains your number sense.|Daily lesson
+A|Correlation is not causation. Ask what else could explain the link.|Daily lesson
+A|Study failed businesses too. Success stories alone mislead you (survivorship bias).|Daily lesson
+A|Read the strongest version of the opposing argument before forming a strong opinion.|Daily lesson
+A|Think in probabilities, not certainties.|Daily lesson
+A|Before a big project, run a premortem: imagine it failed and list why.|Daily lesson
+A|Separate reversible decisions (decide fast) from irreversible ones (decide slowly).|Daily lesson
+A|Track your predictions to learn whether your confidence matches your accuracy.|Daily lesson
+A|Aim for seven to nine hours of sleep. It's a performance tool, not a luxury.|Daily lesson
+A|Keep your wake-up time consistent, including weekends.|Daily lesson
+A|Get outdoor daylight soon after waking.|Daily lesson
+A|Avoid caffeine late in the day if it affects your sleep.|Daily lesson
+A|Keep your bedroom dark, quiet and cool.|Daily lesson
+A|Take a short walk after meals.|Daily lesson
+A|Train your major muscle groups at least twice a week.|Daily lesson
+A|Break up long sitting with short movement breaks.|Daily lesson
+A|Eat enough protein to maintain muscle as you age.|Daily lesson
+A|Prefer whole fruit over juice.|Daily lesson
+A|Prepare healthy meals in advance for busy days.|Daily lesson
+A|Supplements don't replace sleep, food and exercise.|Daily lesson
+A|Book preventive health and dental checkups instead of waiting for symptoms.|Daily lesson
+A|Sit for ten minutes with no screen. Learn to be comfortable with low stimulation.|Daily lesson
+A|Name the exact emotion you feel before deciding how to respond.|Daily lesson
+A|Give someone your full attention in an important conversation. Phone away.|Daily lesson
+A|Make appreciation specific: say exactly what the person did.|Daily lesson
+A|Ask for clarification instead of assuming someone's motives.|Daily lesson
+A|Set boundaries by clearly stating what you can and cannot commit to.|Daily lesson
+A|Apologize for the specific action, without defending your intentions.|Daily lesson
+A|Help people in your network without asking for anything. It compounds.|Daily lesson
+A|Spend time with people whose habits you want to have.|Daily lesson
+A|Unfollow accounts that make you compare yourself unproductively.|Daily lesson
+A|Make promises to yourself small enough to keep on your worst day.|Daily lesson
+A|Missed a day? Resume the habit today. Never miss twice.|Daily lesson
+A|Pick one specific goal for the next 30 days instead of several.|Daily lesson
+A|End each workday by writing the first action for tomorrow.|Daily lesson
+A|Warren Buffett has said he spends most of his day reading. Read before you react.|Daily lesson
+A|Bill Gates famously took "think weeks" to read and reflect. Block thinking time on your calendar.|Daily lesson
+A|Jeff Bezos says he prioritizes eight hours of sleep so his decisions are better. Guard your sleep.|Daily lesson
+A|Before buying anything big, ask: will this earn, save, or teach me something?|Daily lesson
+A|Learn to sell. Every business, job and idea depends on persuading someone.|Daily lesson
+A|Raise your prices when demand exceeds what you can deliver.|Daily lesson
+A|Pay yourself first: move savings out automatically on payday.|Daily lesson
+A|Automate investing so it happens without willpower.|Daily lesson
+A|Build skills that are rare and valuable. Your income follows your scarcity.|Daily lesson
+A|Own equity in something. Salary alone rarely makes anyone wealthy.|Daily lesson
+A|Write down your top three goals and read them every morning.|Daily lesson
+A|Say no to good opportunities to protect great ones.|Daily lesson
+A|Once a week, ask: what am I avoiding that would change everything if I did it?|Daily lesson
+A|Read one chapter of a useful book every day. Twenty pages a day is over twenty books a year.|Daily lesson
+A|Track where every rupee goes for one month. Awareness alone changes spending.|Daily lesson
+A|Fix your weakest money habit before chasing higher returns.|Daily lesson
+A|Ask for referrals from happy customers. Trust transfers.|Daily lesson
+A|Follow up. Most deals and opportunities are lost by not sending the second message.|Daily lesson

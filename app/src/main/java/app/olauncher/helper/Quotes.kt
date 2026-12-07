@@ -36,29 +36,15 @@ object Quotes {
         return out
     }
 
-    private fun today(): Long {
-        val now = System.currentTimeMillis()
-        return (now + TimeZone.getDefault().getOffset(now)) / 86_400_000L
-    }
+    val INTERVAL_HOURS = intArrayOf(12, 24, 48, 72, 168)
 
-    // Today's quote, plus however many times the user tapped "next" today
+    // Changes automatically every N hours (12h steps, aligned to local midnight/noon); no manual skipping
     fun current(context: Context): Quote? {
         val list = load(context)
         if (list.isEmpty()) return null
-        val prefs = Prefs(context)
-        val day = today()
-        val extra = if (prefs.quoteTapDay == day) prefs.quoteTaps else 0
-        return list[((day + extra) % list.size).toInt()]
-    }
-
-    fun next(context: Context): Quote? {
-        val prefs = Prefs(context)
-        val day = today()
-        if (prefs.quoteTapDay != day) {
-            prefs.quoteTapDay = day
-            prefs.quoteTaps = 0
-        }
-        prefs.quoteTaps = prefs.quoteTaps + 1
-        return current(context)
+        val now = System.currentTimeMillis()
+        val local = now + TimeZone.getDefault().getOffset(now)
+        val slot = local / (Prefs(context).quoteIntervalHours * 3_600_000L)
+        return list[(slot % list.size).toInt()]
     }
 }

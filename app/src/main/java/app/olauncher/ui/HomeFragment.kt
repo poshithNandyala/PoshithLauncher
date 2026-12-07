@@ -237,7 +237,6 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.setDefaultLauncher.setOnLongClickListener(this)
         binding.tvScreenTime.setOnClickListener(this)
         binding.tvScreenTime.setOnLongClickListener(this)
-        binding.quote.setOnClickListener { Quotes.next(requireContext()); populateQuote() }
         binding.focusQuick.setOnClickListener { startFocus() }
         binding.focusQuick.setOnLongClickListener { pickFocusDuration(it); true }
 

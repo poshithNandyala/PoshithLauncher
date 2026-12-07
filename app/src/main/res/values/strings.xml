@@ -178,6 +178,8 @@
     <string name="unable_to_open_shortcut">Unable to open shortcut</string>
     <string name="search_only_drawer">Show apps only when searching</string>
     <string name="daily_quote">Daily quote</string>
+    <string name="quote_interval">New quote every</string>
+    <string name="hours_short">%d h</string>
     <string name="focus_quick">◉  deep focus</string>
     <string name="deep_focus">Deep focus</string>
     <string name="focus_duration">Duration</string>

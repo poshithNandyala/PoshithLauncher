@@ -255,13 +255,9 @@ class Prefs(context: Context) {
         get() = prefs.getBoolean("SHOW_QUOTE", true)
         set(value) = prefs.edit { putBoolean("SHOW_QUOTE", value) }
 
-    var quoteTapDay: Long
-        get() = prefs.getLong("QUOTE_TAP_DAY", 0L)
-        set(value) = prefs.edit { putLong("QUOTE_TAP_DAY", value) }
-
-    var quoteTaps: Int
-        get() = prefs.getInt("QUOTE_TAPS", 0)
-        set(value) = prefs.edit { putInt("QUOTE_TAPS", value) }
+    var quoteIntervalHours: Int
+        get() = prefs.getInt("QUOTE_INTERVAL_HOURS", 24).coerceAtLeast(12)
+        set(value) = prefs.edit { putInt("QUOTE_INTERVAL_HOURS", value) }
 
     // Seconds the emergency exit must be held; never below 60
     var focusExitHoldSeconds: Int
