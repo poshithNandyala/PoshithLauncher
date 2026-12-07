@@ -176,6 +176,7 @@
     <string name="invalid_shortcut">Invalid shortcut</string>
     <string name="shortcut_not_found">Shortcut not found</string>
     <string name="unable_to_open_shortcut">Unable to open shortcut</string>
+    <string name="search_only_drawer">Show apps only when searching</string>
     <string name="deep_focus">Deep focus</string>
     <string name="focus_duration">Duration</string>
     <string name="focus_start">Start deep focus</string>

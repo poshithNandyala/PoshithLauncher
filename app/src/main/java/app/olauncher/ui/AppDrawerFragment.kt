@@ -233,7 +233,8 @@ class AppDrawerFragment : BaseFragment() {
             privateSpaceSettingsListener = {
                 viewModel.openPrivateSpaceSettings()
                 findNavController().popBackStack(R.id.mainFragment, false)
-            }
+            },
+            searchOnly = flag == Constants.FLAG_LAUNCH_APP && prefs.searchOnlyDrawer,
         )
 
         linearLayoutManager = object : LinearLayoutManager(requireContext()) {
@@ -370,7 +371,8 @@ class AppDrawerFragment : BaseFragment() {
     override fun onStart() {
         super.onStart()
         cachedIsCjkKeyboard = null
-        binding.search.showKeyboard(prefs.autoShowKeyboard)
+        // Search-only drawer is useless without the keyboard
+        binding.search.showKeyboard(prefs.autoShowKeyboard || (flag == Constants.FLAG_LAUNCH_APP && prefs.searchOnlyDrawer))
     }
 
     override fun onStop() {

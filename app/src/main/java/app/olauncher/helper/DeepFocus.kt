@@ -146,8 +146,19 @@ object DeepFocus {
     )
     private val SYSTEM_ALLOWED_PARTS = listOf("incallui", "telecom", "emergency", "permissioncontroller")
 
-    // ponytail: rebuilt per call; cheap (a few binder calls), cache if it shows up in profiling
+    private var cachedAllowed: Set<String> = emptySet()
+    private var cachedAt = 0L
+
+    // Cached 5s: the accessibility service asks on every window change
     fun allowedPackages(context: Context): Set<String> {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - cachedAt < 5000 && cachedAllowed.isNotEmpty()) return cachedAllowed
+        cachedAllowed = buildAllowed(context)
+        cachedAt = now
+        return cachedAllowed
+    }
+
+    private fun buildAllowed(context: Context): Set<String> {
         val set = HashSet<String>(SYSTEM_ALLOWED)
         set += context.packageName
         defaultDialer(context)?.let { set += it }

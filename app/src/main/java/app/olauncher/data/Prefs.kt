@@ -144,6 +144,11 @@ class Prefs(context: Context) {
         get() = prefs.getBoolean(LOCK_MODE, false)
         set(value) = prefs.edit { putBoolean(LOCK_MODE, value).apply() }
 
+    // App drawer stays empty until the user types (on by default)
+    var searchOnlyDrawer: Boolean
+        get() = prefs.getBoolean("SEARCH_ONLY_DRAWER", true)
+        set(value) = prefs.edit { putBoolean("SEARCH_ONLY_DRAWER", value) }
+
     var autoShowKeyboard: Boolean
         get() = prefs.getBoolean(AUTO_SHOW_KEYBOARD, true)
         set(value) = prefs.edit { putBoolean(AUTO_SHOW_KEYBOARD, value).apply() }

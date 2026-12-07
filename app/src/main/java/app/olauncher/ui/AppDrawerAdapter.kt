@@ -35,6 +35,8 @@ class AppDrawerAdapter(
     private val appRenameListener: (AppModel, String) -> Unit,
     private val privateSpaceToggleListener: () -> Unit = {},
     private val privateSpaceSettingsListener: () -> Unit = {},
+    // Launch drawer only: show nothing until there is a query
+    private val searchOnly: Boolean = false,
 ) : ListAdapter<AppModel, RecyclerView.ViewHolder>(DIFF_CALLBACK), Filterable {
 
     companion object {
@@ -134,7 +136,7 @@ class AppDrawerAdapter(
                 isBangSearch = charSearch?.startsWith("!") ?: false
                 autoLaunch = allowAutoLaunch && (charSearch?.startsWith(" ")?.not() ?: true)
 
-                val appFilteredList = (if (charSearch.isNullOrBlank()) appsList
+                val appFilteredList = (if (charSearch.isNullOrBlank()) (if (searchOnly) mutableListOf() else appsList)
                 else appsList.filter { app ->
                     app !is AppModel.PrivateSpaceHeader && appLabelMatches(app.appLabel, charSearch)
                 } as MutableList<AppModel>)
@@ -192,8 +194,9 @@ class AppDrawerAdapter(
             )
         )
         this.appsList = appsList
-        this.appFilteredList = appsList
-        submitList(appsList)
+        // The fragment re-filters right after; don't flash the full list in search-only mode
+        this.appFilteredList = if (searchOnly) mutableListOf() else appsList
+        submitList(this.appFilteredList)
     }
 
     fun launchFirstInList() {
