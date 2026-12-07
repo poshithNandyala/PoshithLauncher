@@ -46,6 +46,12 @@ A minimal, ad-free Android launcher built for focus: a clean text-only home scre
 ```
 Requires JDK 17. Release signing reads `keystore.properties` (not included); without it the build is signed with the debug key.
 
-## Credits and license
+## Thank you
+
+A huge thank you to **[Tanuj](https://github.com/tanujnotes)** for creating [Olauncher](https://github.com/tanujnotes/Olauncher) and sharing it as open source. Poshith Launcher is built on top of his clean, thoughtful work; without it, this project wouldn't exist.
+
+Thanks also to everyone who has contributed code, translations and bug reports to Olauncher over the years. Their work lives on here too.
+
+## License
 
 Fork of [Olauncher](https://github.com/tanujnotes/Olauncher) by Tanuj, licensed under [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.en.html). This project is also GPLv3.
