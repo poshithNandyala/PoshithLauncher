@@ -13,6 +13,8 @@ import android.provider.Telephony
 import android.service.notification.NotificationListenerService
 import android.telecom.TelecomManager
 import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
+import app.olauncher.R
 import app.olauncher.data.Prefs
 import app.olauncher.ui.FocusActivity
 
@@ -27,14 +29,28 @@ object DeepFocus {
     fun remainingMs(context: Context): Long =
         (Prefs(context).focusEndTime - System.currentTimeMillis()).coerceAtLeast(0)
 
-    fun start(context: Context, minutes: Int) {
+    // One entry point for every "start" button: returns the screen to show next — a permission screen
+    // if something is missing, otherwise the focus timer (and the session has started)
+    fun begin(context: Context, minutes: Int): Intent {
+        if (!accessibilityReady(context)) {
+            context.showToast(context.getString(R.string.focus_need_accessibility), Toast.LENGTH_LONG)
+            return Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        if (!notificationAccessReady(context)) {
+            context.showToast(context.getString(R.string.focus_need_notifications), Toast.LENGTH_LONG)
+            return notificationAccessIntent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        if (!isActive(context)) start(context, minutes)
+        return focusIntent(context)
+    }
+
+    private fun start(context: Context, minutes: Int) {
         val end = System.currentTimeMillis() + minutes * 60_000L
         Prefs(context).focusEndTime = end
         enableDnd(context)
         scheduleEnd(context, end)
         FocusNotificationService.instance?.snoozeBlocked()
             ?: NotificationListenerService.requestRebind(ComponentName(context, FocusNotificationService::class.java))
-        open(context)
     }
 
     // Idempotent: called on early exit, on completion, and by the end alarm / boot receiver
@@ -116,12 +132,10 @@ object DeepFocus {
         }
     }
 
-    fun open(context: Context) {
-        context.startActivity(
-            Intent(context, FocusActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-        )
-    }
+    fun focusIntent(context: Context): Intent = Intent(context, FocusActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+
+    fun open(context: Context) = context.startActivity(focusIntent(context))
 
     fun defaultDialer(context: Context): String? = try {
         context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage

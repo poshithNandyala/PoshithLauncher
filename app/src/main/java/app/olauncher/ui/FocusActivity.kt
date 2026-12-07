@@ -20,6 +20,7 @@ import app.olauncher.data.Prefs
 import app.olauncher.databinding.ActivityFocusBinding
 import app.olauncher.helper.DeepFocus
 import app.olauncher.helper.MyAccessibilityService
+import app.olauncher.helper.Quotes
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.showToast
 import java.util.Date
@@ -78,6 +79,10 @@ class FocusActivity : AppCompatActivity() {
             DateFormat.getTimeFormat(this).format(Date(Prefs(this).focusEndTime))
         )
         populateApps()
+        Quotes.current(this)?.let {
+            binding.quote.text = "“${it.text}”"
+            binding.quoteAuthor.text = "— ${it.author}"
+        }
         // Timer is up; drop the instant cover the blocker drew over the blocked app
         binding.root.post { MyAccessibilityService.instance?.hideCover() }
         handler.removeCallbacks(tick)

@@ -79,6 +79,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.homeAppsNum.text = prefs.homeAppsNum.toString()
         populateKeyboardText()
         populateSearchOnly()
+        binding.showQuote.text = getString(if (prefs.showQuote) R.string.on else R.string.off)
         populateScreenTimeOnOff()
         populateLockSettings()
         // Home button for recents feature disabled
@@ -106,6 +107,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             // Home button for recents feature disabled
             // R.id.homeButtonRecents -> toggleHomeButtonRecents()
             R.id.autoShowKeyboard -> toggleKeyboardText()
+            R.id.showQuote -> {
+                prefs.showQuote = !prefs.showQuote
+                binding.showQuote.text = getString(if (prefs.showQuote) R.string.on else R.string.off)
+            }
             R.id.searchOnlyDrawer -> {
                 prefs.searchOnlyDrawer = !prefs.searchOnlyDrawer
                 populateSearchOnly()
@@ -159,6 +164,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.setLauncher.setOnClickListener(this)
         binding.autoShowKeyboard.setOnClickListener(this)
         binding.searchOnlyDrawer.setOnClickListener(this)
+        binding.showQuote.setOnClickListener(this)
         binding.toggleLock.setOnClickListener(this)
         // Home button for recents feature disabled
         // binding.homeButtonRecents.setOnClickListener(this)
@@ -738,18 +744,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun startDeepFocus() {
-        val context = requireContext()
-        if (!DeepFocus.accessibilityReady(context)) {
-            context.showToast(getString(R.string.focus_need_accessibility), Toast.LENGTH_LONG)
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-            return
-        }
-        if (!DeepFocus.notificationAccessReady(context)) {
-            context.showToast(getString(R.string.focus_need_notifications), Toast.LENGTH_LONG)
-            startActivity(DeepFocus.notificationAccessIntent())
-            return
-        }
-        DeepFocus.start(context, prefs.focusMinutes)
+        startActivity(DeepFocus.begin(requireContext(), prefs.focusMinutes))
     }
 
     override fun onDestroyView() {

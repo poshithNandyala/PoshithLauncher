@@ -1,0 +1,708 @@
+M|The mind is everything. What you think you become.|Buddha (Dhammapada, paraphrase)
+M|Men are disturbed not by things, but by the opinions about things.|Epictetus
+M|Whether you think you can, or you think you can't, you're right.|Henry Ford
+M|The only way to make sense out of change is to plunge into it, move with it, and join the dance.|Alan Watts
+M|We don't see things as they are, we see them as we are.|Anaïs Nin
+M|It ain't what you don't know that gets you into trouble. It's what you know for sure that just ain't so.|Mark Twain (attributed)
+M|The first principle is that you must not fool yourself, and you are the easiest person to fool.|Richard Feynman
+M|Everything can be taken from a man but one thing: the last of the human freedoms, to choose one's attitude in any given set of circumstances.|Viktor Frankl
+M|Between stimulus and response there is a space. In that space is our power to choose our response.|Viktor Frankl (attributed)
+M|You have power over your mind, not outside events. Realize this, and you will find strength.|Marcus Aurelius
+M|If you are distressed by anything external, the pain is not due to the thing itself, but to your estimate of it; and this you have the power to revoke at any moment.|Marcus Aurelius
+M|No man is free who is not master of himself.|Epictetus
+M|A man is but the product of his thoughts. What he thinks, he becomes.|Mahatma Gandhi
+M|The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.|Albert Einstein (attributed)
+M|Until you make the unconscious conscious, it will direct your life and you will call it fate.|Carl Jung (paraphrase)
+M|The privilege of a lifetime is to become who you truly are.|Carl Jung
+M|He who has a why to live can bear almost any how.|Friedrich Nietzsche
+M|What we fear doing most is usually what we most need to do.|Tim Ferriss
+M|Your beliefs become your thoughts, your thoughts become your words, your words become your actions.|Mahatma Gandhi (attributed)
+M|The greatest discovery of my generation is that a human being can alter his life by altering his attitudes.|William James (attributed)
+M|Act as if what you do makes a difference. It does.|William James
+M|Believe that life is worth living and your belief will help create the fact.|William James
+M|The cave you fear to enter holds the treasure you seek.|Joseph Campbell
+M|We must be willing to let go of the life we planned so as to have the life that is waiting for us.|Joseph Campbell
+M|Do not go where the path may lead, go instead where there is no path and leave a trail.|Ralph Waldo Emerson (attributed)
+M|What lies behind us and what lies before us are tiny matters compared to what lies within us.|Ralph Waldo Emerson (attributed)
+M|To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.|Ralph Waldo Emerson (attributed)
+M|Nothing is either good or bad, but thinking makes it so.|William Shakespeare
+M|The mind is its own place, and in itself can make a heaven of hell, a hell of heaven.|John Milton
+M|Most people would rather die than think; in fact, they do so.|Bertrand Russell
+M|The whole problem with the world is that fools and fanatics are always so certain of themselves, and wiser people so full of doubts.|Bertrand Russell
+M|Doubt is not a pleasant condition, but certainty is absurd.|Voltaire
+M|It is the mark of an educated mind to be able to entertain a thought without accepting it.|Aristotle (attributed)
+M|The unexamined life is not worth living.|Socrates
+M|I know that I know nothing.|Socrates
+M|Life is not a problem to be solved, but a reality to be experienced.|Søren Kierkegaard
+M|Life can only be understood backwards; but it must be lived forwards.|Søren Kierkegaard
+M|Comparison is the thief of joy.|Theodore Roosevelt (attributed)
+M|It's not the mountain we conquer, but ourselves.|Edmund Hillary
+M|Everyone thinks of changing the world, but no one thinks of changing himself.|Leo Tolstoy
+M|If you want to be happy, be.|Leo Tolstoy
+M|We suffer more often in imagination than in reality.|Seneca
+M|Luck is what happens when preparation meets opportunity.|Seneca
+M|He who is brave is free.|Seneca
+M|It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.|Seneca
+M|The happiness of your life depends upon the quality of your thoughts.|Marcus Aurelius
+M|Waste no more time arguing what a good man should be. Be one.|Marcus Aurelius
+M|The impediment to action advances action. What stands in the way becomes the way.|Marcus Aurelius
+M|You could leave life right now. Let that determine what you do and say and think.|Marcus Aurelius
+M|If it is not right, do not do it; if it is not true, do not say it.|Marcus Aurelius
+M|First say to yourself what you would be; and then do what you have to do.|Epictetus
+M|Don't explain your philosophy. Embody it.|Epictetus
+M|Wealth consists not in having great possessions, but in having few wants.|Epictetus
+M|Freedom is the only worthy goal in life. It is won by disregarding things that lie beyond our control.|Epictetus
+M|Most of the shadows of this life are caused by our standing in our own sunshine.|Ralph Waldo Emerson
+M|You are never too old to set another goal or to dream a new dream.|C. S. Lewis (attributed)
+M|Change your thoughts and you change your world.|Norman Vincent Peale
+M|Once you replace negative thoughts with positive ones, you'll start having positive results.|Willie Nelson
+M|Our life is what our thoughts make it.|Marcus Aurelius
+M|If you change the way you look at things, the things you look at change.|Wayne Dyer
+M|You'll see it when you believe it.|Wayne Dyer
+M|Argue for your limitations and, sure enough, they're yours.|Richard Bach
+M|The person who says it cannot be done should not interrupt the person who is doing it.|Chinese proverb
+M|Strong opinions, weakly held.|Paul Saffo
+M|The test of a first-rate intelligence is the ability to hold two opposed ideas in mind at the same time and still retain the ability to function.|F. Scott Fitzgerald
+M|What you seek is seeking you.|Rumi (attributed)
+M|Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.|Rumi
+M|Why do you stay in prison when the door is so wide open?|Rumi
+M|Don't be satisfied with stories, how things have gone with others. Unfold your own myth.|Rumi
+M|The wound is the place where the Light enters you.|Rumi
+M|Be not afraid of growing slowly; be afraid only of standing still.|Chinese proverb
+M|A smooth sea never made a skilled sailor.|English proverb
+M|The man who moves a mountain begins by carrying away small stones.|Confucius (attributed)
+M|It does not matter how slowly you go as long as you do not stop.|Confucius (attributed)
+M|Our greatest glory is not in never falling, but in rising every time we fall.|Oliver Goldsmith
+M|The best way out is always through.|Robert Frost
+M|Two roads diverged in a wood, and I took the one less traveled by, and that has made all the difference.|Robert Frost
+M|Whatever you are, be a good one.|Abraham Lincoln (attributed)
+M|Most folks are about as happy as they make up their minds to be.|Abraham Lincoln (attributed)
+M|Knowing yourself is the beginning of all wisdom.|Aristotle (attributed)
+M|We are what we repeatedly do. Excellence, then, is not an act, but a habit.|Will Durant (summarizing Aristotle)
+M|The secret of change is to focus all of your energy not on fighting the old, but on building the new.|Dan Millman
+M|There is nothing noble in being superior to your fellow man; true nobility is being superior to your former self.|Ernest Hemingway (attributed)
+M|The world breaks everyone, and afterward, some are strong at the broken places.|Ernest Hemingway
+M|Become who you are.|Friedrich Nietzsche (after Pindar)
+M|One must still have chaos in oneself to be able to give birth to a dancing star.|Friedrich Nietzsche
+M|There are no facts, only interpretations.|Friedrich Nietzsche
+M|Sometimes people don't want to hear the truth because they don't want their illusions destroyed.|Friedrich Nietzsche (attributed)
+M|The snake which cannot cast its skin has to die. As well the minds which are prevented from changing their opinions.|Friedrich Nietzsche
+M|Man is condemned to be free; because once thrown into the world, he is responsible for everything he does.|Jean-Paul Sartre
+M|In the midst of winter, I found there was, within me, an invincible summer.|Albert Camus
+M|One must imagine Sisyphus happy.|Albert Camus
+M|You will never be happy if you continue to search for what happiness consists of.|Albert Camus
+M|Don't believe everything you think.|Allan Lokos
+M|Your task is not to seek for love, but merely to seek and find all the barriers within yourself that you have built against it.|Helen Schucman (A Course in Miracles)
+M|Beware the barrenness of a busy life.|Socrates (attributed)
+M|Be the change that you wish to see in the world.|Arleen Lorrance (often credited to Gandhi)
+S|Whatever the mind of man can conceive and believe, it can achieve.|Napoleon Hill
+S|Your subconscious mind does not argue with you. It accepts what your conscious mind decrees.|Joseph Murphy
+S|Change your thoughts, and you change your destiny.|Joseph Murphy
+S|Whatever you impress upon your subconscious mind will be expressed on the screen of space.|Joseph Murphy
+S|The law of life is the law of belief.|Joseph Murphy
+S|Busy your mind with the concepts of harmony, health, peace, and goodwill, and wonders will happen in your life.|Joseph Murphy
+S|Assume the feeling of your wish fulfilled.|Neville Goddard
+S|Live in the end.|Neville Goddard
+S|Imagination creates reality.|Neville Goddard
+S|Change your conception of yourself and you will automatically change the world in which you live.|Neville Goddard
+S|An assumption, though false, if persisted in, will harden into fact.|Neville Goddard
+S|You will never be other than you are now unless you change your concept of self.|Neville Goddard
+S|We become what we think about.|Earl Nightingale
+S|Our attitude toward life determines life's attitude towards us.|Earl Nightingale
+S|Success is the progressive realization of a worthy ideal.|Earl Nightingale
+S|Never give up on a dream just because of the time it will take to accomplish it. The time will pass anyway.|Earl Nightingale
+S|As a man thinketh in his heart, so is he.|Proverbs 23:7
+S|Men do not attract that which they want, but that which they are.|James Allen
+S|Circumstance does not make the man; it reveals him to himself.|James Allen
+S|You are today where your thoughts have brought you; you will be tomorrow where your thoughts take you.|James Allen
+S|The outer conditions of a person's life will always be found to be harmoniously related to his inner state.|James Allen
+S|Dream lofty dreams, and as you dream, so shall you become.|James Allen
+S|A man's mind may be likened to a garden, which may be intelligently cultivated or allowed to run wild.|James Allen
+S|Thought is the sculptor who can create the person you want to be.|Henry David Thoreau (attributed)
+S|If one advances confidently in the direction of his dreams, he will meet with a success unexpected in common hours.|Henry David Thoreau
+S|Go confidently in the direction of your dreams. Live the life you have imagined.|Henry David Thoreau (paraphrase)
+S|Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world.|Albert Einstein
+S|Logic will get you from A to B. Imagination will take you everywhere.|Albert Einstein (attributed)
+S|What you resist, persists.|Carl Jung (paraphrase)
+S|Who looks outside, dreams; who looks inside, awakes.|Carl Jung
+S|I am not what happened to me, I am what I choose to become.|Carl Jung (attributed)
+S|The meeting of two personalities is like the contact of two chemical substances: if there is any reaction, both are transformed.|Carl Jung
+S|Everything that irritates us about others can lead us to an understanding of ourselves.|Carl Jung
+S|Your vision will become clear only when you can look into your own heart.|Carl Jung
+S|What you are is what you have been. What you'll be is what you do now.|Buddha (attributed)
+S|All that we are is the result of what we have thought.|Buddha (Dhammapada)
+S|The subconscious mind makes no distinction between constructive and destructive thought impulses.|Napoleon Hill
+S|Desire is the starting point of all achievement.|Napoleon Hill
+S|Every adversity, every failure, every heartache carries with it the seed of an equal or greater benefit.|Napoleon Hill
+S|Strength and growth come only through continuous effort and struggle.|Napoleon Hill
+S|Our only limitations are those we set up in our own minds.|Napoleon Hill
+S|Set your mind on a definite goal and observe how quickly the world stands aside to let you pass.|Napoleon Hill
+S|Faith is the head chemist of the mind.|Napoleon Hill
+S|Cherish your visions and your dreams as they are the children of your soul.|Napoleon Hill
+S|Auto-suggestion is the agency of control through which an individual may voluntarily feed his subconscious mind.|Napoleon Hill
+S|The ancestor of every action is a thought.|Ralph Waldo Emerson
+S|A man is what he thinks about all day long.|Ralph Waldo Emerson
+S|Once you make a decision, the universe conspires to make it happen.|Ralph Waldo Emerson (attributed)
+S|And, when you want something, all the universe conspires in helping you to achieve it.|Paulo Coelho
+S|It's the possibility of having a dream come true that makes life interesting.|Paulo Coelho
+S|There is only one thing that makes a dream impossible to achieve: the fear of failure.|Paulo Coelho
+S|Whatever we plant in our subconscious mind and nourish with repetition and emotion will one day become a reality.|Earl Nightingale
+S|Repetition of the same thought or physical action develops into a habit which, repeated frequently enough, becomes an automatic reflex.|Norman Vincent Peale
+S|Formulate and stamp indelibly on your mind a mental picture of yourself as succeeding.|Norman Vincent Peale
+S|Your self-image is the key to human personality and human behavior. Change the self-image and you change the personality and the behavior.|Maxwell Maltz
+S|Our self-image, strongly held, essentially determines what we become.|Maxwell Maltz
+S|Within you right now is the power to do things you never dreamed possible.|Maxwell Maltz
+S|The human brain cannot tell the difference between an experience that is vividly imagined and one that is real.|Maxwell Maltz (paraphrase)
+S|Your brain is a goal-seeking mechanism. Give it a clear target.|Maxwell Maltz (paraphrase)
+S|Watch your thoughts, they become words; watch your words, they become actions; watch your actions, they become habits; watch your habits, they become character.|Frank Outlaw
+S|If you realized how powerful your thoughts are, you would never think a negative thought.|Peace Pilgrim
+S|What you think, you become. What you feel, you attract. What you imagine, you create.|Buddha (attributed, modern)
+S|The universe is change; our life is what our thoughts make it.|Marcus Aurelius
+S|The soul becomes dyed with the colour of its thoughts.|Marcus Aurelius
+S|To accomplish great things, we must not only act, but also dream; not only plan, but also believe.|Anatole France
+S|All our dreams can come true, if we have the courage to pursue them.|Walt Disney
+S|If you can dream it, you can do it.|Tom Fitzgerald (Disney Epcot)
+S|The future belongs to those who believe in the beauty of their dreams.|Eleanor Roosevelt (attributed)
+S|First comes thought; then organization of that thought into ideas and plans; then transformation of those plans into reality.|Napoleon Hill
+S|You can't depend on your eyes when your imagination is out of focus.|Mark Twain
+S|Visualize this thing that you want, see it, feel it, believe in it.|Robert Collier
+S|Success is the sum of small efforts, repeated day in and day out.|Robert Collier
+S|The great secret of getting what you want from life is to know what you want and believe you can have it.|Norman Vincent Peale (attributed)
+S|Your conscious mind is the gardener; your subconscious is the garden.|Joseph Murphy (paraphrase)
+S|The subconscious mind is a servant. It obeys orders, and the orders it obeys are the ones you give it most often.|Brian Tracy (paraphrase)
+S|Whatever you hold in your mind on a consistent basis is exactly what you will experience in your life.|Tony Robbins
+S|It is in your moments of decision that your destiny is shaped.|Tony Robbins
+S|The only impossible journey is the one you never begin.|Tony Robbins
+S|Identity is the strongest force in human personality. People act in line with who they believe they are.|Tony Robbins (paraphrase)
+S|Every action you take is a vote for the type of person you wish to become.|James Clear
+S|The ultimate form of intrinsic motivation is when a habit becomes part of your identity.|James Clear
+S|You do not rise to the level of your goals. You fall to the level of your systems.|James Clear
+S|Whatever you are not changing, you are choosing.|Laurie Buchanan
+S|The quality of your attention determines the quality of your life.|Herbert A. Simon (paraphrase)
+S|What we dwell on is who we become.|Oprah Winfrey
+S|Where attention goes, energy flows.|James Redfield
+S|You become what you give your attention to.|Epictetus (paraphrase)
+S|The way we talk to our children becomes their inner voice.|Peggy O'Mara
+S|Talk to yourself like you would to someone you love.|Brené Brown
+S|Perception is reality. If you are perceived to be something, you might as well be it because that's the truth in people's minds.|Lee Atwater
+S|Most people overestimate what they can do in one year and underestimate what they can do in ten years.|Bill Gates (attributed)
+S|The mind, once stretched by a new idea, never returns to its original dimensions.|Oliver Wendell Holmes Sr.
+S|Life isn't about finding yourself. Life is about creating yourself.|George Bernard Shaw (attributed)
+B|Your most unhappy customers are your greatest source of learning.|Bill Gates
+B|Success is a lousy teacher. It seduces smart people into thinking they can't lose.|Bill Gates
+B|If you're not embarrassed by the first version of your product, you've launched too late.|Reid Hoffman
+B|Starting a company is like throwing yourself off a cliff and assembling an airplane on the way down.|Reid Hoffman
+B|Make something people want.|Paul Graham
+B|Do things that don't scale.|Paul Graham
+B|The way to get startup ideas is not to try to think of startup ideas. It's to look for problems, preferably problems you have yourself.|Paul Graham
+B|It's better to have 100 people who love you than a million people who just sort of like you.|Paul Graham
+B|Startups don't win by attacking. They win by transcending.|Paul Graham
+B|Live in the future, then build what's missing.|Paul Graham
+B|Competition is for losers.|Peter Thiel
+B|What important truth do very few people agree with you on?|Peter Thiel
+B|Every moment in business happens only once.|Peter Thiel
+B|The next Bill Gates will not build an operating system. If you are copying these guys, you aren't learning from them.|Peter Thiel
+B|Brilliant thinking is rare, but courage is in even shorter supply than genius.|Peter Thiel
+B|Your margin is my opportunity.|Jeff Bezos
+B|If you double the number of experiments you do per year, you're going to double your inventiveness.|Jeff Bezos
+B|I knew that if I failed I wouldn't regret that, but I knew the one thing I might regret is not trying.|Jeff Bezos
+B|Your brand is what other people say about you when you're not in the room.|Jeff Bezos (attributed)
+B|Be stubborn on vision but flexible on details.|Jeff Bezos
+B|If you never want to be criticized, for goodness' sake don't do anything new.|Jeff Bezos
+B|Focus on the things that don't change. Customers will always want lower prices, faster delivery, and vast selection.|Jeff Bezos (paraphrase)
+B|We see our customers as invited guests to a party, and we are the hosts.|Jeff Bezos
+B|Innovation distinguishes between a leader and a follower.|Steve Jobs (attributed)
+B|Focusing is about saying no.|Steve Jobs
+B|People think focus means saying yes to the thing you've got to focus on. But that's not what it means at all. It means saying no to the hundred other good ideas.|Steve Jobs
+B|Your work is going to fill a large part of your life, and the only way to be truly satisfied is to do what you believe is great work.|Steve Jobs
+B|Stay hungry. Stay foolish.|Steve Jobs (from Whole Earth Catalog)
+B|You can't connect the dots looking forward; you can only connect them looking backwards.|Steve Jobs
+B|Design is not just what it looks like and feels like. Design is how it works.|Steve Jobs
+B|It doesn't make sense to hire smart people and tell them what to do; we hire smart people so they can tell us what to do.|Steve Jobs
+B|Real artists ship.|Steve Jobs
+B|Simple can be harder than complex. You have to work hard to get your thinking clean to make it simple.|Steve Jobs
+B|When something is important enough, you do it even if the odds are not in your favor.|Elon Musk
+B|I think it's very important to have a feedback loop, where you're constantly thinking about what you've done and how you could be doing it better.|Elon Musk
+B|Boil things down to their fundamental truths and reason up from there.|Elon Musk (paraphrase)
+B|The best part is no part. The best process is no process.|Elon Musk
+B|The customer doesn't expect everything will go right. The big question is: what will you do when something goes wrong?|Sir Colin Marshall
+B|There is only one boss. The customer. And he can fire everybody in the company from the chairman on down.|Sam Walton
+B|High expectations are the key to everything.|Sam Walton
+B|Capital isn't scarce; vision is.|Sam Walton (attributed)
+B|What gets measured gets managed.|Peter Drucker (attributed)
+B|The purpose of business is to create and keep a customer.|Peter Drucker
+B|There is nothing so useless as doing efficiently that which should not be done at all.|Peter Drucker
+B|The best way to predict the future is to create it.|Peter Drucker (attributed)
+B|Culture eats strategy for breakfast.|Peter Drucker (attributed)
+B|Efficiency is doing things right; effectiveness is doing the right things.|Peter Drucker
+B|The most important thing in communication is hearing what isn't said.|Peter Drucker
+B|Management is doing things right; leadership is doing the right things.|Peter Drucker
+B|Only the paranoid survive.|Andy Grove
+B|Bad companies are destroyed by crisis. Good companies survive them. Great companies are improved by them.|Andy Grove
+B|The essence of strategy is choosing what not to do.|Michael Porter
+B|Chase the vision, not the money; the money will end up following you.|Tony Hsieh
+B|Your personal core values define who you are, and a company's core values ultimately define the company's character and brand.|Tony Hsieh
+B|Ideas are easy. Implementation is hard.|Guy Kawasaki
+B|Ideas are worthless. Execution is everything.|Scott Adams (paraphrase)
+B|The value of an idea lies in the using of it.|Thomas Edison
+B|Vision without execution is hallucination.|Thomas Edison (attributed)
+B|Opportunity is missed by most people because it is dressed in overalls and looks like work.|Thomas Edison (attributed)
+B|I have not failed. I've just found 10,000 ways that won't work.|Thomas Edison (attributed)
+B|There's a way to do it better. Find it.|Thomas Edison
+B|If I had asked people what they wanted, they would have said faster horses.|Henry Ford (attributed)
+B|A business that makes nothing but money is a poor business.|Henry Ford
+B|Quality means doing it right when no one is looking.|Henry Ford (attributed)
+B|Don't find fault, find a remedy.|Henry Ford
+B|Coming together is a beginning; keeping together is progress; working together is success.|Edward Everett Hale (often credited to Ford)
+B|Get closer than ever to your customers. So close that you tell them what they need well before they realize it themselves.|Steve Jobs
+B|Price is what you pay. Value is what you get.|Warren Buffett
+B|It takes 20 years to build a reputation and five minutes to ruin it.|Warren Buffett
+B|In the business world, the rearview mirror is always clearer than the windshield.|Warren Buffett
+B|Time is the friend of the wonderful company, the enemy of the mediocre.|Warren Buffett
+B|Somebody's sitting in the shade today because someone planted a tree a long time ago.|Warren Buffett
+B|Show me the incentive and I will show you the outcome.|Charlie Munger
+B|Never, ever, think about something else when you should be thinking about the power of incentives.|Charlie Munger
+B|A great business at a fair price is superior to a fair business at a great price.|Charlie Munger (paraphrase)
+B|The big money is not in the buying and selling, but in the waiting.|Charlie Munger
+B|Fall in love with the problem, not the solution.|Uri Levine
+B|Done is better than perfect.|Sheryl Sandberg (Facebook poster)
+B|Move fast and break things.|Mark Zuckerberg
+B|The biggest risk is not taking any risk. In a world that is changing really quickly, the only strategy that is guaranteed to fail is not taking risks.|Mark Zuckerberg
+B|Ideas don't come out fully formed. They only become clear as you work on them. You just have to get started.|Mark Zuckerberg
+B|Screw it, let's do it.|Richard Branson
+B|Business opportunities are like buses, there's always another one coming.|Richard Branson
+B|Train people well enough so they can leave, treat them well enough so they don't want to.|Richard Branson
+B|Take care of your employees and they will take care of your customers.|J. W. Marriott
+B|Nobody cares how much you know until they know how much you care.|Theodore Roosevelt (attributed)
+B|People don't buy what you do; they buy why you do it.|Simon Sinek
+B|Leaders eat last.|Simon Sinek
+B|The goal is not to do business with everybody who needs what you have. The goal is to do business with people who believe what you believe.|Simon Sinek
+B|Marketing is no longer about the stuff that you make, but about the stories you tell.|Seth Godin
+B|People like us do things like this.|Seth Godin
+B|In a crowded marketplace, fitting in is failing.|Seth Godin
+B|Don't find customers for your products, find products for your customers.|Seth Godin
+B|The most effective marketing is word of mouth from a happy customer.|Seth Godin (paraphrase)
+B|If it scares you, it might be a good thing to try.|Seth Godin
+B|Good artists copy, great artists steal.|Pablo Picasso (attributed, via Steve Jobs)
+B|The secret of getting ahead is getting started.|Mark Twain (attributed)
+B|Under-promise and over-deliver.|Tom Peters
+B|Excellence is a moving target.|Tom Peters (paraphrase)
+B|If you're competitor-focused, you have to wait until there is a competitor doing something. Being customer-focused allows you to be more pioneering.|Jeff Bezos
+B|A brand for a company is like a reputation for a person. You earn reputation by trying to do hard things well.|Jeff Bezos
+B|Most decisions should probably be made with somewhere around 70% of the information you wish you had.|Jeff Bezos
+B|Disagree and commit.|Jeff Bezos (Amazon principle)
+B|Speed matters in business.|Jeff Bezos
+B|Leaders are made, they are not born. They are made by hard effort.|Vince Lombardi
+B|Hire character. Train skill.|Peter Schutz
+B|A players hire A players; B players hire C players.|Steve Jobs (attributed)
+B|If you think it's expensive to hire a professional, wait until you hire an amateur.|Red Adair
+B|Pay attention to what users do, not what they say.|Jakob Nielsen
+B|When a measure becomes a target, it ceases to be a good measure.|Goodhart's law (Marilyn Strathern's phrasing)
+B|Plans are worthless, but planning is everything.|Dwight D. Eisenhower
+B|What is important is seldom urgent and what is urgent is seldom important.|Dwight D. Eisenhower (paraphrase)
+B|No plan survives first contact with the enemy.|Helmuth von Moltke (paraphrase)
+B|Everybody has a plan until they get punched in the mouth.|Mike Tyson
+B|Your network is your net worth.|Porter Gale
+B|The best entrepreneurs are not risk-takers. They are risk-eliminators.|Paul Graham (paraphrase)
+B|Sell the problem you solve, not the product you make.|Unknown (marketing maxim)
+B|It always seems impossible until it's done.|Nelson Mandela
+B|There's no shortage of remarkable ideas, what's missing is the will to execute them.|Seth Godin
+B|Work like hell. Put in 80 to 100 hour weeks every week.|Elon Musk
+B|The way to get started is to quit talking and begin doing.|Walt Disney
+B|Risk comes from not knowing what you're doing.|Warren Buffett
+B|Don't let the noise of others' opinions drown out your own inner voice.|Steve Jobs
+B|Pick a big problem. Be the person obsessed with it.|Sam Altman (paraphrase)
+B|Long-term thinking is a lever. Most people won't wait.|Jeff Bezos (paraphrase)
+B|Be so good they can't ignore you.|Steve Martin
+B|The entrepreneur always searches for change, responds to it, and exploits it as an opportunity.|Peter Drucker
+B|A ship in harbor is safe, but that is not what ships are built for.|John A. Shedd
+B|Make every detail perfect and limit the number of details to perfect.|Jack Dorsey
+B|In the end, a vision without the ability to execute it is probably a hallucination.|Steve Case
+B|Give people more than they expect and do it cheerfully.|Unknown (business maxim)
+B|You miss 100% of the shots you don't take.|Wayne Gretzky
+B|I skate to where the puck is going to be, not where it has been.|Wayne Gretzky
+B|Great companies are built in the office, with hard work put in by a team.|Emily Weiss
+B|Your time is limited, so don't waste it living someone else's life.|Steve Jobs
+B|Products are made in the factory, but brands are created in the mind.|Walter Landor
+B|The best marketing doesn't feel like marketing.|Tom Fishburne
+B|Content is king.|Bill Gates
+B|If you can't explain it simply, you don't understand it well enough.|Unknown (often credited to Einstein)
+W|Wealth is the ability to fully experience life.|Henry David Thoreau (paraphrase)
+W|Seek wealth, not money or status. Wealth is having assets that earn while you sleep.|Naval Ravikant
+W|You're not going to get rich renting out your time.|Naval Ravikant
+W|Play long-term games with long-term people.|Naval Ravikant
+W|Specific knowledge is knowledge that you cannot be trained for.|Naval Ravikant
+W|Code and media are permissionless leverage.|Naval Ravikant
+W|Earn with your mind, not your time.|Naval Ravikant
+W|Arm yourself with specific knowledge, accountability, and leverage.|Naval Ravikant
+W|The internet has massively broadened the possible space of careers. Most people haven't figured this out yet.|Naval Ravikant
+W|All the returns in life, whether in wealth, relationships, or knowledge, come from compound interest.|Naval Ravikant
+W|A fit body, a calm mind, a house full of love. These things cannot be bought — they must be earned.|Naval Ravikant
+W|The richest man is not he who has the most, but he who needs the least.|Unknown (Stoic idea)
+W|Rule No. 1: Never lose money. Rule No. 2: Never forget rule No. 1.|Warren Buffett
+W|Be fearful when others are greedy and greedy when others are fearful.|Warren Buffett
+W|Do not save what is left after spending, but spend what is left after saving.|Warren Buffett
+W|The most important investment you can make is in yourself.|Warren Buffett
+W|Our favorite holding period is forever.|Warren Buffett
+W|Someone's sitting in the shade today because someone planted a tree a long time ago.|Warren Buffett
+W|The stock market is a device for transferring money from the impatient to the patient.|Warren Buffett
+W|If you buy things you do not need, soon you will have to sell things you need.|Warren Buffett
+W|Never depend on a single income. Make investment to create a second source.|Warren Buffett (attributed)
+W|Wide diversification is only required when investors do not understand what they are doing.|Warren Buffett
+W|Only when the tide goes out do you discover who's been swimming naked.|Warren Buffett
+W|The first rule of compounding: never interrupt it unnecessarily.|Charlie Munger
+W|The desire to get rich fast is pretty dangerous.|Charlie Munger
+W|Spend each day trying to be a little wiser than you were when you woke up.|Charlie Munger
+W|It is remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent.|Charlie Munger
+W|The best thing a human being can do is to help another human being know more.|Charlie Munger
+W|Compound interest is the eighth wonder of the world. He who understands it, earns it; he who doesn't, pays it.|Unknown (often credited to Einstein)
+W|Beware of little expenses. A small leak will sink a great ship.|Benjamin Franklin
+W|An investment in knowledge pays the best interest.|Benjamin Franklin
+W|Money has never made man happy, nor will it; there is nothing in its nature to produce happiness.|Benjamin Franklin (attributed)
+W|Wealth is not his that has it, but his that enjoys it.|Benjamin Franklin
+W|Doing well with money isn't necessarily about what you know. It's about how you behave.|Morgan Housel
+W|Spending money to show people how much money you have is the fastest way to have less money.|Morgan Housel
+W|Wealth is what you don't see.|Morgan Housel
+W|The highest form of wealth is the ability to wake up every morning and say, 'I can do whatever I want today.'|Morgan Housel
+W|Getting money is one thing. Keeping it is another.|Morgan Housel
+W|Saving money is the gap between your ego and your income.|Morgan Housel
+W|Enough is realizing that the opposite — an insatiable appetite for more — will push you to the point of regret.|Morgan Housel
+W|Controlling your time is the highest dividend money pays.|Morgan Housel
+W|No one is crazy. Everyone has their own experience that makes a unique story about how the world works.|Morgan Housel
+W|Modern capitalism is a pro at two things: generating wealth and generating envy.|Morgan Housel
+W|The rich don't work for money.|Robert Kiyosaki
+W|It's not how much money you make, but how much money you keep, how hard it works for you, and how many generations you keep it for.|Robert Kiyosaki
+W|The poor and the middle class work for money. The rich have money work for them.|Robert Kiyosaki
+W|Rich people acquire assets. The poor and middle class acquire liabilities that they think are assets.|Robert Kiyosaki
+W|The single most powerful asset we all have is our mind.|Robert Kiyosaki
+W|Too many people are buying things they don't need, with money they don't have, to impress people they don't like.|Dave Ramsey (after Will Rogers)
+W|Live like no one else now, so later you can live like no one else.|Dave Ramsey
+W|A budget is telling your money where to go instead of wondering where it went.|Dave Ramsey (attributed to John Maxwell)
+W|Money is a terrible master but an excellent servant.|P. T. Barnum
+W|Formal education will make you a living; self-education will make you a fortune.|Jim Rohn
+W|Don't wish it were easier; wish you were better.|Jim Rohn
+W|Profits are better than wages. Wages make you a living; profits make you a fortune.|Jim Rohn
+W|We get paid for bringing value to the marketplace.|Jim Rohn
+W|Wealthy people invest first and spend what's left. Poor people spend first and invest what's left.|Unknown (personal finance maxim)
+W|Every time you borrow money, you're robbing your future self.|Nathan W. Morris
+W|The goal isn't more money. The goal is living life on your terms.|Chris Brogan
+W|Money is only a tool. It will take you wherever you wish, but it will not replace you as the driver.|Ayn Rand
+W|Money often costs too much.|Ralph Waldo Emerson
+W|It's good to have money and the things that money can buy, but it's good, too, to check up once in a while and make sure that you haven't lost the things money can't buy.|George Horace Lorimer
+W|He who loses money, loses much; he who loses a friend, loses much more; he who loses faith, loses all.|Eleanor Roosevelt
+W|Annual income twenty pounds, annual expenditure nineteen six, result happiness.|Charles Dickens
+W|A part of all you earn is yours to keep.|George S. Clason
+W|Where the determination is, the way can be found.|George S. Clason
+W|Gold flees the man who would force it to impossible earnings.|George S. Clason
+W|Opportunity is a haughty goddess who wastes no time with those who are unprepared.|George S. Clason
+W|Better a little caution than a great regret.|George S. Clason
+W|Know what you own, and know why you own it.|Peter Lynch
+W|The person that turns over the most rocks wins the game.|Peter Lynch
+W|Far more money has been lost by investors preparing for corrections than has been lost in corrections themselves.|Peter Lynch
+W|In investing, what is comfortable is rarely profitable.|Robert Arnott
+W|The four most dangerous words in investing are: 'This time it's different.'|John Templeton
+W|Bull markets are born on pessimism, grown on skepticism, mature on optimism, and die on euphoria.|John Templeton
+W|The individual investor should act consistently as an investor and not as a speculator.|Benjamin Graham
+W|The investor's chief problem — and even his worst enemy — is likely to be himself.|Benjamin Graham
+W|In the short run, the market is a voting machine but in the long run, it is a weighing machine.|Benjamin Graham
+W|Don't look for the needle in the haystack. Just buy the haystack.|John C. Bogle
+W|Time is your friend; impulse is your enemy.|John C. Bogle
+W|Risk means more things can happen than will happen.|Elroy Dimson
+W|Financial peace isn't the acquisition of stuff. It's learning to live on less than you make.|Dave Ramsey
+W|Rich is having money. Wealthy is having time.|Unknown (modern maxim)
+W|The real measure of your wealth is how much you'd be worth if you lost all your money.|Unknown
+W|Do what you love and the money will follow — but only if you also learn to sell it.|Unknown (modern maxim)
+W|Never spend your money before you have it.|Thomas Jefferson
+W|Wealth flows from energy and ideas.|William Feather
+W|Money won't create success, the freedom to make it will.|Nelson Mandela
+W|Ordinary riches can be stolen; real riches cannot. In your soul are infinitely precious things that cannot be taken from you.|Oscar Wilde
+W|When I was young I thought that money was the most important thing in life; now that I am old I know that it is.|Oscar Wilde
+W|It is not the man who has too little, but the man who craves more, that is poor.|Seneca
+W|Wealth is the slave of a wise man. The master of a fool.|Seneca
+W|Money does not change people. It only reveals them.|Unknown (proverb)
+W|The best investment you can make is in your own abilities.|Warren Buffett (paraphrase)
+W|You must gain control over your money or the lack of it will forever control you.|Dave Ramsey
+W|How many millionaires do you know who have become wealthy by investing in savings accounts?|Robert G. Allen
+W|Never invest in a business you cannot understand.|Warren Buffett
+W|Income is what you make. Wealth is what you keep.|Unknown (personal finance maxim)
+W|The habit of saving is itself an education; it fosters every virtue, teaches self-denial, cultivates the sense of order.|T. T. Munger
+W|Buy when there's blood in the streets, even if the blood is your own.|Baron Rothschild (attributed)
+W|Wealth is largely the result of habit.|John Jacob Astor
+W|Earning money is a skill. Keeping it is discipline. Growing it is patience.|Unknown (modern maxim)
+W|Some people think luxury is the opposite of poverty. It is not. It is the opposite of vulgarity.|Coco Chanel
+W|Stop buying things you don't need to impress people you don't even like.|Suze Orman
+W|People first, then money, then things.|Suze Orman
+W|A man's worth is no greater than his ambitions.|Marcus Aurelius
+W|The secret to wealth is simple: find a way to do more for others than anyone else does.|Tony Robbins
+R|People will forget what you said, people will forget what you did, but people will never forget how you made them feel.|Maya Angelou (attributed)
+R|When someone shows you who they are, believe them the first time.|Maya Angelou
+R|The best way to find out if you can trust somebody is to trust them.|Ernest Hemingway
+R|Be kind, for everyone you meet is fighting a harder battle.|Ian Maclaren
+R|You can make more friends in two months by becoming interested in other people than you can in two years by trying to get other people interested in you.|Dale Carnegie
+R|A person's name is to that person the sweetest and most important sound in any language.|Dale Carnegie
+R|Talk to someone about themselves and they'll listen for hours.|Dale Carnegie
+R|Any fool can criticize, condemn and complain — and most fools do.|Dale Carnegie
+R|The only way to get the best of an argument is to avoid it.|Dale Carnegie
+R|If you want to gather honey, don't kick over the beehive.|Dale Carnegie
+R|Seek first to understand, then to be understood.|Stephen R. Covey
+R|Most people do not listen with the intent to understand; they listen with the intent to reply.|Stephen R. Covey
+R|Trust is the glue of life.|Stephen R. Covey
+R|The quality of your life is the quality of your relationships.|Tony Robbins
+R|You are the average of the five people you spend the most time with.|Jim Rohn
+R|Walk with the wise and become wise, for a companion of fools suffers harm.|Proverbs 13:20
+R|Tell me who you walk with and I'll tell you who you are.|Spanish proverb
+R|A friend is someone who knows all about you and still loves you.|Elbert Hubbard
+R|Friendship is born at that moment when one person says to another: 'What! You too? I thought I was the only one.'|C. S. Lewis
+R|Love is not about possession. Love is about appreciation.|Osho
+R|Being deeply loved by someone gives you strength, while loving someone deeply gives you courage.|Lao Tzu (attributed)
+R|Love does not consist in gazing at each other, but in looking outward together in the same direction.|Antoine de Saint-Exupéry
+R|It is the time you have wasted for your rose that makes your rose so important.|Antoine de Saint-Exupéry
+R|One sees clearly only with the heart. What is essential is invisible to the eye.|Antoine de Saint-Exupéry
+R|The good life is built with good relationships.|Robert Waldinger
+R|Loneliness kills. It's as powerful as smoking or alcoholism.|Robert Waldinger
+R|The people who were the most satisfied in their relationships at age 50 were the healthiest at age 80.|Robert Waldinger (Harvard Study of Adult Development)
+R|We accept the love we think we deserve.|Stephen Chbosky
+R|The greatest gift you can give someone is your time, because when you give your time, you are giving a portion of your life that you will never get back.|Unknown
+R|Weakness of attitude becomes weakness of character.|Albert Einstein (attributed)
+R|Holding on to anger is like grasping a hot coal with the intent of throwing it at someone else; you are the one who gets burned.|Buddhaghosa (paraphrase, often credited to Buddha)
+R|The weak can never forgive. Forgiveness is the attribute of the strong.|Mahatma Gandhi
+R|To forgive is to set a prisoner free and discover that the prisoner was you.|Lewis B. Smedes
+R|Resentment is like drinking poison and waiting for the other person to die.|Unknown (often credited to Carrie Fisher)
+R|Don't walk behind me; I may not lead. Don't walk in front of me; I may not follow. Just walk beside me and be my friend.|Unknown (often credited to Camus)
+R|No man is an island.|John Donne
+R|If you want to go fast, go alone. If you want to go far, go together.|African proverb
+R|Alone we can do so little; together we can do so much.|Helen Keller
+R|The most important thing in communication is to hear what isn't being said.|Peter Drucker
+R|Wise men speak because they have something to say; fools because they have to say something.|Plato (attributed)
+R|Speak when you are angry and you will make the best speech you will ever regret.|Ambrose Bierce
+R|Never miss a good chance to shut up.|Will Rogers
+R|We have two ears and one mouth so that we can listen twice as much as we speak.|Epictetus
+R|Be curious, not judgmental.|Walt Whitman (attributed)
+R|Treat people as if they were what they ought to be and you help them become what they are capable of being.|Johann Wolfgang von Goethe
+R|The way you treat people who can do nothing for you says everything.|Unknown (after Samuel Johnson)
+R|Kindness is a language which the deaf can hear and the blind can see.|Christian Nestell Bovee (often credited to Twain)
+R|No act of kindness, no matter how small, is ever wasted.|Aesop
+R|Love is patient, love is kind.|1 Corinthians 13:4
+R|Where there is love there is life.|Mahatma Gandhi
+R|Vulnerability is the birthplace of love, belonging, joy, courage, empathy, and creativity.|Brené Brown
+R|Connection is why we're here; it is what gives purpose and meaning to our lives.|Brené Brown
+R|Clear is kind. Unclear is unkind.|Brené Brown
+R|What we don't need in the midst of struggle is shame for being human.|Brené Brown
+R|Boundaries are the distance at which I can love you and me simultaneously.|Prentis Hemphill
+R|The meaning of life is to find your gift. The purpose of life is to give it away.|David Viscott (often credited to Picasso)
+R|We make a living by what we get, but we make a life by what we give.|Winston Churchill (attributed)
+R|Givers need to set limits because takers rarely do.|Henry Ford (attributed)
+R|Successful givers are every bit as ambitious as takers and matchers. They simply have different ways of pursuing their goals.|Adam Grant
+R|The happiest people are not those getting more, but those giving more.|H. Jackson Brown Jr.
+R|Gratitude turns what we have into enough.|Melody Beattie (attributed)
+R|Silence is one of the great arts of conversation.|Marcus Tullius Cicero
+R|Never criticize a man until you've walked a mile in his moccasins.|Native American proverb
+R|You never really understand a person until you consider things from his point of view.|Harper Lee (Atticus Finch)
+R|Assume positive intent.|Indra Nooyi
+R|Your family and your love must be cultivated like a garden.|Jim Rohn
+R|The love of family and the admiration of friends is much more important than wealth and privilege.|Charles Kuralt
+R|At the end of your life, you will never regret not having passed one more test, not winning one more verdict, or not closing one more deal. You will regret time not spent with a husband, a friend, a child, or a parent.|Barbara Bush
+R|The measure of love is to love without measure.|Saint Augustine (attributed)
+R|Choose your wife or husband carefully. It's the most important decision you'll make.|Warren Buffett (paraphrase)
+R|Marry the person who will help you become your best self.|Unknown
+R|Your vibe attracts your tribe.|Unknown (modern maxim)
+R|Surround yourself with people who make you hungry for life, touch your heart, and nourish your soul.|Unknown
+R|An honest enemy is better than a false friend.|German proverb
+R|The single biggest problem in communication is the illusion that it has taken place.|William H. Whyte
+R|If you judge people, you have no time to love them.|Mother Teresa
+R|Spread love everywhere you go. Let no one ever come to you without leaving happier.|Mother Teresa
+R|I've learned that people will forget what you said, but people will never forget how you made them feel.|Carl W. Buehner
+R|Keep away from people who try to belittle your ambitions. Small people always do that, but the really great make you feel that you, too, can become great.|Mark Twain
+R|A true friend is one who overlooks your failures and tolerates your success.|Doug Larson
+R|To be trusted is a greater compliment than being loved.|George MacDonald
+R|Never be so busy as not to think of others.|Mother Teresa (attributed)
+R|Hurt people hurt people.|Yehuda Berg (popular phrasing)
+R|Before you diagnose yourself with depression or low self-esteem, first make sure that you are not, in fact, just surrounded by assholes.|William Gibson
+R|Love yourself first and everything else falls into line.|Lucille Ball
+R|You yourself, as much as anybody in the entire universe, deserve your love and affection.|Sharon Salzberg (after Buddhist teaching)
+H|Take care of your body. It's the only place you have to live.|Jim Rohn
+H|The greatest wealth is health.|Virgil
+H|It is health that is real wealth and not pieces of gold and silver.|Mahatma Gandhi
+H|He who has health has hope; and he who has hope has everything.|Thomas Carlyle (Arabian proverb)
+H|Let food be thy medicine and medicine be thy food.|Hippocrates (attributed)
+H|Walking is man's best medicine.|Hippocrates
+H|Eat food. Not too much. Mostly plants.|Michael Pollan
+H|Don't eat anything your great-grandmother wouldn't recognize as food.|Michael Pollan
+H|The more you eat, the less flavor; the less you eat, the more flavor.|Chinese proverb
+H|Sleep is the single most effective thing we can do to reset our brain and body health each day.|Matthew Walker
+H|The shorter your sleep, the shorter your life.|Matthew Walker
+H|Those who think they have no time for bodily exercise will sooner or later have to find time for illness.|Edward Stanley
+H|Movement is a medicine for creating change in a person's physical, emotional, and mental states.|Carol Welch
+H|Exercise is king. Nutrition is queen. Put them together and you've got a kingdom.|Jack LaLanne
+H|Physical fitness is not only one of the most important keys to a healthy body, it is the basis of dynamic and creative intellectual activity.|John F. Kennedy
+H|No man has the right to be an amateur in the matter of physical training. What a disgrace it is for a man to grow old without ever seeing the beauty and strength of which his body is capable.|Socrates
+H|A healthy outside starts from the inside.|Robert Urich
+H|To keep the body in good health is a duty, otherwise we shall not be able to keep our mind strong and clear.|Buddha (attributed)
+H|The body achieves what the mind believes.|Unknown (fitness maxim)
+H|Strength does not come from physical capacity. It comes from an indomitable will.|Mahatma Gandhi
+H|The first wealth is health.|Ralph Waldo Emerson
+H|Our bodies are our gardens, our wills are our gardeners.|William Shakespeare
+H|Health is a state of complete harmony of the body, mind and spirit.|B. K. S. Iyengar
+H|Yoga is the journey of the self, through the self, to the self.|The Bhagavad Gita
+H|Breathe. Let go. And remind yourself that this very moment is the only one you know you have for sure.|Oprah Winfrey
+H|Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.|Thich Nhat Hanh
+H|Smile, breathe and go slowly.|Thich Nhat Hanh
+H|Almost everything will work again if you unplug it for a few minutes, including you.|Anne Lamott
+H|Rest is not idleness.|John Lubbock
+H|Self-care is not selfish. You cannot serve from an empty vessel.|Eleanor Brown
+H|Your body hears everything your mind says.|Naomi Judd
+H|Mental health is not a destination, but a process.|Noam Shpancer
+H|Happiness is the highest form of health.|Dalai Lama
+H|A good laugh and a long sleep are the two best cures for anything.|Irish proverb
+H|Early to bed and early to rise makes a man healthy, wealthy, and wise.|Benjamin Franklin
+H|To eat is a necessity, but to eat intelligently is an art.|François de La Rochefoucauld
+H|One cannot think well, love well, sleep well, if one has not dined well.|Virginia Woolf
+H|We are what we eat.|Ludwig Feuerbach (paraphrase)
+H|If you don't take care of your body, where are you going to live?|Unknown
+H|The groundwork of all happiness is health.|Leigh Hunt
+H|Every time you eat is an opportunity to nourish your body.|Unknown (nutrition maxim)
+H|Exercise should be regarded as tribute to the heart.|Gene Tunney
+H|I hated every minute of training, but I said, 'Don't quit. Suffer now and live the rest of your life as a champion.'|Muhammad Ali
+H|Sitting is the new smoking.|James Levine (Mayo Clinic)
+H|Zone 2 cardio and strength training are the closest things we have to a longevity drug.|Peter Attia (paraphrase)
+H|Exercise is the most potent longevity drug.|Peter Attia
+H|Get sunlight in your eyes early in the day. It sets your clock for better sleep and focus.|Andrew Huberman (paraphrase)
+H|Muscle is the organ of longevity.|Gabrielle Lyon
+H|The greatest weapon against stress is our ability to choose one thought over another.|William James
+H|It's not stress that kills us, it is our reaction to it.|Hans Selye
+H|Quiet the mind, and the soul will speak.|Ma Jaya Sati Bhagavati
+H|You should sit in meditation for twenty minutes every day — unless you're too busy. Then you should sit for an hour.|Zen saying
+H|The present moment is filled with joy and happiness. If you are attentive, you will see it.|Thich Nhat Hanh
+H|Nothing can bring you peace but yourself.|Ralph Waldo Emerson
+H|Within you, there is a stillness and a sanctuary to which you can retreat at any time and be yourself.|Hermann Hesse
+H|The cure for anything is salt water: sweat, tears or the sea.|Isak Dinesen
+H|In every walk with nature one receives far more than he seeks.|John Muir
+H|Look deep into nature, and then you will understand everything better.|Albert Einstein (attributed)
+H|Doing nothing is better than being busy doing nothing.|Lao Tzu (attributed)
+H|An early-morning walk is a blessing for the whole day.|Henry David Thoreau
+H|Methinks that the moment my legs begin to move, my thoughts begin to flow.|Henry David Thoreau
+H|All truly great thoughts are conceived while walking.|Friedrich Nietzsche
+H|If you are in a bad mood go for a walk. If you are still in a bad mood go for another walk.|Hippocrates (attributed)
+H|You can't control what goes on outside, but you can control what goes on inside.|Unknown
+H|Your phone is not your friend before bed.|Unknown (sleep hygiene maxim)
+H|Water is the driving force of all nature.|Leonardo da Vinci
+H|Pain is inevitable. Suffering is optional.|Haruki Murakami (after Buddhist teaching)
+H|To ensure good health: eat lightly, breathe deeply, live moderately, cultivate cheerfulness, and maintain an interest in life.|William Londen
+H|The doctor of the future will give no medication, but will interest his patients in the care of the human frame, diet and in the cause and prevention of disease.|Thomas Edison
+H|Man maintains his balance, poise, and sense of security only as he is moving forward.|Maxwell Maltz
+D|Discipline equals freedom.|Jocko Willink
+D|Don't count on motivation. Count on discipline.|Jocko Willink
+D|Good. Then go get it.|Jocko Willink (on setbacks)
+D|We must all suffer one of two things: the pain of discipline or the pain of regret.|Jim Rohn
+D|Motivation is what gets you started. Habit is what keeps you going.|Jim Rohn
+D|Success is nothing more than a few simple disciplines, practiced every day.|Jim Rohn
+D|Either you run the day, or the day runs you.|Jim Rohn
+D|Discipline is the bridge between goals and accomplishment.|Jim Rohn
+D|Habits are the compound interest of self-improvement.|James Clear
+D|You should be far more concerned with your current trajectory than with your current results.|James Clear
+D|Never miss twice.|James Clear
+D|Make it obvious, make it attractive, make it easy, make it satisfying.|James Clear
+D|Professionals stick to the schedule; amateurs let life get in the way.|James Clear
+D|Getting 1 percent better every day counts for a lot in the long run.|James Clear
+D|Small habits don't add up. They compound.|James Clear
+D|The secret of your future is hidden in your daily routine.|Mike Murdock
+D|Amateurs sit and wait for inspiration, the rest of us just get up and go to work.|Stephen King
+D|The most important thing about art is to work. Nothing else matters except sitting down every day and trying.|Steven Pressfield
+D|The more important a call or action is to our soul's evolution, the more Resistance we will feel toward pursuing it.|Steven Pressfield
+D|It's not the writing part that's hard. What's hard is sitting down to write.|Steven Pressfield
+D|Inspiration is for amateurs — the rest of us just show up and get to work.|Chuck Close
+D|You can't build a reputation on what you are going to do.|Henry Ford
+D|Well done is better than well said.|Benjamin Franklin
+D|Lost time is never found again.|Benjamin Franklin
+D|Never leave that till tomorrow which you can do today.|Benjamin Franklin
+D|Energy and persistence conquer all things.|Benjamin Franklin
+D|Eat a live frog first thing in the morning and nothing worse will happen to you the rest of the day.|Mark Twain (attributed)
+D|If it's your job to eat a frog, it's best to do it first thing in the morning.|Mark Twain (attributed)
+D|Do the hard jobs first. The easy jobs will take care of themselves.|Dale Carnegie
+D|Hard work beats talent when talent doesn't work hard.|Tim Notke
+D|The difference between ordinary and extraordinary is that little extra.|Jimmy Johnson
+D|I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times.|Bruce Lee
+D|Knowing is not enough; we must apply. Willing is not enough; we must do.|Bruce Lee (after Goethe)
+D|Long-term consistency trumps short-term intensity.|Bruce Lee
+D|Do not pray for an easy life, pray for the strength to endure a difficult one.|Bruce Lee
+D|The successful warrior is the average man, with laser-like focus.|Bruce Lee
+D|Focus on being productive instead of busy.|Tim Ferriss
+D|Being busy is a form of laziness — lazy thinking and indiscriminate action.|Tim Ferriss
+D|What you do every day matters more than what you do once in a while.|Gretchen Rubin
+D|The key is not to prioritize what's on your schedule, but to schedule your priorities.|Stephen R. Covey
+D|Begin with the end in mind.|Stephen R. Covey
+D|Things which matter most must never be at the mercy of things which matter least.|Johann Wolfgang von Goethe
+D|Concentrate all your thoughts upon the work at hand. The sun's rays do not burn until brought to a focus.|Alexander Graham Bell
+D|Clarity about what matters provides clarity about what does not.|Cal Newport
+D|Who you are, what you think, feel, and do, what you love — is the sum of what you focus on.|Cal Newport (after Winifred Gallagher)
+D|To produce at your peak level you need to work for extended periods with full concentration on a single task free from distraction.|Cal Newport
+D|Deep work is the superpower of the 21st century.|Cal Newport (paraphrase)
+D|If you don't produce, you won't thrive — no matter how skilled or talented you are.|Cal Newport
+D|The man who chases two rabbits catches neither.|Confucius (attributed proverb)
+D|Multitasking is merely the opportunity to screw up more than one thing at a time.|Steve Uzzell
+D|You will never find time for anything. If you want time, you must make it.|Charles Buxton
+D|The bad news is time flies. The good news is you're the pilot.|Michael Altshuler
+D|Until we can manage time, we can manage nothing else.|Peter Drucker
+D|Ordinary people think merely of spending time. Great people think of using it.|Arthur Schopenhauer
+D|A year from now you may wish you had started today.|Karen Lamb
+D|The best time to plant a tree was 20 years ago. The second best time is now.|Chinese proverb
+D|Action is the foundational key to all success.|Pablo Picasso
+D|Only put off until tomorrow what you are willing to die having left undone.|Pablo Picasso
+D|Do what you can, with what you have, where you are.|Theodore Roosevelt (quoting Bill Widener)
+D|Perfection is not attainable, but if we chase perfection we can catch excellence.|Vince Lombardi
+D|Practice does not make perfect. Only perfect practice makes perfect.|Vince Lombardi
+D|The price of excellence is discipline. The cost of mediocrity is disappointment.|William Arthur Ward
+D|Champions keep playing until they get it right.|Billie Jean King
+D|I've missed more than 9000 shots in my career. I've failed over and over and over again in my life. And that is why I succeed.|Michael Jordan
+D|Some people want it to happen, some wish it would happen, others make it happen.|Michael Jordan
+D|Talent wins games, but teamwork and intelligence win championships.|Michael Jordan
+D|Everything negative — pressure, challenges — is all an opportunity for me to rise.|Kobe Bryant
+D|Rest at the end, not in the middle.|Kobe Bryant
+D|The moment you give up is the moment you let someone else win.|Kobe Bryant
+D|If you're not obsessed, then stop what you're doing.|Gary Vaynerchuk (paraphrase)
+D|Patience is the most important skill in business. Most people quit right before the compounding starts.|Gary Vaynerchuk (paraphrase)
+D|Stop being afraid of what could go wrong, and start being excited about what could go right.|Tony Robbins
+D|Your life does not get better by chance, it gets better by change.|Jim Rohn
+D|Don't watch the clock; do what it does. Keep going.|Sam Levenson
+D|It's not that I'm so smart, it's just that I stay with problems longer.|Albert Einstein (attributed)
+D|Ambition is the path to success. Persistence is the vehicle you arrive in.|Bill Bradley
+D|Persistence guarantees that results are inevitable.|Paramahansa Yogananda
+D|Nothing in this world can take the place of persistence. Talent will not; genius will not; education will not. Persistence and determination alone are omnipotent.|Calvin Coolidge
+D|Fall seven times, stand up eight.|Japanese proverb
+D|The secret of getting ahead is getting started. The secret of getting started is breaking your complex overwhelming tasks into small manageable tasks, and starting on the first one.|Mark Twain (attributed)
+D|Great things are done by a series of small things brought together.|Vincent van Gogh
+D|A journey of a thousand miles begins with a single step.|Lao Tzu
+D|Nature does not hurry, yet everything is accomplished.|Lao Tzu
+D|You don't have to see the whole staircase, just take the first step.|Martin Luther King Jr.
+D|Do one thing every day that scares you.|Mary Schmich (often credited to Eleanor Roosevelt)
+D|If you spend too much time thinking about a thing, you'll never get it done.|Bruce Lee
+D|Simplicity is the ultimate sophistication.|Leonardo da Vinci (attributed)
+D|Less, but better.|Dieter Rams
+D|The ability to simplify means to eliminate the unnecessary so that the necessary may speak.|Hans Hofmann
+D|If you want to make an easy job seem mighty hard, just keep putting off doing it.|Olin Miller
+D|Procrastination is the thief of time.|Edward Young
+D|You cannot escape the responsibility of tomorrow by evading it today.|Abraham Lincoln
+D|Give me six hours to chop down a tree and I will spend the first four sharpening the axe.|Abraham Lincoln (attributed)
+D|By failing to prepare, you are preparing to fail.|Benjamin Franklin (attributed)
+D|Plan your work for today and every day, then work your plan.|Margaret Thatcher
+D|It's not about having time. It's about making time.|Unknown
+D|Win the morning, win the day.|Tim Ferriss
+D|You'll never change your life until you change something you do daily.|John C. Maxwell
+D|Small disciplines repeated with consistency every day lead to great achievements gained slowly over time.|John C. Maxwell
+D|Comfort is the enemy of achievement.|Farrah Gray
+D|Self-discipline is the magic power that makes you virtually unstoppable.|Dan Kennedy
+D|With self-discipline most anything is possible.|Theodore Roosevelt
+D|The first and best victory is to conquer self.|Plato
+D|He who conquers himself is the mightiest warrior.|Confucius (attributed)
+D|Mastering others is strength. Mastering yourself is true power.|Lao Tzu
+D|Hard choices, easy life. Easy choices, hard life.|Jerzy Gregorek
+D|Show up, do the work, don't quit.|Unknown (training maxim)
+D|Work hard in silence, let your success be your noise.|Frank Ocean (attributed)
+D|Stay patient and trust your journey.|Unknown
+D|Doing the best at this moment puts you in the best place for the next moment.|Oprah Winfrey
+D|You have to be odd to be number one.|Dr. Seuss
+D|The man on top of the mountain didn't fall there.|Vince Lombardi
+D|Courage is grace under pressure.|Ernest Hemingway
+D|The harder you work for something, the greater you'll feel when you achieve it.|Unknown
+D|Excellence is the gradual result of always striving to do better.|Pat Riley
+D|There are no shortcuts to any place worth going.|Beverly Sills

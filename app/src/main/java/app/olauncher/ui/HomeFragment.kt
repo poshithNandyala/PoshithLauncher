@@ -31,7 +31,10 @@ import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.appUsagePermissionGranted
+import app.olauncher.helper.DeepFocus
+import app.olauncher.helper.Quotes
 import app.olauncher.helper.dpToPx
+import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.expandNotificationDrawer
 import app.olauncher.helper.getChangedAppTheme
 import app.olauncher.helper.getUserHandleFromString
@@ -234,6 +237,9 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.setDefaultLauncher.setOnLongClickListener(this)
         binding.tvScreenTime.setOnClickListener(this)
         binding.tvScreenTime.setOnLongClickListener(this)
+        binding.quote.setOnClickListener { Quotes.next(requireContext()); populateQuote() }
+        binding.focusQuick.setOnClickListener { startFocus() }
+        binding.focusQuick.setOnLongClickListener { pickFocusDuration(it); true }
 
         // These fire only on d-pad/keyboard events; touch is consumed by ViewSwipeTouchListener
         binding.homeApp1.setOnClickListener(this)
@@ -258,6 +264,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val verticalGravity = if (prefs.homeBottomAlignment) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
         binding.homeAppsLayout.gravity = horizontalGravity or verticalGravity
         binding.dateTimeLayout.gravity = horizontalGravity
+        binding.quote.gravity = horizontalGravity
+        binding.quoteAuthor.gravity = horizontalGravity
         binding.homeApp1.gravity = horizontalGravity
         binding.homeApp2.gravity = horizontalGravity
         binding.homeApp3.gravity = horizontalGravity
@@ -268,8 +276,34 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.homeApp8.gravity = horizontalGravity
     }
 
+    private fun populateQuote() {
+        val q = if (prefs.showQuote) Quotes.current(requireContext()) else null
+        binding.quote.isVisible = q != null
+        binding.quoteAuthor.isVisible = q != null
+        if (q == null) return
+        binding.quote.text = "“${q.text}”"
+        binding.quoteAuthor.text = "— ${q.author}"
+    }
+
+    private fun startFocus(minutes: Int = prefs.focusMinutes) =
+        startActivity(DeepFocus.begin(requireContext(), minutes))
+
+    private fun pickFocusDuration(anchor: View) {
+        anchor.showPopupMenu(
+            configure = { menu ->
+                DeepFocus.DURATIONS.forEachIndexed { i, min ->
+                    menu.add(android.view.Menu.NONE, min, i, getString(R.string.focus_minutes, min))
+                }
+            }
+        ) { item ->
+            prefs.focusMinutes = item.itemId
+            startFocus(item.itemId)
+        }
+    }
+
     private fun populateDateTime() {
-        binding.dateTimeLayout.isVisible = prefs.dateTimeVisibility != Constants.DateTime.OFF
+        // Always shown: it also holds the quote and the deep focus button
+        binding.dateTimeLayout.isVisible = true
         binding.clock.isVisible = Constants.DateTime.isTimeVisible(prefs.dateTimeVisibility)
         binding.date.isVisible = Constants.DateTime.isDateVisible(prefs.dateTimeVisibility)
 
@@ -316,6 +350,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private fun populateHomeScreen(appCountUpdated: Boolean) {
         if (appCountUpdated) hideHomeApps()
         populateDateTime()
+        populateQuote()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
             populateScreenTime()

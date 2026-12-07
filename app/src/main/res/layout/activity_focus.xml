@@ -52,11 +52,33 @@
             android:textColor="#80FFFFFF"
             android:textSize="14sp" />
 
+        <TextView
+            android:id="@+id/quote"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.2"
+            android:maxWidth="320dp"
+            android:textColor="#CCFFFFFF"
+            android:textSize="15sp"
+            android:textStyle="italic" />
+
+        <TextView
+            android:id="@+id/quoteAuthor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:letterSpacing="0.06"
+            android:textColor="#80FFFFFF"
+            android:textSize="12sp" />
+
         <LinearLayout
             android:id="@+id/apps"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="56dp"
+            android:layout_marginTop="36dp"
             android:gravity="center_horizontal"
             android:orientation="vertical" />
     </LinearLayout>
