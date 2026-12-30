@@ -29,6 +29,7 @@ import app.olauncher.R
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
+import app.olauncher.day.DayActivity
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.DeepFocus
@@ -78,6 +79,35 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         setHomeAlignment(prefs.homeAlignment)
         initSwipeTouchListener()
         initClickListeners()
+        // Wait until the header and footer have both been measured.
+        val resize = Runnable { _binding?.let(::fitShortcuts) }
+        with(binding) {
+            listOf(dateTimeLayout, firstRunTips, setDefaultLauncher, mainLayout).forEach { view ->
+                view.addOnLayoutChangeListener { _, l, t, r, b, oldL, oldT, oldR, oldB ->
+                    if (l == oldL && t == oldT && r == oldR && b == oldB) return@addOnLayoutChangeListener
+                    mainLayout.removeCallbacks(resize)
+                    mainLayout.post(resize)
+                }
+            }
+        }
+    }
+
+    private fun fitShortcuts(views: FragmentHomeBinding) = with(views) {
+        val apps = homeAppsLayout
+        val header = dateTimeLayout.bottom
+        val footer = listOf(firstRunTips, setDefaultLauncher)
+            .filter { it.isVisible }.minOfOrNull { it.top - 8.dpToPx() } ?: (mainLayout.height - 48.dpToPx())
+        if (footer <= header || resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) return@with
+        apps.setPadding(apps.paddingLeft, header, apps.paddingRight, mainLayout.height - footer)
+        val row = (footer - header) / prefs.homeAppsNum.coerceAtLeast(1)
+        val padding = resources.getDimensionPixelSize(R.dimen.home_app_padding_vertical)
+        for (i in 0 until apps.childCount) {
+            val shortcut = apps.getChildAt(i) as TextView
+            val vertical = ((row - shortcut.lineHeight) / 2).coerceIn(0, padding)
+            shortcut.setPadding(shortcut.paddingLeft, vertical, shortcut.paddingRight, vertical)
+            shortcut.ellipsize = android.text.TextUtils.TruncateAt.END
+            if (shortcut.maxHeight != row) shortcut.maxHeight = row
+        }
     }
 
     override fun onResume() {
@@ -238,6 +268,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.tvScreenTime.setOnClickListener(this)
         binding.tvScreenTime.setOnLongClickListener(this)
         binding.focusQuick.setOnClickListener { startFocus() }
+        binding.todayQuick.setOnClickListener { startActivity(DayActivity.intent(requireContext())) }
         binding.focusQuick.setOnLongClickListener { pickFocusDuration(it); true }
 
         // These fire only on d-pad/keyboard events; touch is consumed by ViewSwipeTouchListener
@@ -347,6 +378,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun populateHomeScreen(appCountUpdated: Boolean) {
+        binding.root.post { _binding?.let(::fitShortcuts) }
         if (appCountUpdated) hideHomeApps()
         populateDateTime()
         populateQuote()
@@ -426,6 +458,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
         // If it's a shortcut, verify it still exists
         if (isShortcut) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return false
             val launcherApps = requireContext().getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
 
             // Query for the specific shortcut

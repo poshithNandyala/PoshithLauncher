@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">Poshith Launcher</string>
     <string name="github" translatable="false">Github</string>
     <string name="lock_layout_description" translatable="false">lock layout description to be used a unique id to lock screen</string>
@@ -37,9 +37,9 @@
     <string name="on">On</string>
     <string name="black">Black</string>
     <string name="white">White</string>
-    <string name="wallpaper">Wallpaper</string>
-    <string name="keep_current">Keep current</string>
-    <string name="theme_wallpaper_message">Keep your current wallpaper, or switch to a plain one that matches the new theme?</string>
+    <string tools:ignore="MissingTranslation" name="wallpaper">Wallpaper</string>
+    <string tools:ignore="MissingTranslation" name="keep_current">Keep current</string>
+    <string tools:ignore="MissingTranslation" name="theme_wallpaper_message">Keep your current wallpaper, or switch to a plain one that matches the new theme?</string>
     <string name="change_default_launcher">Change default launcher</string>
     <string name="privacy">Privacy</string>
     <string name="share">Share</string>
@@ -176,29 +176,32 @@
     <string name="invalid_shortcut">Invalid shortcut</string>
     <string name="shortcut_not_found">Shortcut not found</string>
     <string name="unable_to_open_shortcut">Unable to open shortcut</string>
-    <string name="search_only_drawer">Show apps only when searching</string>
-    <string name="daily_quote">Daily quote</string>
-    <string name="quote_interval">New quote every</string>
-    <string name="hours_short">%d h</string>
-    <string name="focus_quick">◉  deep focus</string>
-    <string name="deep_focus">Deep focus</string>
-    <string name="focus_duration">Duration</string>
-    <string name="focus_start">Start deep focus</string>
-    <string name="focus_apps">Allowed apps</string>
-    <string name="focus_add_app">+ Add app</string>
-    <string name="focus_apps_hint">Phone and Messages are always allowed. Add up to 5 more. Tap an added app to remove it.</string>
-    <string name="focus_max_apps">You can add up to 5 apps</string>
-    <string name="focus_minutes">%d min</string>
-    <string name="focus_ends_at">ends at %s</string>
-    <string name="focus_hold_to_end">emergency exit: hold the timer for %d seconds</string>
-    <string name="focus_holding">keep holding… %d s</string>
-    <string name="focus_ended_early">Deep focus ended. Hidden notifications return when the original timer ends.</string>
-    <string name="focus_exit_hold">Emergency exit hold</string>
-    <string name="focus_seconds">%d s</string>
-    <string name="focus_done">Deep focus complete</string>
-    <string name="focus_need_accessibility">Turn on Poshith Launcher in Accessibility, then tap Start again</string>
-    <string name="focus_need_notifications">Allow notification access for Poshith Launcher, then tap Start again</string>
-    <string name="focus_notification_listener">Hides notifications from apps that are not allowed during Deep Focus</string>
-    <string name="phone">Phone</string>
-    <string name="messages">Messages</string>
+    <string translatable="false" name="search_only_drawer">Show apps only when searching</string>
+    <string translatable="false" name="daily_quote">Daily quote</string>
+    <string translatable="false" name="quote_interval">New quote every</string>
+    <string translatable="false" name="hours_short">%d h</string>
+    <string translatable="false" name="focus_quick">◉  deep focus</string>
+    <string translatable="false" name="day_quick">today</string>
+    <string translatable="false" name="day_settings">Today and reminders</string>
+    <string translatable="false" name="day_focus">Today · check in</string>
+    <string translatable="false" name="deep_focus">Deep focus</string>
+    <string translatable="false" name="focus_duration">Duration</string>
+    <string translatable="false" name="focus_start">Start deep focus</string>
+    <string translatable="false" name="focus_apps">Allowed apps</string>
+    <string translatable="false" name="focus_add_app">+ Add app</string>
+    <string translatable="false" name="focus_apps_hint">Phone and Messages are always allowed. Add up to 5 more. Tap an added app to remove it.</string>
+    <string translatable="false" name="focus_max_apps">You can add up to 5 apps</string>
+    <string translatable="false" name="focus_minutes">%d min</string>
+    <string translatable="false" name="focus_ends_at">ends at %s</string>
+    <string translatable="false" name="focus_hold_to_end">emergency exit: hold the timer for %d seconds</string>
+    <string translatable="false" name="focus_holding">keep holding… %d s</string>
+    <string translatable="false" name="focus_ended_early">Deep focus ended. Hidden notifications return when the original timer ends.</string>
+    <string translatable="false" name="focus_exit_hold">Emergency exit hold</string>
+    <string translatable="false" name="focus_seconds">%d s</string>
+    <string translatable="false" name="focus_done">Deep focus complete</string>
+    <string translatable="false" name="focus_need_accessibility">Turn on Poshith Launcher in Accessibility, then tap Start again</string>
+    <string translatable="false" name="focus_need_notifications">Allow notification access for Poshith Launcher, then tap Start again</string>
+    <string translatable="false" name="focus_notification_listener">Hides notifications from apps that are not allowed during Deep Focus</string>
+    <string translatable="false" name="phone">Phone</string>
+    <string translatable="false" name="messages">Messages</string>
 </resources>

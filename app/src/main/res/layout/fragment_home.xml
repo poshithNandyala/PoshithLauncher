@@ -57,6 +57,8 @@
         <TextView
             android:id="@+id/quote"
             style="@style/TextDefault"
+            android:maxLines="4"
+            android:ellipsize="end"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
@@ -81,18 +83,39 @@
             android:textSize="12sp"
             android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/focusQuick"
-            style="@style/TextDefault"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:alpha="0.7"
-            android:letterSpacing="0.08"
-            android:paddingHorizontal="3dp"
-            android:paddingVertical="8dp"
-            android:text="@string/focus_quick"
-            android:textSize="13sp" />
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/todayQuick"
+                style="@style/TextDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:letterSpacing="0.08"
+                android:minHeight="48dp"
+                android:paddingStart="3dp"
+                android:paddingEnd="16dp"
+                android:text="@string/day_quick"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/focusQuick"
+                style="@style/TextDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:gravity="center"
+                android:letterSpacing="0.08"
+                android:minHeight="48dp"
+                android:paddingHorizontal="8dp"
+                android:text="@string/focus_quick"
+                android:textSize="14sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Screen time-->

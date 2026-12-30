@@ -17,6 +17,8 @@ import androidx.appcompat.app.AppCompatActivity
 import app.olauncher.MainActivity
 import app.olauncher.R
 import app.olauncher.data.Prefs
+import app.olauncher.day.DayActivity
+import app.olauncher.day.DayReminders
 import app.olauncher.databinding.ActivityFocusBinding
 import app.olauncher.helper.DeepFocus
 import app.olauncher.helper.MyAccessibilityService
@@ -24,12 +26,14 @@ import app.olauncher.helper.Quotes
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.showToast
 import java.util.Date
+import java.time.LocalDate
 
 class FocusActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityFocusBinding
     private val handler = Handler(Looper.getMainLooper())
     private var holdStartedAt = 0L
+    private var prompt: DayReminders.InlinePrompt? = null
 
     // Emergency exit: the timer must be held continuously for focusExitHoldSeconds (min 60)
     private val holdTick = object : Runnable {
@@ -66,6 +70,11 @@ class FocusActivity : AppCompatActivity() {
             override fun handleOnBackPressed() = Unit
         })
         initEmergencyExit()
+        binding.today.setOnClickListener {
+            val target = DayReminders.onTimer()?.moment
+            startActivity(if (target == null) DayActivity.intent(this)
+                else DayReminders.open(this, target, LocalDate.now()))
+        }
     }
 
     override fun onResume() {
@@ -79,7 +88,10 @@ class FocusActivity : AppCompatActivity() {
             DateFormat.getTimeFormat(this).format(Date(Prefs(this).focusEndTime))
         )
         populateApps()
-        Quotes.current(this)?.let {
+        val quote = if (Prefs(this).showQuote) Quotes.current(this) else null
+        binding.quote.visibility = if (quote == null) android.view.View.GONE else android.view.View.VISIBLE
+        binding.quoteAuthor.visibility = binding.quote.visibility
+        quote?.let {
             binding.quote.text = "“${it.text}”"
             binding.quoteAuthor.text = "— ${it.author}"
         }
@@ -108,7 +120,12 @@ class FocusActivity : AppCompatActivity() {
             return false
         }
         binding.timer.text = DeepFocus.formatRemaining(remaining)
-        val total = Prefs(this).focusMinutes * 60_000L
+        val current = DayReminders.onTimer()
+        if (current != prompt) {
+            prompt = current
+            binding.today.text = current?.text ?: getString(R.string.day_focus)
+        }
+        val total = Prefs(this).sessionMinutes * 60_000L
         binding.progress.progress = (1000 - remaining * 1000 / total.coerceAtLeast(1)).toInt().coerceIn(0, 1000)
         return true
     }

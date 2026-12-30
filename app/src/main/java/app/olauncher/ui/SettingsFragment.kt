@@ -30,6 +30,7 @@ import app.olauncher.databinding.DialogTextSizeBinding
 import app.olauncher.databinding.FragmentSettingsBinding
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.DeepFocus
+import app.olauncher.day.DayActivity
 import app.olauncher.helper.Quotes
 import app.olauncher.helper.createDialog
 import app.olauncher.helper.dpToPx
@@ -195,6 +196,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.focusDuration.setOnClickListener(this)
         binding.focusExitHold.setOnClickListener(this)
         binding.focusStart.setOnClickListener(this)
+        binding.daySettings.setOnClickListener { startActivity(DayActivity.intent(requireContext(), settings = true)) }
 
         binding.dailyWallpaper.setOnLongClickListener(this)
         binding.alignment.setOnLongClickListener(this)

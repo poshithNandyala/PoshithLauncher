@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/black"
     android:fitsSystemWindows="true">
 
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="64dp"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center_horizontal"
+        android:gravity="center"
         android:orientation="vertical"
+        android:paddingVertical="20dp"
         android:paddingHorizontal="24dp">
 
         <TextView
@@ -24,14 +32,19 @@
 
         <TextView
             android:id="@+id/timer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:gravity="center"
+            android:maxLines="1"
+            app:autoSizeTextType="uniform"
+            app:autoSizeMinTextSize="30sp"
+            app:autoSizeMaxTextSize="84sp"
             android:layout_marginTop="12dp"
             android:fontFamily="sans-serif-thin"
             android:includeFontPadding="false"
             android:padding="8dp"
             android:textColor="@android:color/white"
-            android:textSize="84sp"
+            android:textSize="52sp"
             android:text="25:00" />
 
         <ProgressBar
@@ -56,7 +69,7 @@
             android:id="@+id/quote"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="24dp"
             android:fontFamily="serif"
             android:gravity="center"
             android:lineSpacingMultiplier="1.2"
@@ -74,14 +87,27 @@
             android:textColor="#80FFFFFF"
             android:textSize="12sp" />
 
+        <TextView
+            android:id="@+id/today"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:text="@string/day_focus"
+            android:textColor="#B9E5D0"
+            android:textSize="16sp" />
+
         <LinearLayout
             android:id="@+id/apps"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
+            android:layout_marginTop="12dp"
             android:gravity="center_horizontal"
             android:orientation="vertical" />
     </LinearLayout>
+    </ScrollView>
 
     <TextView
         android:id="@+id/hint"

@@ -238,6 +238,11 @@ class Prefs(context: Context) {
         get() = prefs.getInt("FOCUS_MINUTES", 25)
         set(value) = prefs.edit { putInt("FOCUS_MINUTES", value) }
 
+    // A quick ten-minute pause must not change the normal one-tap duration.
+    var sessionMinutes: Int
+        get() = prefs.getInt("FOCUS_SESSION_MINUTES", focusMinutes)
+        set(value) = prefs.edit { putInt("FOCUS_SESSION_MINUTES", value) }
+
     // DND state saved by deep focus so it can be restored exactly
     var focusDndOn: Boolean
         get() = prefs.getBoolean("FOCUS_DND_ON", false)

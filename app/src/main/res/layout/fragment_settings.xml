@@ -68,6 +68,16 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/set_as_default_launcher" />
 
+                <TextView
+                    android:id="@+id/daySettings"
+                    style="@style/TextSmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:text="@string/day_settings" />
+
             </LinearLayout>
 
             <LinearLayout

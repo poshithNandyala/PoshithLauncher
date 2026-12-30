@@ -54,8 +54,9 @@ class FocusNotificationService : NotificationListenerService() {
         try {
             val remaining = DeepFocus.remainingMs(this)
             if (remaining <= 0) return false
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) snoozeNotification(sbn.key, remaining)
-            else cancelNotification(sbn.key)
+            // Android 7 has no snooze API. Keep the notification rather than losing it.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+            snoozeNotification(sbn.key, remaining)
             return true
         } catch (_: Exception) {
             return false
@@ -66,6 +67,7 @@ class FocusNotificationService : NotificationListenerService() {
     // Calls are not touched: DND lets them ring by itself.
     private fun alertIfChosen(sbn: StatusBarNotification) {
         val pkg = sbn.packageName
+        if (pkg == packageName || !Prefs(this).focusDndOn) return
         if (pkg != DeepFocus.defaultSms(this) && pkg !in Prefs(this).focusApps) return
         val n = sbn.notification
         if (sbn.isOngoing || n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return

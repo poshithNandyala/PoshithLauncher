@@ -521,9 +521,7 @@ fun openCalendar(context: Context) {
         context.startActivity(Intent(Intent.ACTION_VIEW, calendarUri))
     } catch (e: Exception) {
         try {
-            val intent = Intent(Intent.ACTION_MAIN)
-            intent.addCategory(Intent.CATEGORY_APP_CALENDAR)
-            context.startActivity(intent)
+            context.startActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR))
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -538,7 +536,10 @@ fun isAccessServiceEnabled(context: Context): Boolean {
     }
     if (enabled == 1) {
         val enabledServicesString: String? = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-        return enabledServicesString?.contains(context.packageName + "/" + MyAccessibilityService::class.java.name) ?: false
+        val component = android.content.ComponentName(context, MyAccessibilityService::class.java)
+        return enabledServicesString?.split(':')?.any {
+            android.content.ComponentName.unflattenFromString(it) == component
+        } == true
     }
     return false
 }
