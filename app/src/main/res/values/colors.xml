@@ -2,7 +2,12 @@
 <resources>
     <color name="colorPrimary">@android:color/white</color>
     <color name="colorPrimaryDark">@android:color/darker_gray</color>
-    <color name="colorAccent">#FFEB3B</color>
+    <color name="colorAccent">@color/black</color>
+    <color name="day_paper">#FFFFFF</color>
+    <color name="day_ink">#000000</color>
+    <color name="day_muted">#626262</color>
+    <color name="day_line">#DADADA</color>
+    <color name="day_selection">#35000000</color>
 
     <!--White-->
     <color name="white">#FFFFFF</color>

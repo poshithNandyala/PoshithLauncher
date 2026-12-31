@@ -518,7 +518,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         setAppTheme(appTheme)
     }
 
-    // Daily wallpaper off: keep the user's own wallpaper, or switch to a plain one matching the theme.
+    // A solid launcher background does not require changing the phone's wallpaper.
     // Closing the dialog (X or back) cancels the theme change.
     private fun showThemeWallpaperDialog(appTheme: Int) {
         val dark = when (appTheme) {
@@ -527,16 +527,18 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             else -> Resources.getSystem().configuration.uiMode and
                     Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         }
-        val color = if (dark) android.R.color.black else android.R.color.white
         showDialog(
             requireContext().createDialog(
                 title = R.string.wallpaper,
                 action = if (dark) R.string.black else R.string.white,
                 message = R.string.theme_wallpaper_message,
                 neutral = R.string.keep_current,
-                onNeutral = { applyTheme(appTheme) },
+                onNeutral = {
+                    prefs.showPhoneWallpaper = true
+                    applyTheme(appTheme)
+                },
                 onAction = {
-                    setPlainWallpaper(requireContext(), color)
+                    prefs.showPhoneWallpaper = false
                     applyTheme(appTheme)
                 },
             )

@@ -8,7 +8,7 @@
     <string name="digital_minimalism" translatable="false"><u>Digital Minimalism</u></string>
     <string name="new_app_note_safe" translatable="false"><u>Note to Self</u>\n<sub><small>(Ad-Free)</small></sub></string>
     <string name="new_app_minimal_todo_lists" translatable="false"><u>Minimal Todo Lists</u>\n<sub><small>(Ad-Free)</small></sub></string>
-    <string name="day_battery" formatted="false" translatable="false">%s, %d%%</string>
+    <string name="day_battery" formatted="false" translatable="false">%s\u2002·\u2002%d%%</string>
     <string name="tag_0" translatable="false">0</string>
     <string name="tag_1" translatable="false">1</string>
     <string name="tag_2" translatable="false">2</string>
@@ -38,8 +38,8 @@
     <string name="black">Black</string>
     <string name="white">White</string>
     <string tools:ignore="MissingTranslation" name="wallpaper">Wallpaper</string>
-    <string tools:ignore="MissingTranslation" name="keep_current">Keep current</string>
-    <string tools:ignore="MissingTranslation" name="theme_wallpaper_message">Keep your current wallpaper, or switch to a plain one that matches the new theme?</string>
+    <string tools:ignore="MissingTranslation" name="keep_current">Wallpaper</string>
+    <string tools:ignore="MissingTranslation" name="theme_wallpaper_message">Use a solid background on Home or show your phone’s wallpaper?</string>
     <string name="change_default_launcher">Change default launcher</string>
     <string name="privacy">Privacy</string>
     <string name="share">Share</string>
@@ -49,7 +49,7 @@
     <string name="follow">Follow</string>
     <string name="email">Email</string>
     <string name="donate">Donate</string>
-    <string name="swipe_up_for_apps">1. Swipe up for all apps\n2. Long press anywhere for settings</string>
+    <string name="swipe_up_for_apps">Swipe up for apps\u2002·\u2002Hold for settings</string>
     <string name="apps_on_home_screen">Apps on home screen</string>
     <string name="daily_wallpaper_update">Daily new wallpaper</string>
     <string name="left">Left</string>
@@ -183,7 +183,7 @@
     <string translatable="false" name="focus_quick">Focus</string>
     <string translatable="false" name="day_quick">Today</string>
     <string translatable="false" name="practice_quick">Practice</string>
-    <string translatable="false" name="add_home_quick">＋ Add app</string>
+    <string translatable="false" name="add_home_quick">Add app</string>
     <string translatable="false" name="pause_quick">Pause</string>
     <string translatable="false" name="idea_quick">Idea</string>
     <string translatable="false" name="day_settings">Today and reminders</string>

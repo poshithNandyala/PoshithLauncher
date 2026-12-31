@@ -19,41 +19,31 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.ViewCompat
-import androidx.core.graphics.toColorInt
 import androidx.core.widget.doAfterTextChanged
+import app.olauncher.R
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** The same text-first layout as the launcher, with a quiet accent for actions. */
+/** Shared typography and quiet, unboxed controls for the daily plan. */
 internal class DayViews(context: Context) : LinearLayout(context) {
     val dark = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-    val paper = color("#F9FAF7", "#101816")
-    val ink = color("#142C28", "#F1F6F3")
-    val muted = color("#48605B", "#B0C4BF")
-    val accent = color("#076959", "#87E3CA")
-    val surface = color("#DCF1E9", "#1B3832")
-    private val honey = color("#7D4513", "#F4C385")
-    private val sand = color("#FFF0D8", "#3B2F23")
-    private val line = color("#DCE3DE", "#2D3832")
-    private val faint = color("#EFF1ED", "#1B211D")
-    private val ripple = color("#16003320", "#22FFFFFF")
-    private fun color(light: String, night: String) = (if (dark) night else light).toColorInt()
+    val paper = context.getColor(R.color.day_paper)
+    val ink = context.getColor(R.color.day_ink)
+    val muted = context.getColor(R.color.day_muted)
+    private val line = context.getColor(R.color.day_line)
+    private val ripple = if (dark) 0x1EFFFFFF else 0x13000000
+    val edge = dp(if (resources.configuration.screenWidthDp < 360) 20 else 26)
     private fun dp(n: Int) = (n * resources.displayMetrics.density).roundToInt()
 
     init {
         orientation = VERTICAL
-        val edge = dp(if (resources.configuration.screenWidthDp < 360) 16 else 22)
         setPadding(edge, dp(2), edge, dp(36))
     }
 
-    private fun rounded(fill: Int, radius: Int = 12) = GradientDrawable().apply {
-        setColor(fill)
-        cornerRadius = dp(radius).toFloat()
-    }
-
-    private fun View.press(fill: Int = Color.TRANSPARENT, click: () -> Unit) {
-        background = RippleDrawable(ColorStateList.valueOf(ripple), rounded(fill), rounded(Color.WHITE))
+    private fun View.press(click: () -> Unit) {
+        background = RippleDrawable(ColorStateList.valueOf(ripple), null, Color.WHITE.toDrawable())
         isFocusable = true
         setOnClickListener { click() }
     }
@@ -73,89 +63,112 @@ internal class DayViews(context: Context) : LinearLayout(context) {
         gravity = Gravity.CENTER_VERTICAL
     }
 
-    fun tool(title: String, selected: Boolean = false, click: () -> Unit) =
-        text(title, 14f, if (selected) accent else muted, true).apply {
-            gravity = Gravity.CENTER
-            minHeight = dp(50)
-            setPadding(dp(2), dp(4), dp(2), dp(4))
+    fun tool(title: String, selected: Boolean = false, align: Int = Gravity.CENTER, click: () -> Unit) =
+        text(title, 14f, if (selected) ink else muted, selected).apply {
+            gravity = align or Gravity.CENTER_VERTICAL
+            minHeight = dp(52)
+            setPadding(0, dp(6), 0, dp(6))
             isSelected = selected
-            press(if (selected) surface else Color.TRANSPARENT, click)
+            if (selected) {
+                val mark = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(ink)
+                    setSize(dp(4), dp(4))
+                }
+                // Match the space below the label so selecting a tab never moves its text.
+                setCompoundDrawablesWithIntrinsicBounds(null, null, null, mark)
+                compoundDrawablePadding = dp(4)
+                setPadding(0, dp(14), 0, dp(6))
+            }
+            press(click)
         }
+
+    private fun label(value: String) = text(value.uppercase(Locale.ENGLISH), 11.5f, muted, true).apply {
+        letterSpacing = 0.13f
+    }
+
+    private fun title(value: String, size: Float) = text(value, size).apply {
+        typeface = Typeface.SERIF
+        letterSpacing = -0.018f
+        setLineSpacing(0f, 1.06f)
+        ViewCompat.setAccessibilityHeading(this, true)
+    }
 
     fun heading(title: String, overline: String) {
         section(overline)
-        addView(text(title, 32f).apply {
-            typeface = Typeface.SERIF
-            setPadding(0, 0, 0, dp(10))
-            ViewCompat.setAccessibilityHeading(this, true)
-        })
+        addView(this.title(title, 33f).apply { setPadding(0, 0, 0, dp(14)) })
     }
 
     fun section(value: String) {
-        addView(text(value.uppercase(Locale.ENGLISH), 12f, accent, true).apply {
-            letterSpacing = 0.10f
-            setPadding(0, dp(22), 0, dp(7))
+        addView(label(value).apply {
+            setPadding(0, dp(26), 0, dp(9))
             ViewCompat.setAccessibilityHeading(this, true)
         })
     }
 
     fun note(value: String) {
-        addView(text(value, 15f, muted).apply { setPadding(0, dp(2), 0, dp(10)) })
+        addView(text(value, 15f, muted).apply { setPadding(0, dp(3), 0, dp(11)) })
     }
 
     fun feature(label: String, value: String, cta: String, click: () -> Unit) {
-        val card = LinearLayout(context).apply {
+        val lead = LinearLayout(context).apply {
             orientation = VERTICAL
-            setPadding(dp(20), dp(17), dp(20), dp(17))
-            val shape = rounded(0, 22).apply {
-                orientation = GradientDrawable.Orientation.TL_BR
-                colors = intArrayOf("#105D52".toColorInt(), "#123C38".toColorInt())
-            }
-            background = RippleDrawable(ColorStateList.valueOf("#29FFFFFF".toColorInt()), shape, null)
-            isFocusable = true
-            setOnClickListener { click() }
+            setPadding(0, dp(24), 0, dp(18))
+            press(click)
         }
-        card.addView(text(label.uppercase(Locale.ENGLISH), 12f, "#FFDBA3".toColorInt(), true).apply {
-            letterSpacing = 0.09f
-        })
-        card.addView(text(value, 21f, Color.WHITE).apply {
-            typeface = Typeface.SERIF
-            maxLines = 5
+        lead.addView(this.label(label))
+        val size = when {
+            value.length > 115 -> 23f
+            value.length > 68 -> 25f
+            value.length > 32 -> 28f
+            else -> 33f
+        }
+        lead.addView(title(value, size).apply {
+            maxLines = 6
             ellipsize = android.text.TextUtils.TruncateAt.END
-            setPadding(0, dp(8), 0, dp(12))
+            setPadding(0, dp(12), 0, dp(15))
         })
-        card.addView(text("$cta   →", 15f, "#AAF4DD".toColorInt(), true))
-        addView(card, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(8) })
+        lead.addView(text("$cta    →", 15f, ink, true))
+        addView(lead)
     }
 
     fun pair(first: String, second: String, left: () -> Unit, right: () -> Unit) {
         val row = bar()
-        fun item(label: String, warm: Boolean, click: () -> Unit) =
-            text(label, 15f, if (warm) honey else accent, true).apply {
-                gravity = Gravity.CENTER
-                minHeight = dp(50)
-                setPadding(dp(6), dp(8), dp(6), dp(8))
-                press(if (warm) sand else surface, click)
-            }
-        row.addView(item(first, false, left), LayoutParams(0, WRAP_CONTENT, 1f).apply { marginEnd = dp(8) })
-        row.addView(item(second, true, right), LayoutParams(0, WRAP_CONTENT, 1f))
-        addView(row, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(10) })
+        fun item(label: String, align: Int, click: () -> Unit) = text(label, 15f, ink, true).apply {
+            gravity = align or Gravity.CENTER_VERTICAL
+            minHeight = dp(56)
+            setPadding(0, dp(8), 0, dp(8))
+            press(click)
+        }
+        row.addView(item(first, Gravity.START, left), LayoutParams(0, WRAP_CONTENT, 1f).apply { marginEnd = dp(12) })
+        row.addView(item(second, Gravity.END, right), LayoutParams(0, WRAP_CONTENT, 1f))
+        divider()
+        addView(row)
+        divider()
     }
 
     fun highlight(value: String, click: (() -> Unit)? = null) {
-        addView(text(value, 19f).apply {
-            setPadding(dp(16), dp(16), dp(16), dp(16))
-            if (click == null) background = rounded(surface) else press(surface, click)
-        }, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(8) })
+        addView(text(value, 20f).apply {
+            typeface = Typeface.SERIF
+            setPadding(0, dp(8), 0, dp(17))
+            if (click != null) {
+                minHeight = dp(48)
+                press(click)
+            }
+        })
     }
 
     fun action(value: String, primary: Boolean = false, click: () -> Unit) {
-        addView(text(value, 16f, if (primary) paper else accent, true).apply {
-            gravity = Gravity.CENTER
-            minHeight = dp(50)
-            setPadding(dp(12), dp(10), dp(12), dp(10))
-            press(if (primary) accent else surface, click)
-        }, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(8) })
+        val row = bar().apply {
+            minimumHeight = dp(56)
+            press(click)
+        }
+        row.addView(text(value, if (primary) 18f else 16f, ink, primary).apply {
+            setPadding(0, dp(12), dp(10), dp(12))
+        }, LayoutParams(0, WRAP_CONTENT, 1f))
+        row.addView(text(if (primary) "→" else "›", 22f, if (primary) ink else muted))
+        addView(row, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(6) })
+        divider()
     }
 
     fun link(title: String, detail: String = "", tail: String = "›", click: () -> Unit) {
@@ -165,12 +178,12 @@ internal class DayViews(context: Context) : LinearLayout(context) {
             press(click = click)
         }
         val left = LinearLayout(context).apply { orientation = VERTICAL }
-        left.addView(text(title, 17f, ink, true))
+        left.addView(text(title, 17f, ink))
         if (detail.isNotEmpty()) left.addView(text(detail, 14f, muted).apply {
             setPadding(0, dp(3), dp(8), 0)
         })
         row.addView(left, LayoutParams(0, WRAP_CONTENT, 1f))
-        row.addView(text(tail, if (tail == "›") 23f else 14f, accent, true).apply {
+        row.addView(text(tail, if (tail == "›") 22f else 14f, muted).apply {
             setPadding(dp(10), 0, dp(4), 0)
         })
         addView(row)
@@ -178,14 +191,14 @@ internal class DayViews(context: Context) : LinearLayout(context) {
     }
 
     private fun divider() {
-        addView(View(context).apply { setBackgroundColor(line) }, LayoutParams(MATCH_PARENT, dp(1)))
+        addView(View(context).apply { setBackgroundColor(line) }, LayoutParams(MATCH_PARENT, 1))
     }
 
     fun progress(current: Int, total: Int) {
         val bar = bar()
         repeat(total) { index ->
-            bar.addView(View(context).apply { background = rounded(if (index < current) accent else line) },
-                LayoutParams(0, dp(5), 1f).apply { marginEnd = dp(4) })
+            bar.addView(View(context).apply { setBackgroundColor(if (index < current) ink else line) },
+                LayoutParams(0, dp(2), 1f).apply { if (index < total - 1) marginEnd = dp(5) })
         }
         addView(bar, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(10) })
     }
@@ -194,10 +207,11 @@ internal class DayViews(context: Context) : LinearLayout(context) {
         addView(CheckBox(context).apply {
             text = value
             textSize = 16f
-            setTextColor(ink)
-            buttonTintList = ColorStateList.valueOf(accent)
+            setTextColor(if (checked) muted else ink)
+            buttonTintList = null
+            setButtonDrawable(R.drawable.day_check)
             minHeight = dp(52)
-            setPadding(dp(10), dp(8), 0, dp(8))
+            setPadding(dp(14), dp(8), 0, dp(8))
             isChecked = checked
             setOnCheckedChangeListener { _, state -> save(state) }
         })
@@ -225,12 +239,13 @@ internal class DayViews(context: Context) : LinearLayout(context) {
             minHeight = dp(54)
             setTextColor(ink)
             setHintTextColor(muted)
-            background = rounded(faint)
-            setPadding(dp(14), dp(14), dp(14), dp(14))
+            background = null
+            setPadding(0, dp(8), 0, dp(12))
             hint = hintText
             setText(value)
             doAfterTextChanged { save(it.toString()) }
         })
+        divider()
     }
 
     fun counter(label: String, current: Int, total: Int, target: Int, adjust: (Int) -> Unit) {
@@ -242,10 +257,10 @@ internal class DayViews(context: Context) : LinearLayout(context) {
             addView(text("$total / $target this month", 14f, muted))
         }
         row.addView(left, LayoutParams(0, WRAP_CONTENT, 1f))
-        fun step(delta: Int) = text(if (delta < 0) "−" else "+", 22f, accent).apply {
+        fun step(delta: Int) = text(if (delta < 0) "−" else "+", 22f, ink).apply {
             gravity = Gravity.CENTER
             contentDescription = (if (delta < 0) "Remove " else "Add ") + label
-            press(surface) { adjust(delta) }
+            press { adjust(delta) }
             isEnabled = current + delta >= 0
             alpha = if (isEnabled) 1f else .4f
         }

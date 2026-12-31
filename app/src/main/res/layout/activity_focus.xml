@@ -96,7 +96,7 @@
             android:gravity="center"
             android:paddingHorizontal="16dp"
             android:text="@string/day_focus"
-            android:textColor="#B9E5D0"
+            android:textColor="@android:color/white"
             android:textSize="16sp" />
 
         <LinearLayout
@@ -106,6 +106,7 @@
             <TextView
                 android:id="@+id/pauseQuick"
                 style="@style/HomeAction"
+                android:textColor="#CCFFFFFF"
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:text="@string/pause_quick" />
@@ -115,7 +116,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:text="@string/idea_quick"
-                android:textColor="#FFDBA3" />
+                android:textColor="#CCFFFFFF" />
         </LinearLayout>
 
         <LinearLayout

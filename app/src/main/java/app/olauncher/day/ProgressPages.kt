@@ -11,18 +11,16 @@ internal fun DayActivity.mission() = with(ui) {
     val month = YearMonth.from(date)
     val rows = book.range(month.atDay(1), month.atEndOfMonth())
     val direction = book.lastReset(date)
-    heading(month.month.name.lowercase().replaceFirstChar { it.uppercase() } + " " + month.year, "Mission")
+    val monthLabel = month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH))
     val project = book.latest(date, "offer.", month.atDay(1))
-    feature("Less preparation. More participation.", project["offer.pitch"]?.takeIf { it.isNotBlank() }
+    feature("Mission   ·   $monthLabel", project["offer.pitch"]?.takeIf { it.isNotBlank() }
         ?: direction["month"] ?: PracticePlan.project, "Define my offer") { go(Page.OFFER) }
     if (PracticePlan.january(date)) {
-        note("Jan 1–4   ·   Practise connection. Jan 5–31   ·   Test one offer. Keep time for paid work, applications and college.")
+        note("Jan 1–4    Practise starting conversations.\nJan 5–31    Test one paid offer.")
     }
     pair("Weekly review", "Money", { go(Page.WEEK) }, { go(Page.MONEY) })
-    link("My direction", book.latest(date, "keep.mission")["keep.mission"]?.takeIf { it.isNotBlank() }
-        ?: PracticePlan.direction) { go(Page.DIRECTION) }
-    note("Aim for 10–15 customer conversations. Stretch to 20 if useful. Three offers are in my hands. A paid pilot depends on the customer too.")
     section("Log for ${date.label()}")
+    note("Aim for 10–15 conversations and three offers. Stretch to 20 conversations if useful.")
     DayPlan.metrics.forEach { metric ->
         val current = answers[metric.key]?.toIntOrNull() ?: 0
         val total = DayPlan.monthlyTotal(rows, month, metric)
@@ -59,6 +57,8 @@ internal fun DayActivity.mission() = with(ui) {
     note("Give the business two to three focused hours. Give income or college work a focused hour. Document the work for content.")
     note("First independent income → ₹10,000 from customers → repeatable revenue → profit → team and systems → sustainable growth.")
     section("My direction")
+    link("Ten-year vision", book.latest(date, "keep.mission")["keep.mission"]?.takeIf { it.isNotBlank() }
+        ?: PracticePlan.direction) { go(Page.DIRECTION) }
     for ((key, label) in listOf("avoid" to "Anti-vision", "vision" to "Vision", "identity" to "Identity", "limits" to "What I protect")) {
         direction[key]?.let { note("$label    $it") }
     }

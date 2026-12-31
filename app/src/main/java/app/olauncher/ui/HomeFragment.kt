@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.res.Configuration
-import android.graphics.drawable.GradientDrawable
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -94,11 +93,6 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val config = resources.configuration
         val landscape = config.orientation == Configuration.ORIENTATION_LANDSCAPE
         val compact = config.screenHeightDp < 650 || config.fontScale > 1.2f
-        val night = config.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-        // Protect the clock and quote from bright or busy parts of a wallpaper.
-        val tint = if (night) 0x00060E0D else 0x00FFFFFC
-        mainLayout.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            intArrayOf(tint or (150 shl 24), tint or (54 shl 24), tint))
         if (landscape) {
             contentPane.orientation = LinearLayout.HORIZONTAL
             dateTimeLayout.layoutParams = (dateTimeLayout.layoutParams as LinearLayout.LayoutParams).apply {
@@ -109,12 +103,12 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
         if (compact || landscape) {
             clock.textSize = 42f
-            quote.maxLines = 2
-            cue.textSize = 14f
+            quote.maxLines = 3
+            quote.textSize = 16f
             firstRunTips.maxLines = 2
         }
         if (config.screenWidthDp > 540) {
-            dailyDock.layoutParams = (dailyDock.layoutParams as LinearLayout.LayoutParams).apply {
+            homeActions.layoutParams = (homeActions.layoutParams as LinearLayout.LayoutParams).apply {
                 width = 460.dpToPx()
             }
         }
@@ -292,7 +286,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.todayQuick.setOnLongClickListener { open(Page.CHOICE); true }
         binding.practiceQuick.setOnClickListener { open(Page.PRACTICE) }
         binding.practiceQuick.setOnLongClickListener { open(Page.IDEA); true }
-        binding.cue.setOnClickListener { open(Page.REHEARSE) }
+        binding.quote.setOnClickListener { open(Page.REHEARSE) }
+        binding.quote.setOnLongClickListener {
+            if (!prefs.showQuote || !DaySettings(requireContext()).showCue) return@setOnLongClickListener false
+            showingQuote = !showingQuote
+            populateQuote()
+            true
+        }
         binding.focusQuick.setOnLongClickListener { pickFocusDuration(it); true }
 
         // These fire only on d-pad/keyboard events; touch is consumed by ViewSwipeTouchListener
@@ -318,7 +318,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val verticalGravity = if (prefs.homeBottomAlignment) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
         binding.homeAppsLayout.gravity = horizontalGravity or verticalGravity
         binding.dateTimeLayout.gravity = horizontalGravity
-        binding.quote.gravity = horizontalGravity
+        binding.quote.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
         binding.quoteAuthor.gravity = horizontalGravity
         binding.homeApp1.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
         binding.homeApp2.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
@@ -330,18 +330,22 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.homeApp8.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
     }
 
+    // A single line of thought on Home. A long press swaps it with the daily quote.
+    private var showingQuote = false
+
     private fun populateQuote() {
         val config = resources.configuration
-        val compact = config.screenHeightDp < 570 || config.fontScale > 1.25f
-        binding.cue.isVisible = DaySettings(requireContext()).showCue && config.screenHeightDp >= 420
-        binding.cue.text = PracticePlan.cue(LocalDate.now())
-        val room = !compact || (config.screenHeightDp >= 440 && prefs.homeAppsNum <= 4)
-        val q = if (room && prefs.showQuote) Quotes.current(requireContext()) else null
-        binding.quote.isVisible = q != null
-        binding.quoteAuthor.isVisible = q != null
-        if (q == null) return
-        binding.quote.text = "“${q.text}”"
-        binding.quoteAuthor.text = "— ${q.author}"
+        val room = config.screenHeightDp >= 420 || config.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val cue = DaySettings(requireContext()).showCue
+        val quote = if (room && prefs.showQuote && (!cue || showingQuote)) Quotes.current(requireContext()) else null
+        binding.quote.isVisible = room && (cue || quote != null)
+        binding.quoteAuthor.isVisible = quote != null
+        if (quote != null) {
+            binding.quote.text = "“${quote.text}”"
+            binding.quoteAuthor.text = "— ${quote.author}"
+        } else if (cue) {
+            binding.quote.text = PracticePlan.cue(LocalDate.now())
+        }
     }
 
     private fun startFocus(minutes: Int = prefs.focusMinutes) =
@@ -422,8 +426,9 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             val slot = binding.homeAppsLayout.getChildAt(i) as TextView
             if (slot.text.isBlank()) {
                 slot.isVisible = !offered
+                slot.alpha = 0.72f
                 offered = true
-            }
+            } else slot.alpha = 1f
         }
     }
 

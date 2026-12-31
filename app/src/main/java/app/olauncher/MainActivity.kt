@@ -81,6 +81,12 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         navController = this.findNavController(R.id.nav_host_fragment)
+        // Keep the phone's wallpaper intact when the launcher uses a solid background.
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            val wallpaper = (prefs.dailyWallpaper || prefs.showPhoneWallpaper) && destination.id == R.id.mainFragment
+            binding.root.setBackgroundColor(if (wallpaper) android.graphics.Color.TRANSPARENT
+                else getColorFromAttr(R.attr.primaryInverseColor))
+        }
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
 
         val onBackPressedCallback = object : OnBackPressedCallback(true) {

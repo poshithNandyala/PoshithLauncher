@@ -10,7 +10,11 @@ A minimal, ad-free Android launcher with a text-only home screen, a daily quote,
 
 ### Home
 
-The bottom row keeps **Today**, **Practice** and **Focus** within reach. Tap the thought above them to rehearse one action. You can hide it in Practice. Hold Today to pause a distraction, hold Practice to write an idea, or hold Focus to choose a duration. The app drawer also shows **Pause** until you start typing. The dock uses built-in text so your journal stays off Home.
+Home uses white type on black by default. Light mode reverses the colors. The optional daily wallpaper still works. The launcher leaves the phone’s wallpaper untouched when showing a solid background.
+
+**Today**, **Practice** and **Focus** sit along the bottom as plain text. Tap the thought under the date to rehearse one action. Hold it to switch between the thought and daily quote when both are enabled. Hide the thought in Practice or turn off quotes in Settings. Journal entries stay off Home.
+
+Hold Today to pause a distraction, hold Practice to write an idea, or hold Focus to choose a duration. The app drawer also shows **Pause** until you start typing.
 
 ### Today
 
@@ -62,7 +66,7 @@ The one-day structure draws on [Dan Koe’s original essay](https://letters.thed
 
 ### Daily quote
 - 1,000+ curated quotes and practical daily lessons on mindset, philosophy, the subconscious, business, money, relationships, health, discipline and learning, with the author's name.
-- Shown under the date and on the Deep Focus screen. Topics are mixed so the same theme never shows two days in a row.
+- Available under the date and on the Deep Focus screen. Topics are mixed so the same theme never shows two days in a row.
 - Changes automatically every 12 h, 24 h (default), 2 days, 3 days or a week.
 
 ### Launcher

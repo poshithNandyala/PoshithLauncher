@@ -157,6 +157,10 @@ class Prefs(context: Context) {
         get() = prefs.getBoolean(KEYBOARD_MESSAGE, false)
         set(value) = prefs.edit { putBoolean(KEYBOARD_MESSAGE, value).apply() }
 
+    var showPhoneWallpaper: Boolean
+        get() = prefs.getBoolean("SHOW_PHONE_WALLPAPER", false)
+        set(value) = prefs.edit { putBoolean("SHOW_PHONE_WALLPAPER", value).apply() }
+
     var dailyWallpaper: Boolean
         get() = prefs.getBoolean(DAILY_WALLPAPER, false)
         set(value) = prefs.edit { putBoolean(DAILY_WALLPAPER, value).apply() }

@@ -1,0 +1,7 @@
+<resources>
+    <color name="day_paper">#000000</color>
+    <color name="day_ink">#FFFFFF</color>
+    <color name="day_muted">#ABABAB</color>
+    <color name="day_line">#333333</color>
+    <color name="day_selection">#45FFFFFF</color>
+</resources>

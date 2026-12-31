@@ -251,19 +251,20 @@ class DayActivity : AppCompatActivity() {
         }
         val width = if (resources.configuration.screenWidthDp > 620)
             (620 * resources.displayMetrics.density).toInt() else MATCH_PARENT
-        val top = ui.bar()
+        val top = ui.bar().apply { setPadding(ui.edge, 0, ui.edge, 0) }
         val atHome = parents.isEmpty() && date == LocalDate.now() && (page == Page.TODAY || page == direct)
-        top.addView(ui.tool(if (atHome) "Done" else "‹  Back") {
+        top.addView(ui.tool(if (atHome) "Done" else "‹  Back", align = Gravity.START) {
             if (atHome) closeDay() else back()
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         top.addView(ui.text(date.label(), 13f, ui.muted).apply { gravity = Gravity.CENTER },
-            LinearLayout.LayoutParams(0, WRAP_CONTENT, 1.4f))
-        val right = if (page == Page.REMINDERS) ui.tool("Today") { switch(Page.TODAY) }
-            else ui.tool("Alerts") { go(Page.REMINDERS) }
-        top.addView(right, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1.1f))
+            LinearLayout.LayoutParams(0, WRAP_CONTENT, 2f))
+        val right = if (page == Page.REMINDERS) ui.tool("Today", align = Gravity.END) { switch(Page.TODAY) }
+            else ui.tool("Alerts", align = Gravity.END) { go(Page.REMINDERS) }
+        top.addView(right, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         root.addView(top, LinearLayout.LayoutParams(width, WRAP_CONTENT))
         scroll = ScrollView(this).apply {
             isFillViewport = true
+            isVerticalScrollBarEnabled = false
             addView(ui, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         }
         root.addView(scroll, LinearLayout.LayoutParams(width, 0, 1f))
