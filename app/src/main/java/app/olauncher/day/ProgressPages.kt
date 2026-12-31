@@ -12,8 +12,16 @@ internal fun DayActivity.mission() = with(ui) {
     val rows = book.range(month.atDay(1), month.atEndOfMonth())
     val direction = book.lastReset(date)
     heading(month.month.name.lowercase().replaceFirstChar { it.uppercase() } + " " + month.year, "Mission")
-    highlight(direction["month"] ?: "Less preparation. More participation.")
-    note("Test one real offer. Track the steps you can take. A first paying customer is an aspiration.")
+    val project = book.latest(date, "offer.", month.atDay(1))
+    feature("Less preparation. More participation.", project["offer.pitch"]?.takeIf { it.isNotBlank() }
+        ?: direction["month"] ?: PracticePlan.project, "Define my offer") { go(Page.OFFER) }
+    if (PracticePlan.january(date)) {
+        note("Jan 1–4   ·   Practise connection. Jan 5–31   ·   Test one offer. Keep time for paid work, applications and college.")
+    }
+    pair("Weekly review", "Money", { go(Page.WEEK) }, { go(Page.MONEY) })
+    link("My direction", book.latest(date, "keep.mission")["keep.mission"]?.takeIf { it.isNotBlank() }
+        ?: PracticePlan.direction) { go(Page.DIRECTION) }
+    note("Aim for 10–15 customer conversations. Stretch to 20 if useful. Three offers are in my hands. A paid pilot depends on the customer too.")
     section("Log for ${date.label()}")
     DayPlan.metrics.forEach { metric ->
         val current = answers[metric.key]?.toIntOrNull() ?: 0
@@ -37,6 +45,7 @@ internal fun DayActivity.mission() = with(ui) {
             refresh()
         }
     }
+    if (day == null && PracticePlan.openingDays(date)) note("Start when you’re ready. January 5 is a suggestion.")
     DayPlan.firstWeek.forEachIndexed { index, text ->
         if (index == day) highlight("Day ${index + 1}    $text")
         else note("${index + 1}    $text")
@@ -66,12 +75,21 @@ internal fun DayActivity.weekly() = with(ui) {
         note("Review already logged on ${reviewed.label()}.")
         action("Open that review") { switch(Page.TODAY, reviewed); go(Page.WEEK) }
     }
-    val totals = DayPlan.metrics.take(5).map { m ->
+    val totals = DayPlan.metrics.filter { it.key != "reviews" }.map { m ->
         val total = week.values.sumOf { it[m.key]?.toIntOrNull() ?: 0 }
         "$total   ${m.label}"
     }
     highlight(totals.joinToString("\n"))
-    week.forEach { (day, row) -> row["lesson"]?.let { note("${day.label()}   $it") } }
+    section("What I tried")
+    week.forEach { (day, row) ->
+        val evidence = listOfNotNull(row["trial"], row["expected"]?.let { "Expected   $it" },
+            row["actual"]?.let { "Observed   $it" }, row["journal3"], row["lesson"])
+        if (evidence.isNotEmpty()) {
+            note(day.label())
+            highlight(evidence.joinToString("\n"))
+        }
+    }
+    if (date.plusDays(7).month != date.month) link("Review this month’s money") { go(Page.MONEY) }
     answer("weeklyEvidence", "What did people pay for, try or decline? What did I learn?")
     answer("weeklyDecision", "What will I continue, change or drop next week?")
     answer("weeklyPattern", "Which trigger kept returning? Did I spend less time stuck or return sooner?")
@@ -102,7 +120,7 @@ internal fun DayActivity.history() = with(ui) {
     section(month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)))
     if (rows.isEmpty()) note("No entries this month.")
     rows.forEach { (day, row) ->
-        val detail = row["journal0"] ?: row["action0"] ?: row["lesson"] ?: row["vision"]
+        val detail = row["journal0"] ?: row["action0"] ?: row["lesson"] ?: row["ideas"] ?: row["actual"] ?: row["vision"]
             ?: if (row["reviews"] == "1") "Weekly review" else "View saved entries"
         link(day.label(), detail.take(90), "${DayPlan.scoreFor(row)} / 6") { switch(Page.TODAY, day) }
     }
@@ -110,7 +128,7 @@ internal fun DayActivity.history() = with(ui) {
         action("Delete entries for ${date.label()}") {
             AlertDialog.Builder(this@history)
                 .setTitle("Delete ${date.label()}?")
-                .setMessage("This permanently removes the day’s journal, reset answers, score and progress.")
+                .setMessage("This permanently removes this day’s entries and plan changes. An older saved plan can become current again. Scene photos are managed separately in Practice.")
                 .setNegativeButton("Keep", null)
                 .setPositiveButton("Delete") { _, _ ->
                     book.delete(date)

@@ -18,8 +18,8 @@ android {
         applicationId "app.poshithlauncher"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 118
-        versionName "v6.11.5-poshith.2"
+        versionCode 119
+        versionName "v6.11.5-poshith.3"
 
         resourceConfigurations += ["en", "ar", "cs", "da", "de", "el", "es-rES", "es-rUS", "fa", "fi", "fr", "iw", "hi", "hr", "hu", "in", "it", "ja", "ko", "nb", "nl", "pl", "pt-rBR", "ro", "ru-rRU", "sv", "th", "tr", "uk", "vi", "zh", "zh-rTW"]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -70,6 +70,7 @@ dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar"])
     implementation libs.kotlin.stdlib
     implementation libs.core.ktx
+    implementation libs.exifinterface
     implementation libs.appcompat
     implementation libs.recyclerview
 

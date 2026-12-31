@@ -180,8 +180,12 @@
     <string translatable="false" name="daily_quote">Daily quote</string>
     <string translatable="false" name="quote_interval">New quote every</string>
     <string translatable="false" name="hours_short">%d h</string>
-    <string translatable="false" name="focus_quick">◉  deep focus</string>
-    <string translatable="false" name="day_quick">today</string>
+    <string translatable="false" name="focus_quick">Focus</string>
+    <string translatable="false" name="day_quick">Today</string>
+    <string translatable="false" name="practice_quick">Practice</string>
+    <string translatable="false" name="add_home_quick">＋ Add app</string>
+    <string translatable="false" name="pause_quick">Pause</string>
+    <string translatable="false" name="idea_quick">Idea</string>
     <string translatable="false" name="day_settings">Today and reminders</string>
     <string translatable="false" name="day_focus">Today · check in</string>
     <string translatable="false" name="deep_focus">Deep focus</string>

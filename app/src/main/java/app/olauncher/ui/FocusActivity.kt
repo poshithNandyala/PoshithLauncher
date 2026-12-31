@@ -19,6 +19,7 @@ import app.olauncher.R
 import app.olauncher.data.Prefs
 import app.olauncher.day.DayActivity
 import app.olauncher.day.DayReminders
+import app.olauncher.day.Page
 import app.olauncher.databinding.ActivityFocusBinding
 import app.olauncher.helper.DeepFocus
 import app.olauncher.helper.MyAccessibilityService
@@ -70,6 +71,8 @@ class FocusActivity : AppCompatActivity() {
             override fun handleOnBackPressed() = Unit
         })
         initEmergencyExit()
+        binding.pauseQuick.setOnClickListener { startActivity(DayActivity.intent(this, Page.CHOICE)) }
+        binding.ideaQuick.setOnClickListener { startActivity(DayActivity.intent(this, Page.IDEA)) }
         binding.today.setOnClickListener {
             val target = DayReminders.onTimer()?.moment
             startActivity(if (target == null) DayActivity.intent(this)

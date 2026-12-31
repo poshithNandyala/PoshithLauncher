@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.res.Configuration
+import android.graphics.drawable.GradientDrawable
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -30,6 +31,13 @@ import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.day.DayActivity
+import app.olauncher.day.DaySettings
+import app.olauncher.day.Page
+import app.olauncher.day.PracticePlan
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import android.widget.LinearLayout
+import java.time.LocalDate
 import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.DeepFocus
@@ -79,35 +87,45 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         setHomeAlignment(prefs.homeAlignment)
         initSwipeTouchListener()
         initClickListeners()
-        // Wait until the header and footer have both been measured.
-        val resize = Runnable { _binding?.let(::fitShortcuts) }
-        with(binding) {
-            listOf(dateTimeLayout, firstRunTips, setDefaultLauncher, mainLayout).forEach { view ->
-                view.addOnLayoutChangeListener { _, l, t, r, b, oldL, oldT, oldR, oldB ->
-                    if (l == oldL && t == oldT && r == oldR && b == oldB) return@addOnLayoutChangeListener
-                    mainLayout.removeCallbacks(resize)
-                    mainLayout.post(resize)
-                }
-            }
-        }
+        arrangeHome()
     }
 
-    private fun fitShortcuts(views: FragmentHomeBinding) = with(views) {
-        val apps = homeAppsLayout
-        val header = dateTimeLayout.bottom
-        val footer = listOf(firstRunTips, setDefaultLauncher)
-            .filter { it.isVisible }.minOfOrNull { it.top - 8.dpToPx() } ?: (mainLayout.height - 48.dpToPx())
-        if (footer <= header || resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) return@with
-        apps.setPadding(apps.paddingLeft, header, apps.paddingRight, mainLayout.height - footer)
-        val row = (footer - header) / prefs.homeAppsNum.coerceAtLeast(1)
-        val padding = resources.getDimensionPixelSize(R.dimen.home_app_padding_vertical)
-        for (i in 0 until apps.childCount) {
-            val shortcut = apps.getChildAt(i) as TextView
-            val vertical = ((row - shortcut.lineHeight) / 2).coerceIn(0, padding)
-            shortcut.setPadding(shortcut.paddingLeft, vertical, shortcut.paddingRight, vertical)
-            shortcut.ellipsize = android.text.TextUtils.TruncateAt.END
-            if (shortcut.maxHeight != row) shortcut.maxHeight = row
+    private fun arrangeHome() = with(binding) {
+        val config = resources.configuration
+        val landscape = config.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val compact = config.screenHeightDp < 650 || config.fontScale > 1.2f
+        val night = config.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        // Protect the clock and quote from bright or busy parts of a wallpaper.
+        val tint = if (night) 0x00060E0D else 0x00FFFFFC
+        mainLayout.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(tint or (150 shl 24), tint or (54 shl 24), tint))
+        if (landscape) {
+            contentPane.orientation = LinearLayout.HORIZONTAL
+            dateTimeLayout.layoutParams = (dateTimeLayout.layoutParams as LinearLayout.LayoutParams).apply {
+                width = 0
+                weight = 0.85f
+            }
+            homeAppsLayout.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.2f)
         }
+        if (compact || landscape) {
+            clock.textSize = 42f
+            quote.maxLines = 2
+            cue.textSize = 14f
+            firstRunTips.maxLines = 2
+        }
+        if (config.screenWidthDp > 540) {
+            dailyDock.layoutParams = (dailyDock.layoutParams as LinearLayout.LayoutParams).apply {
+                width = 460.dpToPx()
+            }
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(homeStack) { view, insets ->
+            val safe = insets.getInsetsIgnoringVisibility(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val gap = (if (compact) 8 else 18).dpToPx()
+            view.setPadding(safe.left, safe.top + gap, safe.right, safe.bottom + gap)
+            insets
+        }
+        ViewCompat.requestApplyInsets(homeStack)
     }
 
     override fun onResume() {
@@ -131,7 +149,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             else -> {
                 try { // Launch app
                     val appLocation = view.tag.toString().toInt()
-                    homeAppClicked(appLocation)
+                    if (prefs.getAppName(appLocation).isBlank()) onLongClick(view)
+                    else homeAppClicked(appLocation)
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -268,7 +287,12 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.tvScreenTime.setOnClickListener(this)
         binding.tvScreenTime.setOnLongClickListener(this)
         binding.focusQuick.setOnClickListener { startFocus() }
-        binding.todayQuick.setOnClickListener { startActivity(DayActivity.intent(requireContext())) }
+        fun open(page: Page) = startActivity(DayActivity.intent(requireContext(), page))
+        binding.todayQuick.setOnClickListener { open(Page.TODAY) }
+        binding.todayQuick.setOnLongClickListener { open(Page.CHOICE); true }
+        binding.practiceQuick.setOnClickListener { open(Page.PRACTICE) }
+        binding.practiceQuick.setOnLongClickListener { open(Page.IDEA); true }
+        binding.cue.setOnClickListener { open(Page.REHEARSE) }
         binding.focusQuick.setOnLongClickListener { pickFocusDuration(it); true }
 
         // These fire only on d-pad/keyboard events; touch is consumed by ViewSwipeTouchListener
@@ -296,18 +320,23 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.dateTimeLayout.gravity = horizontalGravity
         binding.quote.gravity = horizontalGravity
         binding.quoteAuthor.gravity = horizontalGravity
-        binding.homeApp1.gravity = horizontalGravity
-        binding.homeApp2.gravity = horizontalGravity
-        binding.homeApp3.gravity = horizontalGravity
-        binding.homeApp4.gravity = horizontalGravity
-        binding.homeApp5.gravity = horizontalGravity
-        binding.homeApp6.gravity = horizontalGravity
-        binding.homeApp7.gravity = horizontalGravity
-        binding.homeApp8.gravity = horizontalGravity
+        binding.homeApp1.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
+        binding.homeApp2.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
+        binding.homeApp3.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
+        binding.homeApp4.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
+        binding.homeApp5.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
+        binding.homeApp6.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
+        binding.homeApp7.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
+        binding.homeApp8.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
     }
 
     private fun populateQuote() {
-        val q = if (prefs.showQuote) Quotes.current(requireContext()) else null
+        val config = resources.configuration
+        val compact = config.screenHeightDp < 570 || config.fontScale > 1.25f
+        binding.cue.isVisible = DaySettings(requireContext()).showCue && config.screenHeightDp >= 420
+        binding.cue.text = PracticePlan.cue(LocalDate.now())
+        val room = !compact || (config.screenHeightDp >= 440 && prefs.homeAppsNum <= 4)
+        val q = if (room && prefs.showQuote) Quotes.current(requireContext()) else null
         binding.quote.isVisible = q != null
         binding.quoteAuthor.isVisible = q != null
         if (q == null) return
@@ -332,7 +361,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun populateDateTime() {
-        // Always shown: it also holds the quote and the deep focus button
+        // Also holds the optional daily quote.
         binding.dateTimeLayout.isVisible = true
         binding.clock.isVisible = Constants.DateTime.isTimeVisible(prefs.dateTimeVisibility)
         binding.date.isVisible = Constants.DateTime.isDateVisible(prefs.dateTimeVisibility)
@@ -378,7 +407,6 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun populateHomeScreen(appCountUpdated: Boolean) {
-        binding.root.post { _binding?.let(::fitShortcuts) }
         if (appCountUpdated) hideHomeApps()
         populateDateTime()
         populateQuote()
@@ -387,6 +415,19 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             populateScreenTime()
 
         val homeAppsNum = prefs.homeAppsNum
+        populateAppLabels(homeAppsNum)
+        // Expose one empty slot at a time. Existing selections keep their positions.
+        var offered = false
+        for (i in 0 until homeAppsNum.coerceAtMost(binding.homeAppsLayout.childCount)) {
+            val slot = binding.homeAppsLayout.getChildAt(i) as TextView
+            if (slot.text.isBlank()) {
+                slot.isVisible = !offered
+                offered = true
+            }
+        }
+    }
+
+    private fun populateAppLabels(homeAppsNum: Int) {
         if (homeAppsNum == 0) return
 
         binding.homeApp1.visibility = View.VISIBLE

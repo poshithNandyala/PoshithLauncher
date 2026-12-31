@@ -13,6 +13,10 @@ class DaySettings(context: Context) {
         get() = prefs.getBoolean("enabled", false)
         set(value) = prefs.edit { putBoolean("enabled", value) }
 
+    var showCue: Boolean
+        get() = prefs.getBoolean("homeCue", true)
+        set(value) = prefs.edit { putBoolean("homeCue", value) }
+
     var experimentStart: LocalDate?
         get() = prefs.getString("experiment", null)?.let { LocalDate.parse(it) }
         set(value) = prefs.edit { putString("experiment", value?.toString()) }

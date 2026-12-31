@@ -35,7 +35,8 @@ class DayBook private constructor(context: Context) : SQLiteOpenHelper(
     fun day(date: LocalDate) = range(date, date)[date].orEmpty()
 
     fun put(date: LocalDate, key: String, value: String) {
-        if (value.isBlank()) {
+        // Empty revisions stop a cleared long-term field from resurfacing.
+        if (value.isBlank() && !key.startsWith("keep.") && !key.startsWith("offer.")) {
             writableDatabase.delete("entries", "day=? AND field=?", arrayOf(date.toString(), key))
         } else {
             writableDatabase.replaceOrThrow("entries", null, ContentValues().apply {
@@ -48,6 +49,18 @@ class DayBook private constructor(context: Context) : SQLiteOpenHelper(
 
     fun delete(date: LocalDate) {
         writableDatabase.delete("entries", "day=?", arrayOf(date.toString()))
+    }
+
+    // Long-term exercises deliberately carry forward, while reviews and
+    // practice notes are daily. Editing history never changes a later revision.
+    fun latest(through: LocalDate, prefix: String, since: LocalDate = LocalDate.of(1, 1, 1)): Map<String, String> {
+        return readableDatabase.rawQuery(
+            """SELECT field, value, MAX(day) FROM entries
+               WHERE day BETWEEN ? AND ? AND field GLOB ? GROUP BY field""",
+            arrayOf(since.toString(), through.toString(), "$prefix*")
+        ).use { cursor ->
+            buildMap { while (cursor.moveToNext()) put(cursor.getString(0), cursor.getString(1)) }
+        }
     }
 
     fun lastReset(through: LocalDate): Map<String, String> {

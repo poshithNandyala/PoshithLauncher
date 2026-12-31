@@ -25,10 +25,12 @@ import app.olauncher.helper.showToast
 import java.time.LocalDate
 
 internal enum class Page(val title: String) {
-    TODAY("Today"), MISSION("Mission"), RESET("Reset"), HISTORY("History"),
+    TODAY("Today"), PRACTICE("Practice"), MISSION("Mission"), RESET("Reset"), HISTORY("History"),
+    REHEARSE("Rehearse"), BELIEFS("Test a thought"), EVIDENCE("Evidence"), IDEA("Ideas"),
+    DIRECTION("Direction"), MODELS("Role models"), MONEY("Money"), OFFER("Offer"),
     MORNING("Morning plan"), CHECK("Check-in"), CHOICE("Choice point"),
     EVENING("Evening review"), WEEK("Weekly review"), EXCAVATION("Morning reset"),
-    SYNTHESIS("Evening synthesis"), REMINDERS("Reminders"), ROUTINE("Daily routine")
+    SYNTHESIS("Evening synthesis"), REMINDERS("Alerts"), ROUTINE("Daily routine")
 }
 
 class DayActivity : AppCompatActivity() {
@@ -38,11 +40,18 @@ class DayActivity : AppCompatActivity() {
     internal var moment = Moment.CREATE
     internal lateinit var answers: Map<String, String>
     internal lateinit var ui: DayViews
+    internal val photos = ScenePhotos(this)
     private lateinit var scroll: ScrollView
     private var page = Page.TODAY
     private val parents = mutableListOf<Pair<Page, Int>>()
     private var openedOn = LocalDate.now()
-    private val tabs = listOf(Page.TODAY, Page.MISSION, Page.RESET, Page.HISTORY)
+    private val tabs = listOf(Page.TODAY, Page.PRACTICE, Page.MISSION, Page.HISTORY)
+    private var firstResume = true
+    private var direct: Page? = null
+    internal val social get() = answers["reset"] != "1" && PracticePlan.social(date, answers["scene"])
+    internal val scene get() = PracticePlan.scene(date, answers["scene"])
+    internal fun suggestion() = PracticePlan.suggested(date, answers["scene"],
+        DayPlan.experimentDay(settings.experimentStart, date))
     private val handler = Handler(Looper.getMainLooper())
     private val edits = mutableMapOf<String, String>()
     private val write = Runnable { flush() }
@@ -67,6 +76,7 @@ class DayActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         AppCompatDelegate.setDefaultNightMode(Prefs(this).appTheme)
         super.onCreate(savedInstanceState)
+        photos.pending = savedInstanceState?.getString("pendingPhoto")
         // Revoking precise alarm access kills the process and cancels precise alarms.
         if (settings.enabled) DayReminders.schedule(this)
         if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false)
@@ -76,6 +86,7 @@ class DayActivity : AppCompatActivity() {
         if (savedInstanceState == null) open(intent)
         else {
             page = Page.valueOf(savedInstanceState.getString("page")!!)
+            direct = savedInstanceState.getString("direct")?.let(Page::valueOf)
             date = LocalDate.parse(savedInstanceState.getString("date"))
             openedOn = LocalDate.parse(savedInstanceState.getString("opened"))
             moment = Moment.valueOf(savedInstanceState.getString("moment")!!)
@@ -91,7 +102,9 @@ class DayActivity : AppCompatActivity() {
         outState.putString("date", date.toString())
         outState.putString("opened", openedOn.toString())
         outState.putString("page", page.name)
+        outState.putString("direct", direct?.name)
         outState.putString("moment", moment.name)
+        outState.putString("pendingPhoto", photos.pending)
         outState.putInt("scroll", scroll.scrollY)
         outState.putStringArrayList("parents", ArrayList(parents.map { "${it.first}/${it.second}" }))
         super.onSaveInstanceState(outState)
@@ -101,7 +114,8 @@ class DayActivity : AppCompatActivity() {
         super.onResume()
         // Keep an unfinished form attached to its original day across midnight.
         if (openedOn != LocalDate.now() && page in tabs) switch(Page.TODAY)
-        else if (page == Page.REMINDERS || page == Page.TODAY) refresh()
+        else if (!firstResume && (page == Page.REMINDERS || page == Page.TODAY)) refresh()
+        firstResume = false
         handler.postDelayed(updateTime, 60_000 - System.currentTimeMillis() % 60_000)
     }
 
@@ -122,6 +136,7 @@ class DayActivity : AppCompatActivity() {
         parents.clear()
         openedOn = LocalDate.now()
         date = openedOn
+        direct = Page.entries.find { it.name == intent.getStringExtra("page") }
         val target = Moment.entries.find { it.name == intent.getStringExtra(DayReminders.OPEN) }
         if (target != null && intent.getStringExtra(DayReminders.DATE) == date.toString()) {
             DayReminders.dismiss(this)
@@ -129,7 +144,7 @@ class DayActivity : AppCompatActivity() {
             moment = target
             page = pageFor(target, book.day(date)["reset"] == "1")
         } else {
-            page = if (intent.getBooleanExtra("settings", false)) Page.REMINDERS else Page.TODAY
+            page = if (intent.getBooleanExtra("settings", false)) Page.REMINDERS else direct ?: Page.TODAY
         }
         render()
     }
@@ -155,6 +170,7 @@ class DayActivity : AppCompatActivity() {
 
     internal fun switch(target: Page, day: LocalDate = LocalDate.now()) {
         flush()
+        direct = null
         date = day
         openedOn = LocalDate.now()
         parents.clear()
@@ -164,7 +180,8 @@ class DayActivity : AppCompatActivity() {
 
     internal fun back() {
         if (parents.isEmpty()) {
-            if (page != Page.TODAY || date != LocalDate.now()) switch(Page.TODAY) else closeDay()
+            if (page == direct || page == Page.TODAY && date == LocalDate.now()) closeDay()
+            else switch(Page.TODAY)
         } else {
             val (previous, y) = parents.removeAt(parents.lastIndex)
             if (previous in tabs && openedOn != LocalDate.now()) switch(Page.TODAY)
@@ -182,8 +199,9 @@ class DayActivity : AppCompatActivity() {
 
     // Debounce writing while typing. Flush before navigating, backgrounding or
     // changing day so a draft never moves to a different date.
-    internal fun answer(key: String, question: String, hint: String = "A few words are enough", initial: String = "") {
-        ui.field(question, answers[key] ?: initial, hint) {
+    internal fun answer(key: String, question: String, hint: String = "A few words are enough",
+                        initial: String = "", numeric: Boolean = false) {
+        ui.field(question, answers[key] ?: initial, hint, numeric) {
             edits[key] = it
             handler.removeCallbacks(write)
             handler.postDelayed(write, 350)
@@ -201,7 +219,11 @@ class DayActivity : AppCompatActivity() {
         refresh()
     }
 
-    internal fun startFocus(minutes: Int) = startActivity(DeepFocus.begin(this, minutes))
+    internal fun startFocus(minutes: Int) {
+        flush()
+        if (DeepFocus.isActive(this)) DeepFocus.open(this)
+        else startActivity(DeepFocus.begin(this, minutes))
+    }
 
     internal fun enableReminders() {
         settings.enabled = true
@@ -227,16 +249,17 @@ class DayActivity : AppCompatActivity() {
             fitsSystemWindows = true
             gravity = Gravity.CENTER_HORIZONTAL
         }
-        val width = minOf(resources.displayMetrics.widthPixels, (620 * resources.displayMetrics.density).toInt())
+        val width = if (resources.configuration.screenWidthDp > 620)
+            (620 * resources.displayMetrics.density).toInt() else MATCH_PARENT
         val top = ui.bar()
-        val atHome = page == Page.TODAY && parents.isEmpty() && date == LocalDate.now()
+        val atHome = parents.isEmpty() && date == LocalDate.now() && (page == Page.TODAY || page == direct)
         top.addView(ui.tool(if (atHome) "Done" else "‹  Back") {
             if (atHome) closeDay() else back()
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         top.addView(ui.text(date.label(), 13f, ui.muted).apply { gravity = Gravity.CENTER },
             LinearLayout.LayoutParams(0, WRAP_CONTENT, 1.4f))
         val right = if (page == Page.REMINDERS) ui.tool("Today") { switch(Page.TODAY) }
-            else ui.tool("Reminders") { go(Page.REMINDERS) }
+            else ui.tool("Alerts") { go(Page.REMINDERS) }
         top.addView(right, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1.1f))
         root.addView(top, LinearLayout.LayoutParams(width, WRAP_CONTENT))
         scroll = ScrollView(this).apply {
@@ -249,6 +272,15 @@ class DayActivity : AppCompatActivity() {
         }
         when (page) {
             Page.TODAY -> today()
+            Page.PRACTICE -> practice()
+            Page.REHEARSE -> rehearse()
+            Page.BELIEFS -> beliefs()
+            Page.EVIDENCE -> evidence()
+            Page.IDEA -> ideas()
+            Page.DIRECTION -> direction()
+            Page.MODELS -> models()
+            Page.MONEY -> money()
+            Page.OFFER -> offer()
             Page.MORNING -> morning()
             Page.CHECK -> checkIn()
             Page.EVENING -> evening()
@@ -262,7 +294,7 @@ class DayActivity : AppCompatActivity() {
             Page.REMINDERS -> reminders()
             Page.ROUTINE -> routine()
         }
-        if (page in tabs) {
+        if (page in tabs && (date == LocalDate.now() || page == Page.HISTORY)) {
             val nav = ui.bar()
             val inset = (8 * resources.displayMetrics.density).toInt()
             nav.setPadding(inset, inset / 2, inset, inset)
@@ -282,6 +314,9 @@ class DayActivity : AppCompatActivity() {
     }
 
     companion object {
+        internal fun intent(context: Context, page: Page): Intent =
+            Intent(context, DayActivity::class.java).putExtra("page", page.name)
+
         fun intent(context: Context, settings: Boolean = false): Intent =
             Intent(context, DayActivity::class.java).putExtra("settings", settings)
     }

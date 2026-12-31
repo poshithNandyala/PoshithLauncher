@@ -28,11 +28,13 @@ import kotlin.math.roundToInt
 /** The same text-first layout as the launcher, with a quiet accent for actions. */
 internal class DayViews(context: Context) : LinearLayout(context) {
     val dark = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-    val paper = color("#FAFAF7", "#101311")
-    val ink = color("#1B2721", "#F1F4F1")
-    val muted = color("#54625B", "#A7B5AD")
-    val accent = color("#176448", "#9ADDBE")
-    val surface = color("#E9F2EB", "#1E3028")
+    val paper = color("#F9FAF7", "#101816")
+    val ink = color("#142C28", "#F1F6F3")
+    val muted = color("#48605B", "#B0C4BF")
+    val accent = color("#076959", "#87E3CA")
+    val surface = color("#DCF1E9", "#1B3832")
+    private val honey = color("#7D4513", "#F4C385")
+    private val sand = color("#FFF0D8", "#3B2F23")
     private val line = color("#DCE3DE", "#2D3832")
     private val faint = color("#EFF1ED", "#1B211D")
     private val ripple = color("#16003320", "#22FFFFFF")
@@ -41,7 +43,8 @@ internal class DayViews(context: Context) : LinearLayout(context) {
 
     init {
         orientation = VERTICAL
-        setPadding(dp(22), dp(4), dp(22), dp(36))
+        val edge = dp(if (resources.configuration.screenWidthDp < 360) 16 else 22)
+        setPadding(edge, dp(2), edge, dp(36))
     }
 
     private fun rounded(fill: Int, radius: Int = 12) = GradientDrawable().apply {
@@ -74,7 +77,7 @@ internal class DayViews(context: Context) : LinearLayout(context) {
         text(title, 14f, if (selected) accent else muted, true).apply {
             gravity = Gravity.CENTER
             minHeight = dp(50)
-            setPadding(dp(6), dp(4), dp(6), dp(4))
+            setPadding(dp(2), dp(4), dp(2), dp(4))
             isSelected = selected
             press(if (selected) surface else Color.TRANSPARENT, click)
         }
@@ -98,6 +101,45 @@ internal class DayViews(context: Context) : LinearLayout(context) {
 
     fun note(value: String) {
         addView(text(value, 15f, muted).apply { setPadding(0, dp(2), 0, dp(10)) })
+    }
+
+    fun feature(label: String, value: String, cta: String, click: () -> Unit) {
+        val card = LinearLayout(context).apply {
+            orientation = VERTICAL
+            setPadding(dp(20), dp(17), dp(20), dp(17))
+            val shape = rounded(0, 22).apply {
+                orientation = GradientDrawable.Orientation.TL_BR
+                colors = intArrayOf("#105D52".toColorInt(), "#123C38".toColorInt())
+            }
+            background = RippleDrawable(ColorStateList.valueOf("#29FFFFFF".toColorInt()), shape, null)
+            isFocusable = true
+            setOnClickListener { click() }
+        }
+        card.addView(text(label.uppercase(Locale.ENGLISH), 12f, "#FFDBA3".toColorInt(), true).apply {
+            letterSpacing = 0.09f
+        })
+        card.addView(text(value, 21f, Color.WHITE).apply {
+            typeface = Typeface.SERIF
+            maxLines = 5
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setPadding(0, dp(8), 0, dp(12))
+        })
+        card.addView(text("$cta   →", 15f, "#AAF4DD".toColorInt(), true))
+        addView(card, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(8) })
+    }
+
+    fun pair(first: String, second: String, left: () -> Unit, right: () -> Unit) {
+        val row = bar()
+        fun item(label: String, warm: Boolean, click: () -> Unit) =
+            text(label, 15f, if (warm) honey else accent, true).apply {
+                gravity = Gravity.CENTER
+                minHeight = dp(50)
+                setPadding(dp(6), dp(8), dp(6), dp(8))
+                press(if (warm) sand else surface, click)
+            }
+        row.addView(item(first, false, left), LayoutParams(0, WRAP_CONTENT, 1f).apply { marginEnd = dp(8) })
+        row.addView(item(second, true, right), LayoutParams(0, WRAP_CONTENT, 1f))
+        addView(row, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(10) })
     }
 
     fun highlight(value: String, click: (() -> Unit)? = null) {
@@ -161,7 +203,7 @@ internal class DayViews(context: Context) : LinearLayout(context) {
         })
     }
 
-    fun field(question: String, value: String, hintText: String, save: (String) -> Unit) {
+    fun field(question: String, value: String, hintText: String, numeric: Boolean = false, save: (String) -> Unit) {
         val fieldId = View.generateViewId()
         addView(text(question, 17f, ink, true).apply {
             labelFor = fieldId
@@ -174,9 +216,10 @@ internal class DayViews(context: Context) : LinearLayout(context) {
                 importantForAutofill = IMPORTANT_FOR_AUTOFILL_NO
                 imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
             }
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or
-                InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-            filters = arrayOf(InputFilter.LengthFilter(2000))
+            inputType = if (numeric) InputType.TYPE_CLASS_NUMBER else InputType.TYPE_CLASS_TEXT or
+                InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or
+                InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            filters = arrayOf(InputFilter.LengthFilter(if (numeric) 12 else 2000))
             typeface = Typeface.DEFAULT
             textSize = 16f
             minHeight = dp(54)

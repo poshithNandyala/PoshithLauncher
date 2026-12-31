@@ -12,6 +12,7 @@ recyclerview = "1.4.0"
 workRuntimeKtx = "2.10.1"
 junit = "4.13.2"
 [libraries]
+exifinterface = { module = "androidx.exifinterface:exifinterface", version = "1.4.2" }
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }

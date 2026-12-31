@@ -64,11 +64,13 @@ object DayReminders {
         val slot = settings.slots().firstOrNull { it.moment.name == intent.getStringExtra(OPEN) } ?: return
         val date = now.toLocalDate()
         if (!DayPlan.isDue(slot, due, now, settings.sent(date))) return
-        val reset = DayBook.get(context).day(date)["reset"] == "1"
-        if (post(context, slot.moment, date, reset)) {
+        val day = DayBook.get(context).day(date)
+        val reset = day["reset"] == "1"
+        val social = !reset && PracticePlan.social(date, day["scene"])
+        if (post(context, slot.moment, date, reset, social)) {
             settings.markSent(slot.moment, date)
             val expires = minOf(now.plusMinutes(30), date.plusDays(1).atStartOfDay(now.zone))
-            current = InlinePrompt(slot.moment, slot.moment.question(reset), expires.toInstant())
+            current = InlinePrompt(slot.moment, PracticePlan.prompt(slot.moment, social, reset), expires.toInstant())
         }
     }
 
@@ -82,7 +84,8 @@ object DayReminders {
 
     fun test(context: Context) = post(context, null, LocalDate.now(), false)
 
-    private fun post(context: Context, moment: Moment?, date: LocalDate, reset: Boolean): Boolean {
+    private fun post(context: Context, moment: Moment?, date: LocalDate, reset: Boolean,
+                     social: Boolean = false): Boolean {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context,
                 Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
         if (!available(context)) return false
@@ -103,10 +106,11 @@ object DayReminders {
             moment == Moment.EVENING && reset -> "Evening synthesis"
             moment == Moment.EVENING && date.dayOfWeek == DayOfWeek.SUNDAY -> "Evening and weekly review"
             moment == Moment.MORNING && reset -> "Reset day"
-            else -> moment.title
+            else -> PracticePlan.title(moment, social)
         }
         // Only built-in prompts can appear here. Never interpolate journal text.
-        val text = moment?.question(reset) ?: "Your launcher can send reminders. Tap to open Today."
+        val text = if (moment == null) "Your launcher can send reminders. Tap to open Today."
+            else PracticePlan.prompt(moment, social, reset)
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_focus)
             .setContentTitle(title)

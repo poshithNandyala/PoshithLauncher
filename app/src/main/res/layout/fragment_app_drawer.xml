@@ -38,6 +38,20 @@
             app:theme="@style/AppSearchText" />
 
         <TextView
+            android:id="@+id/pauseQuick"
+            style="@style/TextSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minWidth="64dp"
+            android:minHeight="48dp"
+            android:text="@string/pause_quick"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/appRename"
             style="@style/TextSmall"
             android:layout_width="wrap_content"

@@ -17,7 +17,7 @@ internal fun DayActivity.reminders() = with(ui) {
     val slots = settings.slots()
     val count = slots.count { it.enabled }
     val running = settings.enabled && allowed
-    heading("Reminders", if (running) "$count alerts a day" else "Alerts off")
+    heading("Alerts", if (running) "$count alerts a day" else "Alerts off")
     note("Poshith Launcher sends these notifications itself. It uses your phone’s local time. Sound follows your notification and Do Not Disturb settings.")
     if (!settings.enabled) {
         action("Enable daily alerts", true) {
@@ -26,7 +26,10 @@ internal fun DayActivity.reminders() = with(ui) {
     } else {
         if (allowed) {
             settings.next()?.let {
-                highlight("Next    ${it.at.toLocalDate().label()}\n${it.slot.time.label()}    ${it.slot.moment.title}")
+                val next = it.at.toLocalDate()
+                val day = book.day(next)
+                val title = PracticePlan.title(it.slot.moment, day["reset"] != "1" && PracticePlan.social(next, day["scene"]))
+                highlight("Next    ${next.label()}\n${it.slot.time.label()}    $title")
             } ?: note("All times are off. Choose a schedule below.")
         }
         action("Turn off daily alerts") {
@@ -64,7 +67,8 @@ internal fun DayActivity.reminders() = with(ui) {
     section("Individual alerts")
     note("Tap a row to change its time or turn the alert on or off. An alert already delivered today resumes tomorrow.")
     slots.forEach { slot ->
-        link("${slot.time.label()}    ${slot.moment.title}", slot.moment.prompt, if (slot.enabled) "On" else "Off") {
+        link("${slot.time.label()}    ${PracticePlan.title(slot.moment, social)}",
+            PracticePlan.prompt(slot.moment, social, answers["reset"] == "1"), if (slot.enabled) "On" else "Off") {
             editSlot(slot)
         }
     }
@@ -80,8 +84,8 @@ private fun DayActivity.openSetting(intent: Intent) {
 
 private fun DayActivity.editSlot(slot: Slot) {
     AlertDialog.Builder(this)
-        .setTitle(slot.moment.title)
-        .setMessage(slot.moment.prompt)
+        .setTitle(PracticePlan.title(slot.moment, social))
+        .setMessage(PracticePlan.prompt(slot.moment, social, answers["reset"] == "1"))
         .setNeutralButton("Cancel", null)
         .setNegativeButton(if (slot.enabled) "Turn off" else "Turn on") { _, _ ->
             settings.toggle(slot)

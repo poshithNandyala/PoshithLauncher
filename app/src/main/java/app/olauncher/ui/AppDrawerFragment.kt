@@ -1,5 +1,8 @@
 package app.olauncher.ui
 
+import app.olauncher.day.DayActivity
+import app.olauncher.day.Page
+
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
@@ -93,6 +96,10 @@ class AppDrawerFragment : BaseFragment() {
     }
 
     private fun initSearch() {
+        binding.pauseQuick.visibility = if (flag == Constants.FLAG_LAUNCH_APP) View.VISIBLE else View.GONE
+        binding.pauseQuick.setOnClickListener {
+            startActivity(DayActivity.intent(requireContext(), Page.CHOICE))
+        }
         binding.search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 if (query?.startsWith("!") == true)
@@ -105,6 +112,8 @@ class AppDrawerFragment : BaseFragment() {
             }
 
             override fun onQueryTextChange(newText: String): Boolean {
+                binding.pauseQuick.visibility =
+                    if (flag == Constants.FLAG_LAUNCH_APP && newText.isEmpty()) View.VISIBLE else View.GONE
                 try {
                     adapter.allowAutoLaunch = !isSearchComposing()
                     adapter.filter.filter(newText)

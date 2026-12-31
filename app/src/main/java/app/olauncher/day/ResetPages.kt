@@ -98,7 +98,7 @@ internal fun DayActivity.synthesis() = with(ui) {
     answer("year", "What one result in a year would prove the pattern changed?",
         "Launch a business with paying customers and build reliable income.")
     answer("month", "What must I test, learn or deliver in the next month to keep that possible?",
-        "Talk to 20 people and test one paid offer.")
+        "Have 10–15 customer conversations, make three offers and test one paid pilot.")
     note("Choose two or three actions and give each a time. Your first action appears on Today.")
     tomorrow()
     action("Save my direction", true) {

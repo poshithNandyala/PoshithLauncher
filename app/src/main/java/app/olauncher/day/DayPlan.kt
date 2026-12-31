@@ -97,9 +97,11 @@ object DayPlan {
     )
 
     val metrics = listOf(
-        Metric("talks", "Customer conversations", 20),
+        Metric("talks", "Customer conversations", 10),
+        Metric("offers", "Clear offers", 3),
         Metric("tests", "Business experiments", 1),
         Metric("buyers", "Paying customers", 1),
+        Metric("pilots", "Paid pilots delivered", 1),
         Metric("exercise", "Exercise sessions", 12),
         Metric("posts", "Pieces published", 4),
         Metric("reviews", "Weekly reviews", 4),

@@ -11,56 +11,71 @@ internal fun DayActivity.today() = with(ui) {
     val current = date == LocalDate.now()
     val reset = answers["reset"] == "1"
     val slots = settings.slots()
-    val day = DayPlan.experimentDay(settings.experimentStart, date)
     val priorities = DayPlan.priorities(answers, book.day(date.minusDays(1)))
-    val main = priorities.firstOrNull { it.isNotBlank() }
-        ?: day?.let { DayPlan.firstWeek[it] }
-        ?: "Pick one problem. Reach out to three potential customers."
+    val main = priorities.firstOrNull { it.isNotBlank() } ?: suggestion()
     val evening = current && LocalTime.now() >= slots.first { it.moment == Moment.EVENING }.time
     val score = DayPlan.scoreFor(answers)
-    heading(if (current) "Today" else "Day review", "Daily actions    $score / 6")
-    progress(score, 6)
-    if (current && (!settings.enabled || !DayReminders.available(this@today))) {
-        link(if (settings.enabled) "Allow notifications" else "Set up reminders",
-            "Morning, reflections and evening review") { go(Page.REMINDERS) }
+    val inline = if (current) DayReminders.onTimer()?.moment else null
+    when {
+        reset -> feature("One-day reset", if (evening) "What kept me stuck today?" else "What am I ready to change?",
+            if (evening) "Write my synthesis" else "Open the reset") {
+            if (evening) showMoment(Moment.EVENING) else go(Page.RESET)
+        }
+        inline != null && inline.isReflection && !answers.containsKey(inline.name) ->
+            feature("Check in   ·   1 min", PracticePlan.prompt(inline, social, false),
+                "Pause and answer") { showMoment(inline) }
+        evening -> feature("Evening   ·   5 min", PracticePlan.prompt(Moment.EVENING, social, false),
+            "Review today") { showMoment(Moment.EVENING) }
+        else -> feature(if (!current) "Day review" else if (social) "Today   ·   Connection" else "Today   ·   First action",
+            main, "Edit my plan") { showMoment(Moment.MORNING) }
     }
-    if (reset || !current) link(if (reset) "Reset day" else "Reset exercises",
-        "Morning, six pauses and evening synthesis") { go(Page.RESET) }
-    if (evening) {
-        link(if (reset) "Write my evening synthesis" else "Review today",
-            "Set tomorrow’s first action") { showMoment(Moment.EVENING) }
-    }
-    section(if (day == null) "First action" else "Experiment   ·   Day ${day + 1} of 7")
-    highlight(main) { go(Page.MORNING) }
-    priorities.filter { it.isNotBlank() }.drop(1).forEach { note(it) }
     if (current) {
         val minutes = Prefs(this@today).focusMinutes
         val running = DeepFocus.isActive(this@today)
-        action(if (running) "Return to Deep Focus" else "Start Deep Focus   ·   $minutes min", true) {
-            if (running) DeepFocus.open(this@today) else startFocus(minutes)
-        }
-        link("Pause an urge", "Choose a response or start a 10-minute focus session") { go(Page.CHOICE) }
-        if (settings.enabled && DayReminders.available(this@today)) {
-            val now = ZonedDateTime.now()
-            settings.next(now)?.let {
-                val whenLabel = if (it.at.toLocalDate() == date) "Next" else "Tomorrow"
-                link("$whenLabel   ·   ${it.slot.time.label()}", it.slot.moment.title) { go(Page.ROUTINE) }
+        pair(if (running) "Resume focus" else "Focus  ·  $minutes min", "Pause an urge",
+            { startFocus(minutes) }, { go(Page.CHOICE) })
+    }
+    if (current && (!settings.enabled || !DayReminders.available(this@today))) {
+        link(if (settings.enabled) "Allow notifications" else "Set up reminders",
+            "Morning, six check-ins and evening") { go(Page.REMINDERS) }
+    }
+    val basics = PracticePlan.commitments
+    val count = basics.count { answers["score$it"] == "1" }
+    section("Three commitments    $count / 3")
+    progress(count, 3)
+    val actions = listOf("One work step, however small", "A walk, a meal or rest", "A conversation or act of care")
+    basics.forEachIndexed { index, key ->
+        check(actions[index], answers["score$key"] == "1") { save("score$key", if (it) "1" else "") }
+    }
+    answers["when"]?.let { note(it) }
+    priorities.filter { it.isNotBlank() }.drop(1).forEach { note(it) }
+    if (current && settings.enabled && DayReminders.available(this@today)) {
+        settings.next(ZonedDateTime.now())?.let {
+            val nextDate = it.at.toLocalDate()
+            val whenLabel = if (nextDate == date) "Next" else "Tomorrow"
+            val next = if (nextDate == date) answers else book.day(nextDate)
+            val connection = next["reset"] != "1" && PracticePlan.social(nextDate, next["scene"])
+            link("$whenLabel   ·   ${it.slot.time.label()}", PracticePlan.title(it.slot.moment, connection)) {
+                if (nextDate == date) showMoment(it.slot.moment) else go(Page.REMINDERS)
             }
         }
     }
-    if (!current && answers.keys.any { it.startsWith("trigger") }) {
-        link("Choice points", "Review the triggers and responses I recorded") { go(Page.CHOICE) }
-    }
     section("Plan and reflect")
-    link("Morning plan", "Choose up to three actions") { go(Page.MORNING) }
+    link("Morning plan", "Choose an action and rehearse the hard part") { go(Page.MORNING) }
     val answered = slots.count { it.moment.isReflection && answers.containsKey(it.moment.name) }
-    link("Daily routine", "Six reflection questions and today’s schedule", "$answered / 6") { go(Page.ROUTINE) }
-    link("Evening journal", "Five questions and tomorrow’s plan") { go(Page.EVENING) }
+    link("Daily routine", "Questions and times", "$answered / 6") { go(Page.ROUTINE) }
+    link("Evening journal", "Compare expectations with reality and plan tomorrow") { go(Page.EVENING) }
+    pair("Practise", "Jot an idea", { go(Page.PRACTICE) }, { go(Page.IDEA) })
+    if (!current || reset) link("One-day reset", "Morning, six pauses and evening synthesis") { go(Page.RESET) }
+    if (!current) link("Choice points", "Triggers and responses") { go(Page.CHOICE) }
     if (date.dayOfWeek == DayOfWeek.SUNDAY || answers["reviews"] == "1") {
         link("Weekly review", "What changed after I acted?") { go(Page.WEEK) }
     }
     section("Daily actions   ·   $score of 6")
+    note("The three commitments above count here too.")
+    progress(score, 6)
     DayPlan.score.forEachIndexed { i, value ->
+        if (i in basics) return@forEachIndexed
         check(value, answers["score$i"] == "1") { save("score$i", if (it) "1" else "") }
     }
     note("A missed action is a clue. Pick the next useful step.")
@@ -72,40 +87,41 @@ internal fun DayActivity.morning() = with(ui) {
     val reset = book.lastReset(date)
     reset["identity"]?.let { highlight(it) }
     val previous = book.day(date.minusDays(1))
-    val day = DayPlan.experimentDay(settings.experimentStart, date)
-    val suggestion = day?.let { DayPlan.firstWeek[it] } ?: "8:30 AM  ·  Send a simple offer to one customer."
-    note("Less preparation. More participation. Pick a time and a person for each action.")
+    val suggestion = suggestion()
+    link("Rehearse one action", "${scene.title}   ·   8 minutes") { go(Page.REHEARSE) }
+    if (social) note("Look for mutual interest. One friendly hello is enough. Enjoy a moment without recording it.")
+    else note("Less preparation. More participation. Pick a time and a person for each action.")
     if (previous["next0"] != null) note("Last night’s plan is here. Adjust it for today.")
-    listOf("What will I make, test or deliver?", "What will I do for income or college?",
+    listOf(if (social) "Where could I start a conversation?" else "What will I make, test or deliver?", "What will I do for income or college?",
         "How will I care for my body or someone I love?").forEachIndexed { i, question ->
         val hint = listOf(suggestion, "1:30 PM  ·  Send a proposal or apply for a role.",
             "5 PM  ·  Walk, then share a phone-free meal.")[i]
         answer("action$i", question, hint, previous["next$i"].orEmpty())
     }
     answer("ifThen", "If I start avoiding the hard part, what will I do?",
-        "If I open another research tab, I’ll first message a customer.")
+        scene.response)
     action("Use this plan", true) { back() }
     if (date == LocalDate.now()) {
-        link("Start a business block", "One focused hour to build or deliver") { startFocus(60) }
+        link("Start with ten minutes", "Deep Focus") { startFocus(10) }
     }
 }
 
 internal fun DayActivity.routine() = with(ui) {
     val reset = answers["reset"] == "1"
     heading("Daily routine", if (reset) "Reset day" else "Local time")
-    note("Tap a question to check in. Adjust times and alerts under Reminders.")
+    note("Tap a question to check in. Adjust times under Alerts.")
     val slots = settings.slots()
     val now = LocalTime.now()
     val current = slots.lastOrNull { it.time <= now }?.moment
     for (slot in slots) {
         val m = slot.moment
-        val title = if (reset && m == Moment.EVENING) "Evening synthesis" else m.title
-        val detail = if (answers[m.name] != null) "Answered  ·  ${answers[m.name]}" else m.question(reset)
+        val title = if (reset && m == Moment.EVENING) "Evening synthesis" else PracticePlan.title(m, social)
+        val detail = if (answers[m.name] != null) "Answered  ·  ${answers[m.name]}" else PracticePlan.prompt(m, social, reset)
         val prefix = if (date == LocalDate.now() && m == current) "Now   ·   " else ""
         if (m.resetPrompt == null) {
             section("$prefix${slot.time.label()}    $title")
             note(detail)
-            if (m == Moment.BUILD && date == LocalDate.now()) {
+            if (!social && m == Moment.BUILD && date == LocalDate.now()) {
                 action("Start Deep Focus   ·   60 min") { startFocus(60) }
             }
         } else link("$prefix${slot.time.label()}    $title", detail) { showMoment(m) }
@@ -116,8 +132,8 @@ internal fun DayActivity.routine() = with(ui) {
 internal fun DayActivity.checkIn() = with(ui) {
     val reset = answers["reset"] == "1"
     val time = settings.slots().first { it.moment == moment }.time
-    heading(moment.title, "${time.label()}   ·   30–60 seconds")
-    val question = moment.question(reset)
+    heading(PracticePlan.title(moment, social), "${time.label()}   ·   30–60 seconds")
+    val question = PracticePlan.prompt(moment, social, reset)
     highlight(question)
     if (reset) note(moment.prompt)
     answer(moment.name, "What do I notice? What will I do next?", "One honest sentence")
@@ -131,12 +147,18 @@ internal fun DayActivity.evening() = with(ui) {
     note("$score of 6 daily actions. Write one line per question.")
     progress(score, 6)
     observations()
+    val compare = social || listOf("belief", "expected", "stage", "actual").any { answers.containsKey(it) }
+    if (compare) {
+        section("Compare with reality")
+        evidenceFields()
+    } else link("Test an expectation", "What did I expect and what happened?") { go(Page.EVIDENCE) }
     DayPlan.journal.forEachIndexed { i, question ->
         if (i == 4) tomorrow()
-        else answer("journal$i", question)
+        else if (i != 3 || !compare) answer("journal$i", question)
     }
     if (answers["reset"] == "1") link("Evening synthesis", "Bring the reset together") { go(Page.SYNTHESIS) }
     if (date.dayOfWeek == DayOfWeek.SUNDAY) link("Review this week") { go(Page.WEEK) }
+    if (date.dayOfMonth == date.lengthOfMonth()) link("Monthly money review") { go(Page.MONEY) }
     action("Finish review", true) { back() }
 }
 
@@ -154,10 +176,11 @@ internal fun DayActivity.observations() = with(ui) {
 
 internal fun DayActivity.tomorrow() = with(ui) {
     section("Tomorrow   ·   ${date.plusDays(1).label()}")
-    answer("next0", DayPlan.journal.last(), "8:30 AM  ·  Present my offer to a real person.")
+    answer("next0", DayPlan.journal.last(), PracticePlan.suggested(date.plusDays(1), null,
+        DayPlan.experimentDay(settings.experimentStart, date.plusDays(1))))
     answer("next1", "What else will I make time for?", "5 PM  ·  Walk and have dinner with family.")
     answer("next2", "One more action, if useful", "10:30 PM  ·  Put the phone outside the bedroom.")
-    note("These appear in tomorrow’s plan. Times written here are notes. Change alerts in Reminders.")
+    note("These appear in tomorrow’s plan. Times written here are notes. Change the schedule in Alerts.")
 }
 
 private val alternatives = listOf(
