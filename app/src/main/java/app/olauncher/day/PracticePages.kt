@@ -28,7 +28,7 @@ internal fun DayActivity.practice() = with(ui) {
     check("Show a daily thought on Home", settings.showCue) {
         settings.showCue = it
     }
-    note("Tap the thought under the clock to rehearse. Hold it to switch to the daily quote when both are on.")
+    note("Hold the quote under the date to see your daily thought. Tap either to rehearse.")
     note("Hold Today on Home to pause an urge. Hold Practice to jot an idea. Hold Focus to pick a duration.")
 }
 

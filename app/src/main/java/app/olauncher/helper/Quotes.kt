@@ -42,9 +42,10 @@ object Quotes {
     fun current(context: Context): Quote? {
         val list = load(context)
         if (list.isEmpty()) return null
-        val now = System.currentTimeMillis()
-        val local = now + TimeZone.getDefault().getOffset(now)
-        val slot = local / (Prefs(context).quoteIntervalHours * 3_600_000L)
-        return list[(slot % list.size).toInt()]
+        val slot = slot(System.currentTimeMillis(), TimeZone.getDefault(), Prefs(context).quoteIntervalHours)
+        return list[Math.floorMod(slot, list.size.toLong()).toInt()]
     }
+
+    internal fun slot(now: Long, zone: TimeZone, hours: Int): Long =
+        Math.floorDiv(now + zone.getOffset(now), hours * 3_600_000L)
 }

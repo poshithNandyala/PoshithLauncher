@@ -1,7 +1,9 @@
 package app.olauncher.ui
 
 import android.app.admin.DevicePolicyManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.IntentFilter
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.res.Configuration
@@ -17,7 +19,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
@@ -41,17 +43,16 @@ import app.olauncher.databinding.FragmentHomeBinding
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.DeepFocus
 import app.olauncher.helper.Quotes
+import app.olauncher.helper.WallpaperWorker
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.expandNotificationDrawer
-import app.olauncher.helper.getChangedAppTheme
 import app.olauncher.helper.getUserHandleFromString
 import app.olauncher.helper.isPackageInstalled
 import app.olauncher.helper.openAlarmApp
 import app.olauncher.helper.openCalendar
 import app.olauncher.helper.openCameraApp
 import app.olauncher.helper.openDialerApp
-import app.olauncher.helper.setPlainWallpaperByTheme
 import app.olauncher.helper.showToast
 import app.olauncher.listener.OnSwipeTouchListener
 import app.olauncher.listener.ViewSwipeTouchListener
@@ -103,7 +104,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
         if (compact || landscape) {
             clock.textSize = 42f
-            quote.maxLines = 3
+            quote.maxLines = if (landscape) 4 else 5
             quote.textSize = 16f
             firstRunTips.maxLines = 2
         }
@@ -122,8 +123,31 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         ViewCompat.requestApplyInsets(homeStack)
     }
 
+    private val timeChanged = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_TIME_TICK && java.time.LocalTime.now().minute != 0) return
+            showingThought = false
+            populateDateTime()
+            populateQuote()
+            viewModel.refreshWallpaper()
+        }
+    }
+
+    override fun onPause() {
+        requireContext().unregisterReceiver(timeChanged)
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
+        ContextCompat.registerReceiver(requireContext(), timeChanged, IntentFilter().apply {
+            addAction(Intent.ACTION_TIME_TICK)
+            addAction(Intent.ACTION_DATE_CHANGED)
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+        }, ContextCompat.RECEIVER_NOT_EXPORTED)
+        showingThought = false
+        viewModel.refreshWallpaper()
         populateHomeScreen(false)
         viewModel.isOlauncherDefault()
         if (prefs.showStatusBar) showStatusBar()
@@ -225,15 +249,16 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             binding.setDefaultLauncher.visibility = View.GONE
         } else binding.firstRunTips.visibility = View.GONE
 
+        WallpaperWorker.updated.observe(viewLifecycleOwner) { viewModel.refreshWallpaper() }
+        viewModel.wallpaper.observe(viewLifecycleOwner) { bitmap ->
+            binding.dailyImage.setImageBitmap(bitmap)
+            binding.dailyImage.isVisible = prefs.dailyWallpaper && bitmap != null
+        }
         viewModel.refreshHome.observe(viewLifecycleOwner) {
             populateHomeScreen(it)
         }
         viewModel.isOlauncherDefault.observe(viewLifecycleOwner, Observer {
             if (it != true) {
-                if (prefs.dailyWallpaper && prefs.appTheme == AppCompatDelegate.MODE_NIGHT_YES) {
-                    prefs.dailyWallpaper = false
-                    viewModel.cancelWallpaperWorker()
-                }
                 prefs.homeBottomAlignment = false
                 setHomeAlignment()
             }
@@ -289,7 +314,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.quote.setOnClickListener { open(Page.REHEARSE) }
         binding.quote.setOnLongClickListener {
             if (!prefs.showQuote || !DaySettings(requireContext()).showCue) return@setOnLongClickListener false
-            showingQuote = !showingQuote
+            showingThought = !showingThought
             populateQuote()
             true
         }
@@ -330,19 +355,19 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.homeApp8.gravity = horizontalGravity or Gravity.CENTER_VERTICAL
     }
 
-    // A single line of thought on Home. A long press swaps it with the daily quote.
-    private var showingQuote = false
+    // The personal thought is a temporary alternative while the daily quote is on.
+    private var showingThought = false
 
     private fun populateQuote() {
         val config = resources.configuration
         val room = config.screenHeightDp >= 420 || config.orientation == Configuration.ORIENTATION_LANDSCAPE
         val cue = DaySettings(requireContext()).showCue
-        val quote = if (room && prefs.showQuote && (!cue || showingQuote)) Quotes.current(requireContext()) else null
+        val quote = if (room && prefs.showQuote && (!cue || !showingThought)) Quotes.current(requireContext()) else null
         binding.quote.isVisible = room && (cue || quote != null)
         binding.quoteAuthor.isVisible = quote != null
         if (quote != null) {
-            binding.quote.text = "“${quote.text}”"
-            binding.quoteAuthor.text = "— ${quote.author}"
+            binding.quote.text = getString(R.string.quote_text, quote.text)
+            binding.quoteAuthor.text = getString(R.string.quote_author, quote.author)
         } else if (cue) {
             binding.quote.text = PracticePlan.cue(LocalDate.now())
         }
@@ -701,17 +726,6 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 systemUiVisibility = View.SYSTEM_UI_FLAG_IMMERSIVE or View.SYSTEM_UI_FLAG_FULLSCREEN
             }
         }
-    }
-
-    private fun changeAppTheme() {
-        if (prefs.dailyWallpaper.not()) return
-        val changedAppTheme = getChangedAppTheme(requireContext(), prefs.appTheme)
-        prefs.appTheme = changedAppTheme
-        if (prefs.dailyWallpaper) {
-            setPlainWallpaperByTheme(requireContext(), changedAppTheme)
-            viewModel.setWallpaperWorker()
-        }
-        requireActivity().recreate()
     }
 
     private fun openScreenTimeDigitalWellbeing() {

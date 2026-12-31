@@ -10,9 +10,9 @@ A minimal, ad-free Android launcher with a text-only home screen, a daily quote,
 
 ### Home
 
-Home uses white type on black by default. Light mode reverses the colors. The optional daily wallpaper still works. The launcher leaves the phone’s wallpaper untouched when showing a solid background.
+Home shows your Android wallpaper by default. Long-press empty space and go to **Home screen → Phone wallpaper → Choose** to open the Android wallpaper picker. Switch on **Daily new wallpaper** for a fresh photo each day. Turn it off to see your own wallpaper again. The daily image stays inside the launcher. Your phone and lock screen wallpapers are left alone. The theme controls text and menu colors.
 
-**Today**, **Practice** and **Focus** sit along the bottom as plain text. Tap the thought under the date to rehearse one action. Hold it to switch between the thought and daily quote when both are enabled. Hide the thought in Practice or turn off quotes in Settings. Journal entries stay off Home.
+**Today**, **Practice** and **Focus** sit along the bottom as plain text. The daily quote and author appear under the date. Hold the quote to switch to your daily thought. Tap either to rehearse one action. Hide the thought in Practice or turn off quotes in Settings. Journal entries stay off Home.
 
 Hold Today to pause a distraction, hold Practice to write an idea, or hold Focus to choose a duration. The app drawer also shows **Pause** until you start typing.
 

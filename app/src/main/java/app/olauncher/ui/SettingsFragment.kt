@@ -1,11 +1,10 @@
 package app.olauncher.ui
 
 import android.app.admin.DevicePolicyManager
+import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
-import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
@@ -37,13 +36,9 @@ import app.olauncher.helper.dpToPx
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.hideStatusBar
 import app.olauncher.helper.isAccessServiceEnabled
-import app.olauncher.helper.isDarkThemeOn
-import app.olauncher.helper.isEinkDisplay
-import app.olauncher.helper.isOlauncherDefault
 import app.olauncher.helper.isTablet
 import app.olauncher.helper.openAppInfo
 import app.olauncher.helper.openUrl
-import app.olauncher.helper.setPlainWallpaper
 import app.olauncher.helper.OlDialog
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showStatusBar
@@ -110,7 +105,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             // Home button for recents feature disabled
             // R.id.homeButtonRecents -> toggleHomeButtonRecents()
             R.id.autoShowKeyboard -> toggleKeyboardText()
-            R.id.quoteInterval -> view.showPopupMenu(
+            R.id.intervalRow -> binding.quoteInterval.showPopupMenu(
                 configure = { menu ->
                     Quotes.INTERVAL_HOURS.forEachIndexed { i, h -> menu.add(Menu.NONE, h, i, getString(R.string.hours_short, h)) }
                 }
@@ -118,7 +113,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 prefs.quoteIntervalHours = item.itemId
                 binding.quoteInterval.text = getString(R.string.hours_short, item.itemId)
             }
-            R.id.showQuote -> {
+            R.id.quoteRow -> {
                 prefs.showQuote = !prefs.showQuote
                 binding.showQuote.text = getString(if (prefs.showQuote) R.string.on else R.string.off)
             }
@@ -127,7 +122,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 populateSearchOnly()
             }
             R.id.homeAppsNum -> showHomeAppsNumMenu(view)
-            R.id.dailyWallpaper -> toggleDailyWallpaperUpdate()
+            R.id.dailyWallpaperRow -> toggleDailyWallpaperUpdate()
+            R.id.phoneWallpaper -> choosePhoneWallpaper()
             R.id.alignment -> showAlignmentMenu(view)
             R.id.statusBar -> toggleStatusBar()
             R.id.dateTime -> showDateTimeMenu(view)
@@ -154,7 +150,6 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 requireContext().showToast(getString(R.string.alignment_changed))
             }
 
-            R.id.dailyWallpaper -> removeWallpaper()
             R.id.appThemeText -> showAppThemeMenu(view, showSystem = true)
             R.id.swipeLeftApp -> toggleSwipeLeft()
             R.id.swipeRightApp -> toggleSwipeRight()
@@ -175,14 +170,15 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.setLauncher.setOnClickListener(this)
         binding.autoShowKeyboard.setOnClickListener(this)
         binding.searchOnlyDrawer.setOnClickListener(this)
-        binding.showQuote.setOnClickListener(this)
-        binding.quoteInterval.setOnClickListener(this)
+        binding.quoteRow.setOnClickListener(this)
+        binding.intervalRow.setOnClickListener(this)
         binding.toggleLock.setOnClickListener(this)
         // Home button for recents feature disabled
         // binding.homeButtonRecents.setOnClickListener(this)
         binding.homeAppsNum.setOnClickListener(this)
         binding.screenTimeOnOff.setOnClickListener(this)
-        binding.dailyWallpaper.setOnClickListener(this)
+        binding.dailyWallpaperRow.setOnClickListener(this)
+        binding.phoneWallpaper.setOnClickListener(this)
         binding.alignment.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
         binding.dateTime.setOnClickListener(this)
@@ -198,7 +194,6 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.focusStart.setOnClickListener(this)
         binding.daySettings.setOnClickListener { startActivity(DayActivity.intent(requireContext(), settings = true)) }
 
-        binding.dailyWallpaper.setOnLongClickListener(this)
         binding.alignment.setOnLongClickListener(this)
         binding.appThemeText.setOnLongClickListener(this)
         binding.swipeLeftApp.setOnLongClickListener(this)
@@ -425,38 +420,21 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         }
     }
 
-    private fun removeWallpaper() {
-        if (requireContext().isEinkDisplay()) {
-            prefs.appTheme = AppCompatDelegate.MODE_NIGHT_NO
-            setPlainWallpaper(requireContext(), android.R.color.white)
-        } else {
-            prefs.appTheme = AppCompatDelegate.MODE_NIGHT_YES
-            setPlainWallpaper(requireContext(), android.R.color.black)
+    private fun choosePhoneWallpaper() {
+        try {
+            startActivity(Intent(Intent.ACTION_SET_WALLPAPER))
+        } catch (_: ActivityNotFoundException) {
+            requireContext().showToast(R.string.wallpaper_picker_missing)
         }
-        if (!prefs.dailyWallpaper) return
-        prefs.dailyWallpaper = false
-        populateWallpaperText()
-        viewModel.cancelWallpaperWorker()
     }
 
     private fun toggleDailyWallpaperUpdate() {
-        if (prefs.dailyWallpaper.not() && prefs.appTheme == AppCompatDelegate.MODE_NIGHT_YES && viewModel.isOlauncherDefault.value == false) {
-            requireContext().showToast(R.string.set_as_default_launcher_first)
-            return
-        }
         prefs.dailyWallpaper = !prefs.dailyWallpaper
         populateWallpaperText()
         if (prefs.dailyWallpaper) {
-            viewModel.setWallpaperWorker()
-            showWallpaperToasts()
+            viewModel.refreshWallpaper()
+            requireContext().showToast(R.string.your_wallpaper_will_update_shortly)
         } else viewModel.cancelWallpaperWorker()
-    }
-
-    private fun showWallpaperToasts() {
-        if (isOlauncherDefault(requireContext()))
-            requireContext().showToast(getString(R.string.your_wallpaper_will_update_shortly))
-        else
-            requireContext().showToast(getString(R.string.olauncher_is_not_default_launcher), Toast.LENGTH_LONG)
     }
 
     private fun updateHomeAppsNum(num: Int) {
@@ -508,62 +486,9 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun updateTheme(appTheme: Int) {
         if (AppCompatDelegate.getDefaultNightMode() == appTheme) return
-        if (prefs.dailyWallpaper) applyTheme(appTheme)
-        else showThemeWallpaperDialog(appTheme)
-    }
-
-    private fun applyTheme(appTheme: Int) {
         prefs.appTheme = appTheme
         populateAppThemeText(appTheme)
-        setAppTheme(appTheme)
-    }
-
-    // A solid launcher background does not require changing the phone's wallpaper.
-    // Closing the dialog (X or back) cancels the theme change.
-    private fun showThemeWallpaperDialog(appTheme: Int) {
-        val dark = when (appTheme) {
-            AppCompatDelegate.MODE_NIGHT_YES -> true
-            AppCompatDelegate.MODE_NIGHT_NO -> false
-            else -> Resources.getSystem().configuration.uiMode and
-                    Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-        }
-        showDialog(
-            requireContext().createDialog(
-                title = R.string.wallpaper,
-                action = if (dark) R.string.black else R.string.white,
-                message = R.string.theme_wallpaper_message,
-                neutral = R.string.keep_current,
-                onNeutral = {
-                    prefs.showPhoneWallpaper = true
-                    applyTheme(appTheme)
-                },
-                onAction = {
-                    prefs.showPhoneWallpaper = false
-                    applyTheme(appTheme)
-                },
-            )
-        )
-    }
-
-    private fun setAppTheme(theme: Int) {
-        if (AppCompatDelegate.getDefaultNightMode() == theme) return
-        if (prefs.dailyWallpaper) {
-            setPlainWallpaper(theme)
-            viewModel.setWallpaperWorker()
-        }
         requireActivity().recreate()
-    }
-
-    private fun setPlainWallpaper(appTheme: Int) {
-        when (appTheme) {
-            AppCompatDelegate.MODE_NIGHT_YES -> setPlainWallpaper(requireContext(), android.R.color.black)
-            AppCompatDelegate.MODE_NIGHT_NO -> setPlainWallpaper(requireContext(), android.R.color.white)
-            else -> {
-                if (requireContext().isDarkThemeOn())
-                    setPlainWallpaper(requireContext(), android.R.color.black)
-                else setPlainWallpaper(requireContext(), android.R.color.white)
-            }
-        }
     }
 
     private fun populateAppThemeText(appTheme: Int = prefs.appTheme) {
@@ -605,8 +530,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateWallpaperText() {
-        if (prefs.dailyWallpaper) binding.dailyWallpaper.text = getString(R.string.on)
-        else binding.dailyWallpaper.text = getString(R.string.off)
+        binding.dailyWallpaper.text = getString(if (prefs.dailyWallpaper) R.string.on else R.string.off)
+        binding.phoneWallpaper.visibility = if (prefs.dailyWallpaper) View.GONE else View.VISIBLE
     }
 
     private fun updateHomeBottomAlignment() {

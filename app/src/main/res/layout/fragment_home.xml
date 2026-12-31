@@ -7,6 +7,14 @@
     android:orientation="vertical"
     tools:context=".ui.HomeFragment">
 
+    <ImageView
+        android:id="@+id/dailyImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
     <!-- Placeholder layout for locking screen-->
     <FrameLayout
         android:id="@+id/lock"
@@ -62,13 +70,13 @@
                 <TextView
                     android:id="@+id/quote"
                     style="@style/TextDefault"
-                    android:maxLines="4"
+                    android:maxLines="6"
                     android:ellipsize="end"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="22dp"
                     android:minHeight="48dp"
-                    android:alpha="0.86"
+                    android:alpha="0.96"
                     android:fontFamily="serif"
                     android:lineSpacingMultiplier="1.2"
                     android:maxWidth="340dp"
@@ -82,7 +90,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:alpha="0.65"
+                    android:alpha="0.83"
                     android:letterSpacing="0.06"
                     android:paddingHorizontal="3dp"
                     android:textSize="12sp"

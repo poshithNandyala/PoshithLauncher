@@ -37,9 +37,9 @@
     <string name="on">On</string>
     <string name="black">Black</string>
     <string name="white">White</string>
-    <string tools:ignore="MissingTranslation" name="wallpaper">Wallpaper</string>
-    <string tools:ignore="MissingTranslation" name="keep_current">Wallpaper</string>
-    <string tools:ignore="MissingTranslation" name="theme_wallpaper_message">Use a solid background on Home or show your phone’s wallpaper?</string>
+    <string translatable="false" name="phone_wallpaper">Phone wallpaper</string>
+    <string translatable="false" name="choose_wallpaper">Choose</string>
+    <string translatable="false" name="wallpaper_picker_missing">Choose a wallpaper in Android Settings.</string>
     <string name="change_default_launcher">Change default launcher</string>
     <string name="privacy">Privacy</string>
     <string name="share">Share</string>
@@ -177,6 +177,8 @@
     <string name="shortcut_not_found">Shortcut not found</string>
     <string name="unable_to_open_shortcut">Unable to open shortcut</string>
     <string translatable="false" name="search_only_drawer">Show apps only when searching</string>
+    <string translatable="false" name="quote_text">“%1$s”</string>
+    <string translatable="false" name="quote_author">— %1$s</string>
     <string translatable="false" name="daily_quote">Daily quote</string>
     <string translatable="false" name="quote_interval">New quote every</string>
     <string translatable="false" name="hours_short">%d h</string>

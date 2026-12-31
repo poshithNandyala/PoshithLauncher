@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
+import android.graphics.Bitmap
 import android.os.Build
 import android.os.UserHandle
 import android.os.UserManager
@@ -429,11 +430,39 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         isOlauncherDefault.value = isOlauncherDefault(appContext)
     }
 
-    fun setWallpaperWorker() {
+    val wallpaper = MutableLiveData<Bitmap?>()
+    private var requestedSlot: String? = null
+    private var loadedSlot: String? = null
+    private var loadImageJob: Job? = null
+
+    fun refreshWallpaper() {
+        if (!prefs.dailyWallpaper) return
+        val slot = WallpaperWorker.schedule(appContext, prefs).slot
+        if (requestedSlot != slot) {
+            requestedSlot = slot
+            setWallpaperWorker()
+        }
+        val cached = prefs.dailyWallpaperSlot
+        if (cached.isEmpty() || loadedSlot == cached) return
+        loadedSlot = cached
+        loadImageJob?.cancel()
+        loadImageJob = viewModelScope.launch {
+            val bitmap = withContext(Dispatchers.IO) { WallpaperWorker.cachedImage(appContext) }
+            if (prefs.dailyWallpaper && cached == prefs.dailyWallpaperSlot) {
+                wallpaper.value = bitmap
+                if (bitmap == null) {
+                    prefs.dailyWallpaperSlot = ""
+                    setWallpaperWorker()
+                }
+            }
+        }
+    }
+
+    private fun setWallpaperWorker() {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
-        val uploadWorkRequest = PeriodicWorkRequestBuilder<WallpaperWorker>(4, TimeUnit.HOURS)
+        val request = PeriodicWorkRequestBuilder<WallpaperWorker>(4, TimeUnit.HOURS)
             .setBackoffCriteria(BackoffPolicy.LINEAR, 1, TimeUnit.HOURS)
             .setConstraints(constraints)
             .build()
@@ -442,14 +471,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             .enqueueUniquePeriodicWork(
                 Constants.WALLPAPER_WORKER_NAME,
                 ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
-                uploadWorkRequest
+                request
             )
     }
 
     fun cancelWallpaperWorker() {
         WorkManager.getInstance(appContext).cancelUniqueWork(Constants.WALLPAPER_WORKER_NAME)
-        prefs.dailyWallpaperUrl = ""
-        prefs.dailyWallpaper = false
+        loadImageJob?.cancel()
+        requestedSlot = null
+        loadedSlot = null
+        wallpaper.value = null
     }
 
     fun updateHomeAlignment(gravity: Int) {
